@@ -1,0 +1,5 @@
+.preview-*
+Thumbs.db
+.DS_Store
+node_modules/
+.server.pid

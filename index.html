@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B4ADS — Before is the problem. After is the proof.</title>
+<meta name="description" content="B4ADS is a done-for-you ad studio. You tell us the film you want; we send back a Before / After — the problem your customer has, then the solution you sell, proven in the same frame.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="B4ADS — Before is the problem. After is the proof.">
+<meta property="og:description" content="Done-for-you Before / After ads. You brief us; we send back the film in 48 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff402a'/%3E%3Crect x='22' y='6' width='4' height='20' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/flodesk-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/flodesk-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+<a class="skip" href="#how">Skip to how it works</a>
+
+<main id="main">
+
+  <!-- ══ TOP: header + film carousel ═══════════════════════════════ -->
+  <section class="hero" id="films" aria-label="Before and after films">
+    <div class="hero-dots" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="B4ADS home">B4ADS<sup>®</sup></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#top">Show</a>
+        <a href="#how">How it works</a>
+        <button type="button" data-open-search aria-controls="search" aria-expanded="false">Search</button>
+      </nav>
+      <div class="top-actions">
+        <button class="mobile-search" type="button" data-open-search aria-controls="search" aria-expanded="false" aria-label="Search films">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+        <a class="pill pill-accent" href="#lead" data-form>Get ads videos</a>
+      </div>
+    </header>
+
+    <div class="reel-wrap" aria-roledescription="carousel" aria-label="Before / After films">
+      <div class="reel" id="reel">
+
+        <!-- 01 -->
+        <article class="reel-card is-active" data-pos="0" data-title="Kitchen renovation">
+          <div class="reel-media">
+            <video class="reel-video" src="assets/videos/deck-kitchen.mp4" poster="assets/posters/deck-kitchen.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <button class="reel-sound" type="button" aria-pressed="false" aria-label="Turn sound on for Kitchen renovation">
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+          </div>
+          <div class="reel-copy">
+            <div class="reel-copy-inner">
+              <div class="reel-top">
+                <span class="reel-kicker">Before / After</span>
+                <span class="reel-count">01 / 05</span>
+                <button class="reel-pause" type="button" aria-label="Pause the reel" aria-pressed="false">
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6L19 12z"/></svg>
+                </button>
+              </div>
+              <p class="reel-quote">Before is the problem. After is the proof.</p>
+              <div class="reel-byline">
+                <strong>Kitchen renovation</strong>
+                <span>Sample film · Before → after · 0:06</span>
+              </div>
+              <div class="reel-cta">
+                <a class="pill pill-accent" href="#lead" data-form>Get ads videos</a>
+                <button class="round-btn reel-next" type="button" aria-label="Next film">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="reel-progress" aria-hidden="true"><i></i></div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="reel-card" data-pos="1" data-title="Kitchen walkthrough">
+          <div class="reel-media">
+            <video class="reel-video" src="assets/videos/deck-morph.mp4" poster="assets/posters/deck-morph.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <button class="reel-sound" type="button" aria-pressed="false" aria-label="Turn sound on for Kitchen walkthrough">
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+          </div>
+          <div class="reel-copy">
+            <div class="reel-copy-inner">
+              <div class="reel-top">
+                <span class="reel-kicker">Before / After</span>
+                <span class="reel-count">02 / 05</span>
+                <button class="reel-pause" type="button" aria-label="Pause the reel" aria-pressed="false">
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6L19 12z"/></svg>
+                </button>
+              </div>
+              <p class="reel-quote">Raw construction to finished marble, in one frame.</p>
+              <div class="reel-byline">
+                <strong>Kitchen walkthrough</strong>
+                <span>Construction → finished · 0:06</span>
+              </div>
+              <div class="reel-cta">
+                <a class="pill pill-accent" href="#lead" data-form>Get ads videos</a>
+                <button class="round-btn reel-next" type="button" aria-label="Next film">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="reel-progress" aria-hidden="true"><i></i></div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="reel-card" data-pos="2" data-title="Same corner">
+          <div class="reel-media">
+            <video class="reel-video" src="assets/videos/deck-split.mp4" poster="assets/posters/deck-split.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <button class="reel-sound" type="button" aria-pressed="false" aria-label="Turn sound on for Same corner">
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+          </div>
+          <div class="reel-copy">
+            <div class="reel-copy-inner">
+              <div class="reel-top">
+                <span class="reel-kicker">Before / After</span>
+                <span class="reel-count">03 / 05</span>
+                <button class="reel-pause" type="button" aria-label="Pause the reel" aria-pressed="false">
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6L19 12z"/></svg>
+                </button>
+              </div>
+              <p class="reel-quote">First photo versus the latest — split down one line.</p>
+              <div class="reel-byline">
+                <strong>Same corner</strong>
+                <span>Split compare · 0:07</span>
+              </div>
+              <div class="reel-cta">
+                <a class="pill pill-accent" href="#lead" data-form>Get ads videos</a>
+                <button class="round-btn reel-next" type="button" aria-label="Next film">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="reel-progress" aria-hidden="true"><i></i></div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="reel-card" data-pos="-2" data-title="Wipe compare">
+          <div class="reel-media">
+            <video class="reel-video" src="assets/videos/deck-wipe.mp4" poster="assets/posters/deck-wipe.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <button class="reel-sound" type="button" aria-pressed="false" aria-label="Turn sound on for Wipe compare">
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+          </div>
+          <div class="reel-copy">
+            <div class="reel-copy-inner">
+              <div class="reel-top">
+                <span class="reel-kicker">Before / After</span>
+                <span class="reel-count">04 / 05</span>
+                <button class="reel-pause" type="button" aria-label="Pause the reel" aria-pressed="false">
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6L19 12z"/></svg>
+                </button>
+              </div>
+              <p class="reel-quote">A still before, a still after, one clean wipe.</p>
+              <div class="reel-byline">
+                <strong>Wipe compare</strong>
+                <span>Still frame wipe · 0:06</span>
+              </div>
+              <div class="reel-cta">
+                <a class="pill pill-accent" href="#lead" data-form>Get ads videos</a>
+                <button class="round-btn reel-next" type="button" aria-label="Next film">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="reel-progress" aria-hidden="true"><i></i></div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="reel-card" data-pos="-1" data-title="Drag the line">
+          <div class="reel-media">
+            <video class="reel-video" src="assets/videos/deck-drag.mp4" poster="assets/posters/deck-drag.jpg" muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <button class="reel-sound" type="button" aria-pressed="false" aria-label="Turn sound on for Drag the line">
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+          </div>
+          <div class="reel-copy">
+            <div class="reel-copy-inner">
+              <div class="reel-top">
+                <span class="reel-kicker">Before / After</span>
+                <span class="reel-count">05 / 05</span>
+                <button class="reel-pause" type="button" aria-label="Pause the reel" aria-pressed="false">
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6L19 12z"/></svg>
+                </button>
+              </div>
+              <p class="reel-quote">Where you park the line is where the story splits.</p>
+              <div class="reel-byline">
+                <strong>Drag the line</strong>
+                <span>Compare demo · 0:06</span>
+              </div>
+              <div class="reel-cta">
+                <a class="pill pill-accent" href="#lead" data-form>Get ads videos</a>
+                <button class="round-btn reel-next" type="button" aria-label="Next film">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="reel-progress" aria-hidden="true"><i></i></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="hero-floats">
+      <a class="ai-pill" href="#chat" data-open-chat aria-controls="chat-pop" aria-expanded="false">
+        <span class="ai-dots" aria-hidden="true">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="currentColor"><circle cx="3" cy="3" r="1.7"/><circle cx="9" cy="3" r="1.7"/><circle cx="15" cy="3" r="1.7"/><circle cx="3" cy="9" r="1.7"/><circle cx="9" cy="9" r="1.7"/><circle cx="15" cy="9" r="1.7"/><circle cx="3" cy="15" r="1.7"/><circle cx="9" cy="15" r="1.7"/><circle cx="15" cy="15" r="1.7"/></svg>
+        </span>
+        Talk to us
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ HOW IT WORKS ══════════════════════════════════════════ -->
+  <section class="how-sec" id="how" aria-labelledby="how-title">
+    <div class="how-inner">
+      <div class="how-head" data-reveal>
+        <div>
+          <p class="eyebrow">How it works <span class="slash" aria-hidden="true">/</span> Done for you</p>
+          <h2 class="how-title" id="how-title">Three steps. <span class="accent">Zero lift.</span></h2>
+        </div>
+        <p class="how-sub">Done-for-you means you brief, we build, you post. Before is the problem, After is the solution — and the change in the frame does the selling. Questions? <button class="text-link" type="button" data-open-chat aria-controls="chat-pop" aria-expanded="false">Talk to us</button>.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-side" data-reveal>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-no">01</span>
+              <div>
+                <h3>You brief</h3>
+                <p>Tell us the ad you want: the business, the problem you fix, the solution you sell.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-no">02</span>
+              <div>
+                <h3>We build</h3>
+                <p>Before is the problem. After is the solution. Same frame, same angle — the change is the proof.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-no">03</span>
+              <div>
+                <h3>You post</h3>
+                <p>12 seconds, 9:16 + 16:9, captions and sound sketch. Done for you in 48 hours.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="how-side-note">No shoot, no crew, no editing on your side. When you're ready, hit <strong>Get ads videos</strong> and send the brief — or open the chat and let <strong>B4</strong> draft your film with you, one question at a time.</p>
+        </div>
+        <div class="how-media" id="featured" aria-label="ETS film" data-reveal>
+          <div class="featured-media">
+            <video id="featured-video" class="featured-video" src="assets/videos/ets-bus-comfort.mp4" poster="assets/posters/ets-bus-comfort.jpg" muted loop playsinline preload="none" disablepictureinpicture aria-label="ETS — The Comfort You Need: a phone swipes an ETS bus out of its app, the bus lands at Rogers Place beside its rider, then the ETS end card"></video>
+            <button class="reel-sound feat-sound" type="button" aria-pressed="false" aria-label="Turn sound on for ETS — The Comfort You Need">
+              <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/></svg>
+              <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ SEARCH — fast looping films, filtered by name ═══════════ -->
+<div class="search" id="search" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-hidden="true">
+  <div class="search-scroll">
+    <header class="lead-bar">
+      <span class="brand">B4ADS<sup>®</sup></span>
+      <button class="lead-back" type="button" data-close-search>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        Close
+      </button>
+    </header>
+    <div class="search-main">
+      <p class="eyebrow" id="search-title">Search <span class="slash" aria-hidden="true">/</span> Films</p>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="search-input" type="search" placeholder="Search films — try “house renovation”" autocomplete="off" spellcheck="false" aria-label="Search films" enterkeyhint="search">
+        <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-chips" id="search-chips" role="group" aria-label="Filter films">
+        <button class="schip is-active" type="button" data-q="">All</button>
+        <button class="schip" type="button" data-q="house renovation">house renovation</button>
+        <button class="schip" type="button" data-q="kitchen">kitchen</button>
+        <button class="schip" type="button" data-q="ets">ETS</button>
+        <button class="schip" type="button" data-q="bus">bus</button>
+        <button class="schip" type="button" data-q="split">split</button>
+        <button class="schip" type="button" data-q="wipe">wipe</button>
+      </div>
+      <p class="search-status" id="search-status" role="status" aria-live="polite">All films</p>
+      <div class="search-stage">
+        <div class="mq-viewport" id="mq-viewport">
+          <div class="mq-track" id="mq-track"></div>
+        </div>
+        <p class="search-empty" id="search-empty" hidden>No films match “<span id="search-empty-q"></span>”. Try <button type="button" class="text-link" data-q-suggest="house renovation">house renovation</button> or <button type="button" class="text-link" data-q-suggest="ETS">ETS</button>.</p>
+      </div>
+      <p class="search-hint">Films loop while you browse. Tap any film to open it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CHAT POPUP ══════════════════════════════════════════════ -->
+<aside class="chat-pop" id="chat-pop" role="dialog" aria-label="Chat with B4ADS" aria-hidden="true">
+  <div class="chat" id="chat">
+    <div class="chat-top" id="chat-drag" title="Drag to move">
+      <span class="chat-avatar" aria-hidden="true">B4</span>
+      <div class="chat-id">
+        <strong>B4ADS agent</strong>
+        <span><i class="pulse" aria-hidden="true"></i>Online · replies right here</span>
+      </div>
+      <button class="chat-close" type="button" aria-label="Close chat" data-close-chat>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation with B4ADS" tabindex="0"></div>
+
+    <div class="chat-chips" id="chat-chips" aria-label="Suggested replies"></div>
+
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label class="sr-only" for="chat-input">Ask the agent</label>
+      <input id="chat-input" name="message" type="text" placeholder="Ask B4…" maxlength="400" autocomplete="off" enterkeyhint="send">
+      <button class="chat-send" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+      </button>
+    </form>
+  </div>
+</aside>
+
+<!-- ══ GET ADS VIDEOS — full page swipe-in form ═════════════════ -->
+<div class="lead" id="lead" role="dialog" aria-modal="true" aria-labelledby="lead-title" aria-hidden="true">
+  <div class="lead-scroll">
+    <header class="lead-bar">
+      <span class="brand">B4ADS<sup>®</sup></span>
+      <button class="lead-back" type="button" data-close-form>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Back to site
+      </button>
+    </header>
+
+    <div class="lead-main">
+      <div class="lead-copy">
+        <p class="eyebrow">Get ads videos <span class="slash" aria-hidden="true">/</span> Brief</p>
+        <h2 class="lead-title" id="lead-title">Tell us what you want to <span class="accent">run.</span></h2>
+        <p class="lead-sub">Done-for-you Before / After ads. Fill this in and we'll reply with the plan and the first cut.</p>
+        <ul class="lead-points">
+          <li><b>Before</b> is the problem. <b>After</b> is the solution.</li>
+          <li>12-second film · 9:16 + 16:9 · 48-hour turnaround.</li>
+          <li>No shoot, no crew — you brief, we build.</li>
+        </ul>
+      </div>
+
+      <div class="lead-card">
+        <form class="lead-form" id="lead-form" autocomplete="on">
+          <div class="lead-row">
+            <label class="field">
+              <span class="sr-only">Your first name</span>
+              <input name="first_name" type="text" placeholder="Your first name *" autocomplete="given-name" required>
+            </label>
+            <label class="field">
+              <span class="sr-only">Your last name</span>
+              <input name="last_name" type="text" placeholder="Your last name *" autocomplete="family-name" required>
+            </label>
+          </div>
+          <label class="field">
+            <span class="sr-only">Your email</span>
+            <input name="email" type="email" placeholder="Your email *" autocomplete="email" inputmode="email" required>
+          </label>
+          <label class="field field-select">
+            <span class="sr-only">How many ads do you need?</span>
+            <select name="ads" required>
+              <option value="" disabled selected>How many ads do you need? *</option>
+              <option value="1 ad">1 ad</option>
+              <option value="2–3 ads">2–3 ads</option>
+              <option value="4–6 ads">4–6 ads</option>
+              <option value="6+ ads">6+ ads</option>
+            </select>
+          </label>
+          <label class="field field-select field-lang">
+            <span class="sr-only">Language</span>
+            <select name="language" aria-label="Language">
+              <option value="English" selected>English</option>
+              <option value="French">French</option>
+              <option value="Spanish">Spanish</option>
+            </select>
+          </label>
+          <label class="field field-area">
+            <span class="sr-only">Additional information</span>
+            <textarea name="details" rows="4" placeholder="Feel free to add any additional information that could help us understand how we can support you."></textarea>
+          </label>
+          <div class="lead-actions">
+            <button class="lead-submit" type="submit" id="lead-submit">Submit</button>
+            <p class="lead-status" id="lead-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="lead-done" id="lead-done" hidden>
+          <span class="lead-done-dot" aria-hidden="true"></span>
+          <h3>Request sent.</h3>
+          <p id="lead-done-text">Thanks — we'll get back to you within 24 hours.</p>
+          <button class="lead-back lead-back-2" type="button" data-close-form>Back to site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 B4ADS</span>
+    <span class="foot-mid">Done-for-you <span aria-hidden="true">·</span> Before / After ads</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
