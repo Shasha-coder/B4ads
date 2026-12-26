@@ -1291,6 +1291,18 @@ button { font-family: inherit; }
   box-shadow: 0 34px 70px -36px rgba(20, 20, 20, 0.45), 0 12px 26px -20px rgba(255, 64, 42, 0.18);
   scroll-margin-top: 24px;
 }
+.concept-label {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+  color: white;
+  background: rgba(0,0,0,.54);
+  font: 11px/1.3 system-ui, sans-serif;
+  padding: 4px 8px;
+  border-radius: 14px;
+  pointer-events: none;
+}
 .featured-video {
   position: absolute;
   inset: 0;
@@ -1658,7 +1670,14 @@ button { font-family: inherit; }
   }
   .reel-card { border-radius: 18px; }
   .reel-card[data-pos="0"] { border-radius: 22px; }
-  .reel-card[data-pos="0"] .reel-media { inset: 0; }
+  /* Keep the entire film and its call to action above the mobile copy panel. */
+  .reel-card[data-pos="0"] {
+    display: grid;
+    grid-template-rows: minmax(0,1fr) auto;
+  }
+  .reel-card[data-pos="0"] .reel-media { inset: 0; position: relative; }
+  .reel-card[data-pos="0"] .reel-video { object-fit: contain; }
+  .reel-card[data-pos="0"] .reel-copy { position: relative; }
   .reel-copy {
     top: auto;
     right: 0;

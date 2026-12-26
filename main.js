@@ -323,7 +323,7 @@
         var on = featBtn.getAttribute('aria-pressed') !== 'true';
         feat.muted = !on;
         featBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        featBtn.setAttribute('aria-label', (on ? 'Turn sound off for ' : 'Turn sound on for ') + 'ETS — The Comfort You Need');
+        featBtn.setAttribute('aria-label', (on ? 'Turn sound off for ' : 'Turn sound on for ') + 'ETS — Skip the Circles');
         if (on) {
           feat.volume = 1;
           if (feat.paused && featVisible) playFeatured();
@@ -741,12 +741,12 @@
 
     // every film is named + tagged here, so search finds it when the real videos go in
     var FILMS = [
-      { name: 'Kitchen renovation', meta: 'House renovation · Before → after · 0:06', tags: 'house renovation kitchen home interior before after sample film deck', src: 'assets/videos/deck-kitchen.mp4', poster: 'assets/posters/deck-kitchen.jpg', carousel: 0 },
-      { name: 'Kitchen walkthrough', meta: 'House renovation · Construction → finished · 0:06', tags: 'house renovation kitchen home construction walkthrough interior before after sample film deck', src: 'assets/videos/deck-morph.mp4', poster: 'assets/posters/deck-morph.jpg', carousel: 1 },
-      { name: 'Same corner', meta: 'House renovation · Split compare · 0:07', tags: 'house renovation kitchen home split compare same corner before after sample film deck', src: 'assets/videos/deck-split.mp4', poster: 'assets/posters/deck-split.jpg', carousel: 2 },
-      { name: 'Wipe compare', meta: 'House renovation · Still frame wipe · 0:06', tags: 'house renovation kitchen home wipe still compare before after sample film deck', src: 'assets/videos/deck-wipe.mp4', poster: 'assets/posters/deck-wipe.jpg', carousel: 3 },
+      { name: 'REVIK', meta: 'Concept ad · Headlight restoration · 0:11', tags: 'car auto detailing headlights polish before after concept sample film', src: 'assets/videos/revik.mp4', poster: 'assets/posters/revik.jpg', carousel: 0 },
+      { name: 'brikk', meta: 'Concept ad · Kitchen renovations · 0:11', tags: 'house renovation contractor home interior trades before after concept sample film', src: 'assets/videos/brikk.mp4', poster: 'assets/posters/brikk.jpg', carousel: 1 },
+      { name: 'sodly', meta: 'Concept ad · Sod installation · 0:11', tags: 'grass landscaping garden lawn yard before after concept sample film', src: 'assets/videos/sodly.mp4', poster: 'assets/posters/sodly.jpg', carousel: 2 },
+      { name: 'Reset Auto Detailing', meta: 'Concept ad · Interior detail · 0:10', tags: 'car detailing coffee extraction upholstery cleaning before after concept sample film', src: 'assets/videos/reset-interior.mp4', poster: 'assets/posters/reset-interior.jpg', carousel: 3 },
       { name: 'Drag the line', meta: 'House renovation · Compare demo · 0:06', tags: 'house renovation kitchen home drag line split compare before after sample film deck', src: 'assets/videos/deck-drag.mp4', poster: 'assets/posters/deck-drag.jpg', carousel: 4 },
-      { name: 'ETS — The Comfort You Need', meta: 'Bus · Rogers Place · 0:12 · 1:1', tags: 'ets bus edmonton transit system rogers place comfort strong ad film square featured', src: 'assets/videos/ets-bus-comfort.mp4', poster: 'assets/posters/ets-bus-comfort.jpg', carousel: -1, square: true }
+      { name: 'ETS — Skip the Circles', meta: 'LRT · Rogers Place · 0:13 · 1:1', tags: 'ets lrt rail train edmonton transit rogers place game hockey parking transport concept ad square featured', src: 'assets/videos/ets-skip-the-circles.mp4', poster: 'assets/posters/ets-skip-the-circles.jpg', carousel: -1, square: true }
     ];
 
     var matchFilms = function (raw) {

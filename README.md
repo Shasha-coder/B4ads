@@ -9,15 +9,13 @@
            Floating "Talk to us" pill at the foot of the hero (opens the chat popup).
 - How:     "Three steps. Zero lift." — two columns under the heading: LEFT the
            stacked steps (01 You brief / 02 We build / 03 You post + the note),
-           RIGHT the ETS film (square 1:1, 11.9 s) with its corner speaker and no
-           copy block. A rider swipes a bus out of his phone, walks up to it
-           outside Rogers Place and smiles. The end card reads ONE SWIPE,
-           then ONE RIDE and The comfort you need.
+           RIGHT the independent ETS film Skip the Circles (1:1, 13.3 s).
+           A parking loop transforms into a transit line on game night.
            Autoplays muted in view, loops; stacks steps-then-video on mobile.
 - Search:  nav "Search" (round button on mobile) opens a full-screen search. All
            films loop fast in a marquee; typing or chips filter by name / tags /
-           meta (house renovation → 5 kitchen films; wipe → 1 film centred still;
-           ETS → the ETS film). "All" clears. Tap a result: kitchen films jump into
+           meta (landscaping → sodly; headlights → REVIK;
+           ETS → the ETS film). "All" clears. Tap a result: carousel films jump into
            the big carousel card; ETS scrolls to the featured film.
 - Chat:     draggable popup (open from "Talk to us" pill / text link). Greeting
            "Hey — I'm right here! How can I help?", scripted B4 agent + brief flow.
@@ -32,24 +30,26 @@ Fonts: Flodesk Sans (400/500) for everything, Courier Prime for tiny mono labels
 ```
 index.html    header, 5 carousel cards, how (3 steps), featured ETS film,
               search overlay, chat popup, lead form
+review.html   ETS first, then REVIK, brikk and sodly with playback controls
 styles.css    carousel, steps, featured, search + marquee, popups, palette
 main.js       carousel engine, featured video, search (FILMS index + filter + marquee
               playback), chat popup, lead form
 assets/
   dots.svg                     tiny halftone dot background (1568×600)
-  videos/deck-*.mp4            5 placeholder Before/After films (6 s, 3:4)
-  videos/ets-bus-comfort.mp4   ETS ad, 420×420, 11.9 s, 1.3 MB (with sound)
-  videos/study.mp4             full 11.8 s kitchen study (source for deck-kitchen)
-  posters/deck-*.jpg, ets-bus-comfort.jpg
+  videos/{revik,brikk,sodly}.mp4   11 s concept films, 480×640
+  videos/reset-interior.mp4    fictional detailing demo, 480×640, 10.2 s
+  videos/ets-skip-the-circles.mp4   independent ETS concept, 480×480, 13.3 s
+  videos/deck-*.mp4            one active kitchen study and archived samples
+  posters/                     JPEG covers for carousel, featured film and search
   fonts/                       flodesk-sans-400/500, courier-prime-400/700
 dev-server.mjs                 static server with HTTP Range
 ```
 
-## The ETS film
-
-The concept ad combines 7.9 seconds of composited HappyWan footage with four seconds
-of animated typography and a transit line. The route display is fictional.
-The web export uses H.264 at 24 fps with stereo AAC audio.
+## Portfolio
+Reset is a fictional illustration of interior extraction. The ETS film is an
+independent game-night transit concept. Neither is a client testimonial.
+The five concept films are 24 fps H.264 with AAC and fast-start metadata.
+The originals are unreferenced and remain available for comparison.
 
 ## Run locally
 
@@ -64,14 +64,14 @@ node dev-server.mjs 8000
 `main.js` → `FILMS` array (inside the SEARCH block):
 
 ```js
-{ name: 'Kitchen renovation', meta: 'House renovation · Before → after · 0:06',
-  tags: 'house renovation kitchen home interior before after',   // search keywords
-  src: 'assets/videos/deck-kitchen.mp4', poster: 'assets/posters/deck-kitchen.jpg',
-  carousel: 0 }   // index of the matching reel card, or -1 to scroll to #featured
+{ name: 'Reset Auto Detailing', meta: 'Auto detailing · Concept ad · 0:10',
+  tags: 'auto detailing interior coffee stain',   // search keywords
+  src: 'assets/videos/reset-interior.mp4', poster: 'assets/posters/reset-interior.jpg',
+  carousel: 3 }   // index of the matching reel card, or -1 to scroll to #featured
 ```
 
 Search is token-based: every typed word must appear in name, tags or meta
-(`house renovation` → the five kitchen films; `ets` / `bus` → the ETS film).
+(`house renovation` → the four kitchen films; `ets` / `lrt` → the ETS film).
 
 ## Notes
 
@@ -85,5 +85,5 @@ Search is token-based: every typed word must appear in name, tags or meta
 - **Lead form:** posts JSON to `https://formsubmit.co/ajax/<studio inbox>`; the
   address is assembled in JS and never rendered. FormSubmit needs a one-time
   activation click in the inbox on the first submission.
-- **Before going live:** the five kitchen clips are placeholders; activate FormSubmit
+- **Before going live:** the four remaining kitchen clips are placeholders; activate FormSubmit
   once; make the repo public → Settings → Pages → Deploy from `main` / root.
