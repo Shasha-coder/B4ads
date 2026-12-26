@@ -9,11 +9,10 @@
            Floating "Talk to us" pill at the foot of the hero (opens the chat popup).
 - How:     "Three steps. Zero lift." — two columns under the heading: LEFT the
            stacked steps (01 You brief / 02 We build / 03 You post + the note),
-           RIGHT the ETS film (square 1:1, 9.2 s) with its corner speaker and no
-           copy block. She swipes the ETS bus out of the phone app in front of
-           Rogers Place → the bus launches through the air → lands beside her with
-           dust/debris FX, unharmed → clean Bolt-style end card (blue: ETS /
-           ONE TAP → ONE RIDE; then white: ETS / THE COMFORT YOU NEED + tap ripple).
+           RIGHT the ETS film (square 1:1, 11.9 s) with its corner speaker and no
+           copy block. A rider swipes a bus out of his phone, walks up to it
+           outside Rogers Place and smiles. The end card reads ONE SWIPE,
+           then ONE RIDE and The comfort you need.
            Autoplays muted in view, loops; stacks steps-then-video on mobile.
 - Search:  nav "Search" (round button on mobile) opens a full-screen search. All
            films loop fast in a marquee; typing or chips filter by name / tags /
@@ -39,30 +38,18 @@ main.js       carousel engine, featured video, search (FILMS index + filter + ma
 assets/
   dots.svg                     tiny halftone dot background (1568×600)
   videos/deck-*.mp4            5 placeholder Before/After films (6 s, 3:4)
-  videos/ets-bus-comfort.mp4   ETS ad, 720×720, 9.2 s, 1.3 MB (with sound)
+  videos/ets-bus-comfort.mp4   ETS ad, 420×420, 11.9 s, 1.3 MB (with sound)
   videos/study.mp4             full 11.8 s kitchen study (source for deck-kitchen)
   posters/deck-*.jpg, ets-bus-comfort.jpg
   fonts/                       flodesk-sans-400/500, courier-prime-400/700
 dev-server.mjs                 static server with HTTP Range
 ```
 
-## The ETS film (built in `../motion-studio`)
+## The ETS film
 
-1. **Action shot — HappyWan** `happywan-prime` 1080P reference-to-video, 5 s, 1:1
-   (`out/ets/ets-v2-1080.mp4`, 1440×1440). References: bus cut-out (Image 1),
-   Rogers Place (Image 2), ETS app screen mock `out/ets/ref-app.png` (Image 3).
-   Prompt `out/ets/prompt-v2.txt`: POV phone with the ETS app → thumb swipes the bus
-   card → the real ETS bus launches out of the phone, whip-pans to Rogers Place →
-   lands beside a woman in a beige coat with dust/debris/pigeons, unharmed.
-2. **End card — Remotion** `src/ets/EtsEnd.tsx` (`EtsEnd` composition, 720×720,
-   126 frames): flat ETS blue + white wordmark, "ONE TAP" → "ONE RIDE", invert to
-   white + blue wordmark + "THE COMFORT YOU NEED", tap ripple. Output
-   `out/ets/ets-end-v2.mp4`.
-3. **Sound:** clip audio (fade out at the cut) + end-card SFX `sfx-end2.wav` (ducked)
-   + clear VO `vo2.wav` (Eric_v3.1, "ETS. The comfort you need.") landing on the
-   white card, loudness −14 LUFS.
-4. **Cut:** `out/ets/ets-ad-v2-master.mp4` (720×720, 9.23 s) → web cut
-   `ets-bus-comfort-v2-720.mp4`, copied to `assets/videos/ets-bus-comfort.mp4`.
+The concept ad combines 7.9 seconds of composited HappyWan footage with four seconds
+of animated typography and a transit line. The route display is fictional.
+The web export uses H.264 at 24 fps with stereo AAC audio.
 
 ## Run locally
 

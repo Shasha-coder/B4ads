@@ -746,7 +746,7 @@
       { name: 'Same corner', meta: 'House renovation · Split compare · 0:07', tags: 'house renovation kitchen home split compare same corner before after sample film deck', src: 'assets/videos/deck-split.mp4', poster: 'assets/posters/deck-split.jpg', carousel: 2 },
       { name: 'Wipe compare', meta: 'House renovation · Still frame wipe · 0:06', tags: 'house renovation kitchen home wipe still compare before after sample film deck', src: 'assets/videos/deck-wipe.mp4', poster: 'assets/posters/deck-wipe.jpg', carousel: 3 },
       { name: 'Drag the line', meta: 'House renovation · Compare demo · 0:06', tags: 'house renovation kitchen home drag line split compare before after sample film deck', src: 'assets/videos/deck-drag.mp4', poster: 'assets/posters/deck-drag.jpg', carousel: 4 },
-      { name: 'ETS — The Comfort You Need', meta: 'Bus · Rogers Place · 0:09 · 1:1', tags: 'ets bus edmonton transit system rogers place comfort strong ad film square featured', src: 'assets/videos/ets-bus-comfort.mp4', poster: 'assets/posters/ets-bus-comfort.jpg', carousel: -1, square: true }
+      { name: 'ETS — The Comfort You Need', meta: 'Bus · Rogers Place · 0:12 · 1:1', tags: 'ets bus edmonton transit system rogers place comfort strong ad film square featured', src: 'assets/videos/ets-bus-comfort.mp4', poster: 'assets/posters/ets-bus-comfort.jpg', carousel: -1, square: true }
     ];
 
     var matchFilms = function (raw) {
