@@ -1,14 +1,16 @@
 // Lu: text chat, live voice, and the things Lu can put on screen. Loaded only when someone reaches for it.
-let ctx, box, log, field, config, busy = false, call = null;
+let ctx, box, scrim, log, field, sendBtn, config, busy = false, call = null;
 const said = [];                       // What the text model sees, including anything said on a call.
 const recent = () => said.filter(m => m.content && m.role !== 'tool').slice(-24).map(({ role, content }) => ({ role, content }));
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
-const icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
+const icon = (d, cls) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); p.setAttribute('d', d); s.append(p); return s; };
+const attr = (n, k, v) => { n.setAttribute(k, v); return n; };
 const post = (path, body, signal) => fetch(`/api/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
 const down = () => { log.scrollTop = log.scrollHeight; };
 const add = n => { log.append(n); down(); return n; };
-const bubble = (text, who = '') => add(el('div', { className: `m ${who}`, textContent: text }));
+const bubble = (text, who = '') => add(el('div', { className: `m ${who}`.trim(), textContent: text }));
+const sellingFrom = t => String(t || '').replace(/^I sell:\s*/i, '').split(/(?:\.\s+|\?\s+)(?:What|Can|Could|Do|How|Is|Tell)\b/i)[0].replace(/[.?!\s]+$/, '').slice(0, 500);
 
 export async function start(context) {
   ctx = context;
@@ -17,23 +19,30 @@ export async function start(context) {
   document.head.append(css);
   log = el('div', { className: 'log' });
   log.setAttribute('role', 'log');
+  log.setAttribute('aria-live', 'polite');
   field = el('input', { name: 'text', maxLength: 2000, autocomplete: 'off', placeholder: 'Tell Lu what you sell' });
   field.setAttribute('aria-label', 'Message Lu');
-  const form = el('form', { className: 'say-it' }, field, el('button', { className: 'btn', textContent: 'Send' }));
-  const close = el('button', { className: 'x', type: 'button', onclick: hide }, icon('M5 5l14 14M19 5L5 19'));
-  close.setAttribute('aria-label', 'Close Lu');
+  sendBtn = attr(el('button', { className: 'send', type: 'submit' }, icon('M12 19V5M5 12l7-7 7 7')), 'aria-label', 'Send message');
+  const form = el('form', { className: 'say-it' }, field, sendBtn);
+  const close = attr(el('button', { className: 'x', type: 'button', onclick: hide }, icon('M5 5l14 14M19 5L5 19')), 'aria-label', 'Close Lu');
   const talk = el('button', { className: 'btn call', type: 'button', textContent: 'Talk live', hidden: true, onclick: startCall });
-  const live = el('div', { className: 'live' }, el('div', { className: 'meter' }, el('i'), el('i')), el('p', { textContent: 'Connecting' }),
+  const live = el('div', { className: 'live' },
+    el('div', { className: 'meter' }, el('i'), el('i')),
+    el('div', { className: 'live-copy' }, el('p', { textContent: 'Connecting' }), el('time', { textContent: '00:00' })),
     el('button', { className: 'btn', type: 'button', textContent: 'End call', onclick: () => endCall() }));
-  box = el('aside', { className: 'lu', id: 'lu' },
-    el('header', {}, el('p', {}, el('strong', { textContent: 'Lu' }), 'AI producer at Adillu'), talk, close), log, live, form);
+  const id = el('p', { className: 'id' }, el('strong', { textContent: 'Lu' }), el('span', {}, el('i', { className: 'on' }), 'AI producer · online'));
+  const avatar = attr(el('span', { className: 'lu-ava', textContent: 'Lu' }), 'aria-hidden', 'true');
+  const header = el('header', {}, avatar, id, talk, close);
+  box = el('aside', { className: 'lu', id: 'lu' }, header, log, live, form);
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Talk to Lu');
+  scrim = el('div', { className: 'lu-scrim', onclick: hide });
+  scrim.setAttribute('aria-hidden', 'true');
   form.onsubmit = e => { e.preventDefault(); const t = field.value.trim(); if (t && !busy) { field.value = ''; send(t); } };
   box.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   addEventListener('pagehide', () => endCall(''));
   await styled;
-  document.body.append(box);
+  document.body.append(scrim, box);
   return { open };
 }
 
@@ -49,10 +58,11 @@ async function open(message = '', state = '') {
     history.replaceState(null, '', '/');
     bubble('Thank you. Stripe is confirming your payment and will email your receipt. The studio gets a message as soon as it clears.');
   } else if (!log.children.length && !message) {
-    bubble("Hi, I'm Lu. Tell me what you sell and I'll pitch you an impossible moment for it.");
+    bubble("Hi, I'm Lu — Adillu's AI producer. Tell me what you sell and I'll pitch you one impossible moment for it. Free.");
     if (config.chat) {
       const tips = el('div', { className: 'tips' });
-      for (const t of ['Pitch me an idea', 'Show me your best film', 'What does it cost?']) tips.append(el('button', { type: 'button', textContent: t, onclick: () => { tips.remove(); send(t); } }));
+      for (const t of ['Pitch me an idea', 'Show me your best film', 'What does it cost?', 'How fast can you make it?'])
+        tips.append(el('button', { type: 'button', textContent: t, onclick: () => { tips.remove(); send(t); } }));
       add(tips);
     }
   }
@@ -66,8 +76,15 @@ async function send(content) {
   log.querySelector('.tips')?.remove();
   bubble(content, 'me');
   said.push({ role: 'user', content });
-  if (!config.chat) { briefForm({}, "I can't chat right now, but the studio reads every brief."); return; }
+  const selling = sellingFrom(content);
+  if (!config.chat) {
+    bubble("Lu's chat is offline right now, but the studio reads every brief. Leave your details and we'll reply by email.", 'note');
+    briefForm({ selling });
+    return;
+  }
   busy = true;
+  box.classList.add('busy');
+  sendBtn.disabled = true;
   try {
     for (let round = 0; round < 4; round++) {
       const { text, calls } = await reply();
@@ -79,11 +96,18 @@ async function send(content) {
   } catch (e) {
     log.querySelector('.wait')?.remove();
     if (e.message === 'slow_down') bubble('That was a lot of messages at once. Give me a minute, then try again.', 'note');
-    else { bubble("I lost the connection. Send that again, or leave your details and the studio will write to you.", 'note'); briefForm({}); }
-  } finally { busy = false; }
+    else if (e.message === 'unavailable' || e.message === 'not_ready') {
+      bubble("Lu's line is down for a moment. Leave your brief and the studio will write back by email.", 'note');
+      briefForm({ selling });
+    } else {
+      bubble('I lost the connection. Send that again, or leave your details and the studio will write to you.', 'note');
+      briefForm({ selling });
+    }
+  } finally { busy = false; box.classList.remove('busy'); sendBtn.disabled = false; }
 }
 async function reply() {
-  const b = bubble('', 'wait'), calls = [];
+  const b = add(el('div', { className: 'm wait' }, el('span', { className: 'typing' }, el('i'), el('i'), el('i'))));
+  const calls = [];
   let text = '', ended = false;
   const r = await post('chat', { messages: said.slice(-40) }, AbortSignal.timeout(60_000));
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'failed');
@@ -113,8 +137,12 @@ async function act(name, args = {}, via) {
   if (name === 'show_film') {
     const f = ctx.films.find(x => x.id === args.film_id);
     if (!f) return { ok: false };
-    const img = el('img', { src: `/media/${f.id}.webp`, alt: '', width: 74, height: 132 });
-    add(el('button', { className: 'film', type: 'button', onclick: () => { endCall(); ctx.play(f.id); } }, img, el('span', {}, el('strong', { textContent: f.title }), 'Watch it with sound')));
+    const img = el('img', { src: `/media/${f.id}.webp`, alt: '', width: 96, height: 171, loading: 'lazy', decoding: 'async' });
+    const thumb = el('span', { className: 'thumb' }, img, el('span', { className: 'play-ic' }, icon('M8 5l11 7-11 7z')));
+    const copy = el('span', { className: 'film-copy' },
+      el('small', { textContent: 'Concept film' }), el('strong', { textContent: f.title }),
+      el('span', { className: 'sells', textContent: f.sells }), el('em', { textContent: 'Watch with sound' }));
+    add(el('button', { className: 'film', type: 'button', onclick: () => { endCall(); ctx.play(f.id); } }, thumb, copy));
     if (args.sound && via === 'chat') ctx.play(f.id);
     else { scrollTo({ top: 0, behavior: 'smooth' }); ctx.show(f.id); }
     return { ok: true, on_screen: f.title };
@@ -147,25 +175,35 @@ async function sendLead(data) {
 }
 function briefForm(have = {}, lead = '', via = 'form') {
   log.querySelector('form.card:not(.sent)')?.remove();
-  const input = (label, name, value = '', more = {}) => el('label', {}, label, el(more.rows ? 'textarea' : 'input', { name, value, ...more }));
+  const input = (label, name, value = '', more = {}) => {
+    const { rows, ...rest } = more;
+    const ctl = el(rows ? 'textarea' : 'input', { name, ...rest });
+    if (value) ctl.value = value;
+    const lbl = el('span', { className: 'lbl' }, label, more.required ? el('b', { textContent: ' *' }) : null);
+    return el('label', { className: 'fld' }, lbl, ctl);
+  };
   const bad = el('p', { className: 'bad', hidden: true });
   bad.setAttribute('role', 'alert');
-  const go = el('button', { className: 'btn big', textContent: 'Send to the studio' });
-  const trap = el('input', { name: 'website', tabIndex: -1, autocomplete: 'off', className: 'trap' });
-  trap.setAttribute('aria-hidden', 'true');
-  const f = el('form', { className: 'card' }, el('h3', { textContent: 'Your brief' }), lead ? el('p', { textContent: lead }) : null,
+  const go = el('button', { className: 'btn big', type: 'submit', textContent: 'Send to the studio' });
+  const trap = attr(el('input', { name: 'website', tabIndex: -1, autocomplete: 'off', className: 'trap' }), 'aria-hidden', 'true');
+  const f = el('form', { className: 'card brief' },
+    el('div', { className: 'card-head' }, el('h3', { textContent: 'Your brief' }), el('p', { textContent: lead || 'Tell the studio where to reach you. Nothing is sent until you press send.' })),
     input('Your name', 'name', have.name, { autocomplete: 'name', maxLength: 120 }),
-    input('Email or phone', 'contact', have.contact, { autocomplete: 'email', required: true, maxLength: 200 }),
+    input('Email or phone', 'contact', have.contact, { autocomplete: 'email', required: true, maxLength: 200, placeholder: 'you@business.com' }),
     input('Business', 'business', have.business, { autocomplete: 'organization', maxLength: 200 }),
-    input('What you sell', 'selling', have.selling, { required: true, maxLength: 500 }),
-    input('The idea', 'idea', have.idea, { rows: 3, maxLength: 1200 }), trap, bad, go);
+    input('What you sell', 'selling', have.selling, { required: true, maxLength: 500, placeholder: 'Candles, a dental clinic, an app' }),
+    input('The idea', 'idea', have.idea, { rows: 3, maxLength: 1200, placeholder: 'The impossible moment you liked' }),
+    trap, bad, go);
   f.onsubmit = async e => {
     e.preventDefault();
     go.disabled = true; go.textContent = 'Sending'; bad.hidden = true;
     const sent = await sendLead({ ...Object.fromEntries(new FormData(f)), via: via === 'voice' ? 'voice' : 'form' });
     if (sent === true) {
       f.classList.add('sent');
-      f.replaceChildren(el('h3', { textContent: 'Your brief is with the studio.' }), el('p', { textContent: 'They will reply to the contact you gave.' }));
+      f.replaceChildren(el('div', { className: 'done' },
+        el('span', { className: 'tick' }, icon('M5 12l5 5 9-10')),
+        el('h3', { textContent: 'Brief is with the studio.' }),
+        el('p', { textContent: 'We will reply to the contact you gave.' })));
       said.push({ role: 'user', content: 'I just sent the brief form.' });
       call?.tell('I just sent the brief form.');
     } else {
@@ -188,19 +226,28 @@ function offerCard(o) {
       location.assign(url);
     } catch { bad.hidden = false; pay.disabled = false; }
   };
-  add(el('div', { className: 'card' }, el('h3', { textContent: o.name }), el('p', { className: 'price', textContent: o.price }), o.description ? el('p', { textContent: o.description }) : null, bad, pay, el('p', { className: 'm note', textContent: 'Secure checkout by Stripe.' })));
+  add(el('div', { className: 'card offer' },
+    el('div', { className: 'offer-top' }, el('h3', { textContent: o.name }), el('span', { className: 'price', textContent: o.price })),
+    o.description ? el('p', { className: 'desc', textContent: o.description }) : null,
+    bad, pay, el('p', { className: 'fineprint', textContent: 'Secure checkout by Stripe · one-time payment' })));
 }
 
 /* Live voice. The two l's move with the voices. */
 async function startCall() {
   if (call) return;
   log.querySelector('.tips')?.remove();
-  const status = box.querySelector('.live p'), bars = box.querySelectorAll('.meter i');
+  const status = box.querySelector('.live p'), time = box.querySelector('.live time'), bars = box.querySelectorAll('.meter i');
   const me = call = { tell() {}, done: false };
   const gone = () => call !== me;
   box.classList.add('calling');
   status.textContent = 'Allow your microphone to start';
+  time.textContent = '00:00';
   bubble('Live calls are transcribed and handled by Google AI. Please keep passwords and card numbers off the call.', 'note');
+  const t0 = Date.now();
+  me.clock = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    time.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }, 1000);
   try {
     me.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     if (gone()) return me.mic.getTracks().forEach(t => t.stop());
@@ -270,6 +317,7 @@ function endCall(message = 'Call ended. You can keep typing here.') {
   const c = call;
   if (!c) return;
   call = null;
+  clearInterval(c.clock);
   clearTimeout(c.wait); clearTimeout(c.limit);
   c.wire?.({ event_type: 'interaction.complete' }); // Stops the per-minute charge right away.
   c.mic?.getTracks().forEach(t => t.stop());

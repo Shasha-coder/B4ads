@@ -33,7 +33,7 @@ export const films = [
     "sells": "Pre-workout energy",
     "line": "Two friends live in the tub. Then the spoon comes.",
     "bg": "#5cc4cc",
-    "ink": "#0c2a44",
-    "mark": "#0c2a44"
+    "ink": "#0b3b3c",
+    "mark": "#ee4b2b"
   }
 ];

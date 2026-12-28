@@ -12,19 +12,23 @@ root.classList.add('js');
 /* The reel: shut the doors, change the room, open on the next film. */
 let now = 0, busy = false, paused = calm || thrifty, seen = true;
 const pauseBtn = $('[data-pause]');
+const progress = $('[data-progress]');
+const total = $('[data-total]');
+if (total) total.textContent = String(films.length).padStart(2, '0');
 
-/* Films colour the page. The last section has a colour of its own. */
-const sky = { bg: '#5cc4cc', ink: '#12352f', mark: '#12352f' };
-let low = false;
+/* Films colour the page. Each section below sets its own palette. */
 function paint() {
-  const c = low ? sky : films[now];
-  for (const k of ['bg', 'ink', 'mark']) root.style.setProperty('--' + k, c[k]);
-  $('meta[name=theme-color]').content = c.bg;
+  const f = films[now];
+  for (const k of ['bg', 'ink', 'mark']) root.style.setProperty('--' + k, f[k]);
+  $('meta[name=theme-color]').content = f.bg;
 }
 function room(f) {
   paint();
+  const i = Math.max(0, films.indexOf(f));
   $('[data-title]').textContent = f.title;
   $('[data-sells]').textContent = f.sells;
+  const num = $('[data-num]');
+  if (num) num.textContent = String(i + 1).padStart(2, '0');
 }
 function run() {
   if (!paused && seen && !theatre.open && !document.hidden) screen.play().catch(() => {});
@@ -32,6 +36,7 @@ function run() {
 }
 function load(f) {
   screen.poster = `/media/${f.id}.webp`;
+  if (progress) progress.style.transform = 'scaleX(0)';
   if (paused && !screen.src) return;
   screen.src = src(f);
   screen.preload = 'auto';
@@ -57,6 +62,11 @@ export async function show(id) {
 }
 const step = () => show((now + 1) % films.length);
 screen.addEventListener('ended', () => (root.classList.contains('with-lu') ? screen.play().catch(() => {}) : step())); // Hold the film while Lu talks about it.
+screen.addEventListener('timeupdate', () => {
+  if (!progress) return;
+  const d = screen.duration;
+  progress.style.transform = `scaleX(${d > 0 && Number.isFinite(d) ? Math.min(1, screen.currentTime / d) : 0})`;
+});
 $('[data-next]').addEventListener('click', step);
 function setPaused(v) {
   paused = v;
@@ -73,6 +83,7 @@ new IntersectionObserver(([e]) => {
   run();
 }, { threshold: [0, .25, .5] }).observe(stage);
 
+room(films[now]);
 setPaused(paused);
 wait(650).then(() => { stage.classList.add('open', 'ready'); run(); });
 
@@ -120,24 +131,28 @@ range.addEventListener('input', () => slide.style.setProperty('--cut', range.val
 /* The wall of films. Only the open door plays. */
 const wall = $('.doors');
 const wide = matchMedia('(min-width: 821px)');
-for (const f of films) {
+films.forEach((f, i) => {
   const b = document.createElement('button');
   b.className = 'door';
   b.type = 'button';
   b.style.setProperty('--d', f.bg);
   b.style.setProperty('--i', f.ink);
+  const no = document.createElement('i');
+  no.className = 'no';
+  no.setAttribute('aria-hidden', 'true');
+  no.textContent = String(i + 1).padStart(2, '0');
   const img = new Image(480, 854);
   img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.src = `/media/${f.id}.webp`;
   const name = document.createElement('span'), small = document.createElement('small');
   small.textContent = f.sells;
   name.append(f.title, small);
-  b.append(img, name);
+  b.append(img, no, name);
   b.setAttribute('aria-label', `Watch ${f.title}. ${f.line}`);
   b.addEventListener('pointerenter', () => wide.matches && openDoor(b, f));
   b.addEventListener('focus', () => wide.matches && openDoor(b, f));
   b.addEventListener('click', () => play(f.id));
   wall.append(b);
-}
+});
 function openDoor(b, f) {
   if (b.classList.contains('on') && $('video', b)) return;
   for (const d of wall.children) { d.classList.toggle('on', d === b); $('video', d)?.remove(); }
@@ -154,9 +169,6 @@ new IntersectionObserver(([e]) => {
   else for (const d of wall.children) $('video', d)?.remove();
 }, { threshold: .3 }).observe(wall);
 
-/* The last section takes the page to its own colour. */
-new IntersectionObserver(([e]) => { low = e.isIntersecting; paint(); }, { rootMargin: '-50% 0px -50% 0px' }).observe($('.yours'));
-
 /* Lu loads only when someone wants to talk. */
 let lu;
 const agent = () => (lu ??= import('./agent.js').then(m => m.start({ films, show, play, closeTheatre: () => theatre.open && theatre.close() })));
@@ -169,11 +181,13 @@ document.addEventListener('click', async e => {
   if (theatre.open) theatre.close();
   (await agent()).open(about);
 });
-$('[data-ask]').addEventListener('submit', async e => {
+const ask = $('[data-ask]');
+ask.addEventListener('submit', async e => {
   e.preventDefault();
-  const input = e.target.sell, text = input.value.trim();
+  const input = ask.sell, text = input.value.trim();
   if (!text) return;
-  (await agent()).open(`I sell: ${text}. What would my impossible moment be?`);
   input.value = '';
+  (await agent()).open(`I sell: ${text}. What would my impossible moment be?`);
 });
+for (const chip of document.querySelectorAll('[data-fill]')) chip.addEventListener('click', () => { ask.sell.value = chip.dataset.fill; ask.requestSubmit(); });
 if (/^#(talk|paid)$/.test(location.hash)) agent().then(a => a.open('', location.hash.slice(1)));
