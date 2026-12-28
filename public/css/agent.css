@@ -1,10 +1,10 @@
 /* Lu panel: cream paper, teal header, cherry accents. Matches the site palette. */
-.lu{position:fixed;z-index:30;right:20px;bottom:20px;top:20px;width:min(430px,calc(100vw - 40px));display:flex;flex-direction:column;background:#fffaf0;color:#0b3b3c;--ink:#0b3b3c;--bg:#fffaf0;--cherry:#ee4b2b;--sun:#ffc531;--cream:#fff6e6;border:2px solid #0b3b3c;border-radius:22px;overflow:hidden;box-shadow:0 26px 70px rgba(11,59,60,.32);transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s;font-size:17px;line-height:1.45}
+.lu{position:fixed;z-index:30;right:20px;bottom:20px;top:20px;width:min(430px,calc(100vw - 40px));display:flex;flex-direction:column;background:#fffaf0;color:#0b3b3c;--ink:#0b3b3c;--bg:#fffaf0;--cherry:#ee4b2b;--sun:#ffc531;--cream:#fff6e6;border:0;border-radius:24px;overflow:hidden;box-shadow:0 34px 90px -18px rgba(11,59,60,.55);transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility .5s;font-size:17px;line-height:1.45}
 .lu.in{transform:none;visibility:visible}
 .lu [hidden]{display:none!important}
 .lu-scrim{display:none}
 
-.lu header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:#0b3b3c;color:#fff6e6;border-bottom:2px solid #0b3b3c}
+.lu header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:#0b3b3c;color:#fff6e6}
 .lu .lu-ava{flex:none;width:42px;height:42px;border-radius:50%;background:#ffc531;color:#0b3b3c;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.02em}
 .lu header .id{flex:1;min-width:0;line-height:1.15;font-size:13px}
 .lu header strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.05}
@@ -30,20 +30,20 @@
 @keyframes lu-msg{from{opacity:0;transform:translateY(8px)}}
 
 .lu .tips{display:flex;flex-wrap:wrap;gap:8px}
-.lu .tips button{border:1.5px solid #0b3b3c;background:#fffdf8;border-radius:999px;padding:8px 14px;font-weight:500;font-size:15px;color:#0b3b3c;transition:background-color .2s,color .2s,transform .2s}
+.lu .tips button{border:0;background:#f1e8d6;border-radius:999px;padding:9px 15px;font-weight:500;font-size:15px;color:#0b3b3c;transition:background-color .2s,color .2s,transform .2s}
 .lu .tips button:hover{background:#0b3b3c;color:#fff6e6;transform:translateY(-1px)}
 
-.lu .card{border:2px solid #0b3b3c;border-radius:18px;padding:16px;display:grid;gap:12px;background:#fffdf8;box-shadow:4px 4px 0 #0b3b3c;align-self:stretch;animation:lu-msg .28s cubic-bezier(.2,.8,.2,1) both}
+.lu .card{border:0;border-radius:20px;padding:18px;display:grid;gap:12px;background:#fffdf8;box-shadow:0 16px 34px -20px rgba(11,59,60,.45);align-self:stretch;animation:lu-msg .28s cubic-bezier(.2,.8,.2,1) both}
 .lu .card h3{font-size:21px;line-height:1.1;letter-spacing:-.01em}
 .lu .card-head p{margin-top:5px;font-size:14px;line-height:1.35;color:#4d5f5c}
 .lu .fld{display:grid;gap:4px}
 .lu .lbl{font-size:13px;font-weight:600;letter-spacing:.01em;color:#0b3b3c}
 .lu .lbl b{color:#ee4b2b}
-.lu .card input,.lu .card textarea{font-size:16px;border:1.5px solid #7d8e8a;border-radius:11px;padding:10px 12px;background:#fff;width:100%;font-weight:400;resize:vertical;color:#12201f}
-.lu .card :is(input,textarea):focus{outline:2px solid #0b3b3c;outline-offset:1px;border-color:#0b3b3c}
+.lu .card input,.lu .card textarea{font-size:16px;border:0;border-radius:12px;padding:11px 13px;background:#f5efe2;width:100%;font-weight:400;resize:vertical;color:#12201f;transition:background-color .2s}
+.lu .card :is(input,textarea):focus{outline:2px solid #0b3b3c;outline-offset:1px;background:#fff}
 .lu .card .trap{position:absolute;left:-9999px}
 .lu .card .bad{color:#b3261a;font-size:14px;font-weight:500}
-.lu .card .btn.big{width:100%;padding:13px 18px;font-size:16.5px;background:#ee4b2b;border-color:#0b3b3c;color:#fff6e6}
+.lu .card .btn.big{width:100%;padding:14px 18px;font-size:16.5px;background:#ee4b2b;color:#fff6e6}
 .lu .card .btn.big:hover{background:#f25a37}
 .lu .card .btn.big:disabled{opacity:.6;pointer-events:none}
 .lu .done{display:grid;justify-items:start;gap:8px;padding:4px 0}
@@ -57,9 +57,9 @@
 .lu .desc{font-size:15px;color:#3d4f4c;line-height:1.4}
 .lu .fineprint{font-size:13px;color:#5b6c69}
 
-.lu .film{border:2px solid #0b3b3c;border-radius:16px;padding:10px;background:#fffdf8;display:flex;gap:12px;align-items:center;text-align:left;box-shadow:4px 4px 0 #0b3b3c;transition:transform .2s,box-shadow .2s;animation:lu-msg .28s cubic-bezier(.2,.8,.2,1) both}
-.lu .film:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0b3b3c}
-.lu .film .thumb{position:relative;flex:none;width:78px;border-radius:10px;overflow:hidden;display:block;border:1.5px solid #0b3b3c;background:#0b3b3c;line-height:0}
+.lu .film{border:0;border-radius:18px;padding:10px;background:#fffdf8;display:flex;gap:12px;align-items:center;text-align:left;box-shadow:0 16px 32px -20px rgba(11,59,60,.45);transition:transform .2s,box-shadow .2s;animation:lu-msg .28s cubic-bezier(.2,.8,.2,1) both}
+.lu .film:hover{transform:translateY(-2px);box-shadow:0 22px 38px -20px rgba(11,59,60,.5)}
+.lu .film .thumb{position:relative;flex:none;width:78px;border-radius:12px;overflow:hidden;display:block;border:0;background:#0b3b3c;line-height:0}
 .lu .film .thumb img{display:block;width:100%;height:auto}
 .lu .film .play-ic{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,59,60,.28)}
 .lu .film .play-ic svg{width:30px;height:30px;fill:#fff6e6;stroke:none}
@@ -69,17 +69,17 @@
 .lu .film-copy .sells{font-size:14px;color:#3d4f4c;line-height:1.3}
 .lu .film-copy em{font-style:normal;font-weight:600;font-size:14px;margin-top:4px;color:#0b3b3c;text-decoration:underline;text-underline-offset:3px}
 
-.lu .say-it{display:flex;gap:8px;align-items:center;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-top:1.5px solid #e2d8c4;background:#fffaf0}
-.lu .say-it input{flex:1;min-width:0;border:1.5px solid #7d8e8a;border-radius:999px;padding:11px 16px;background:#fff;font-size:16.5px;color:#12201f}
+.lu .say-it{display:flex;gap:8px;align-items:center;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-top:0;background:#fffaf0;box-shadow:0 -14px 28px -24px rgba(11,59,60,.45)}
+.lu .say-it input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 17px;background:#f3ecdf;font-size:16.5px;color:#12201f;transition:background-color .2s}
 .lu .say-it input::placeholder{color:#6b7a77}
-.lu .say-it input:focus{outline:2px solid #0b3b3c;outline-offset:1px;border-color:#0b3b3c}
-.lu .send{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #0b3b3c;background:#ee4b2b;color:#fff6e6;display:grid;place-items:center;padding:0;transition:transform .2s,opacity .2s}
+.lu .say-it input:focus{outline:2px solid #0b3b3c;outline-offset:1px;background:#fff}
+.lu .send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#ee4b2b;color:#fff6e6;display:grid;place-items:center;padding:0;box-shadow:0 10px 20px -8px rgba(238,75,43,.6);transition:transform .2s,opacity .2s}
 .lu .send:hover{transform:translateY(-2px)}
 .lu .send:active{transform:scale(.94)}
 .lu .send svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .lu.busy .send{opacity:.45;pointer-events:none}
 
-.lu .live{display:none;align-items:center;gap:14px;padding:13px 16px;background:#ffc531;color:#0b3b3c;border-top:2px solid #0b3b3c}
+.lu .live{display:none;align-items:center;gap:14px;padding:13px 16px;background:#ffc531;color:#0b3b3c}
 .lu.calling .live{display:flex}
 .lu.calling .say-it,.lu.calling .call{display:none}
 .lu .meter{display:flex;align-items:flex-end;gap:4px;height:44px}
@@ -87,12 +87,12 @@
 .lu .live-copy{flex:1;min-width:0;line-height:1.2}
 .lu .live p{font-weight:600;line-height:1.2;font-size:15px}
 .lu .live time{font-size:13px;opacity:.75;font-variant-numeric:tabular-nums;display:block;margin-top:2px}
-.lu .live .btn{padding:9px 14px;font-size:14px;background:#0b3b3c;color:#fff6e6;border-color:#0b3b3c;flex:none}
+.lu .live .btn{padding:9px 14px;font-size:14px;background:#0b3b3c;color:#fff6e6;flex:none}
 
 @media (max-width:820px){
   .lu-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(11,59,60,.5);opacity:0;pointer-events:none;transition:opacity .35s}
   .with-lu .lu-scrim{opacity:1;pointer-events:auto}
-  .lu{inset:auto 0 0;width:auto;height:min(88dvh,780px);border-radius:22px 22px 0 0;border-width:2px 0 0;transform:translateY(105%)}
+  .lu{inset:auto 0 0;width:auto;height:min(88dvh,780px);border-radius:24px 24px 0 0;transform:translateY(105%)}
   .lu::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:99px;background:rgba(255,246,230,.5);z-index:3}
   .lu header{padding-top:18px}
   .lu .m{max-width:90%}
