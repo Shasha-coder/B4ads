@@ -78,7 +78,7 @@ function setPaused(v) {
 pauseBtn.addEventListener('click', () => setPaused(!paused));
 document.addEventListener('visibilitychange', run);
 new IntersectionObserver(([e]) => {
-  seen = e.intersectionRatio > .25;
+  seen = e.intersectionRatio > .5;
   root.classList.toggle('scrolled', !seen);
   run();
 }, { threshold: [0, .25, .5] }).observe(stage);
