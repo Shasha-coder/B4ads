@@ -1,4 +1,4 @@
-/* B4ADS — film carousel, how-it-works motion graphic, chat popup, lead form. Vanilla JS. */
+/* Adillu — film carousel, how-it-works motion graphic, chat popup, lead form. Vanilla JS. */
 (function () {
   'use strict';
 
@@ -378,7 +378,7 @@
         var av = document.createElement('span');
         av.className = 'msg-avatar';
         av.setAttribute('aria-hidden', 'true');
-        av.textContent = 'B4';
+        av.textContent = 'Lu';
         msg.appendChild(av);
       }
       var body = document.createElement('div');
@@ -454,7 +454,7 @@
     };
 
     var conceptMailto = function () {
-      var subject = 'B4ADS brief — ' + brief.business;
+      var subject = 'Adillu brief — ' + brief.business;
       var body = 'Business: ' + brief.business +
         '\nProblem (Before): ' + brief.problem +
         '\nSolution (After): ' + brief.solution +
@@ -466,7 +466,7 @@
       state = 'idle';
       var card =
         '<div class="concept">' +
-          '<div class="concept-head"><span>Your film concept</span><b>B4ADS</b></div>' +
+          '<div class="concept-head"><span>Your film concept</span><b>Adillu</b></div>' +
           '<div class="concept-row before"><span>Before — the problem</span><strong>' + esc(brief.problem) + '</strong></div>' +
           '<div class="concept-row after"><span>After — the solution</span><strong>' + esc(brief.solution) + '</strong></div>' +
           '<div class="concept-foot">' + esc(brief.business) + ' · 12 seconds · 9:16 + 16:9 · 48-hour turnaround</div>' +
@@ -478,7 +478,7 @@
       });
     };
 
-    /* ---------- what B4 knows ---------- */
+    /* ---------- what Lu knows ---------- */
     var RULES = [
       ['how', /\b(how (does|do|would|can)|how it works|process|steps?|work)\b/i],
       ['fast', /\b(fast|quick|quickly|long|turnaround|time|deadline|when|hours?|days?|deliver|delivered|delivery)\b/i],
@@ -486,7 +486,7 @@
       ['send', /\b(send|need|needs|provide|supply|give|upload|footage|photos?|pictures?|clips?|brief|what do i)\b/i],
       ['meaning', /\b(before|after|problem|solution|proof|mean|means|meaning|explain|explains)\b/i],
       ['example', /\b(example|examples|sample|samples|show|see|reel|films?|videos?|demo|work)\b/i],
-      ['who', /\b(who|about|what do you|what is this|what is b4ads|company|studio|service)\b/i],
+      ['who', /\b(who|about|what do you|what is this|what is adillu|company|studio|service)\b/i],
       ['greet', /^(hi|hey|hello|yo|sup|hiya)\b/i],
       ['thanks', /\b(thanks|thank you|cheers|great|cool|nice|love it|perfect|awesome)\b/i],
       ['start', /\b(start|begin|build|draft|create|launch|ready|go|yes|yeah|yep|sure|ok|okay|make (me|my)|get started|brief me)\b/i]
@@ -518,7 +518,7 @@
         chips: ['Start my ad →', 'How does it work?']
       },
       who: {
-        text: "B4ADS is a **done-for-you** ad studio for businesses with a clear fix. You brief us once; we cut the Before / After film for you. No shoot days, no software to learn.",
+        text: "Adillu is a **done-for-you** ad studio for businesses with a clear fix. You brief us once; we cut the Before / After film for you. No shoot days, no software to learn.",
         chips: ['How does it work?', 'What do I send?', 'Start my ad →']
       },
       greet: {
@@ -596,7 +596,7 @@
 
     var INTRO = [
       "Hey — I'm right here! How can I help?",
-      "B4ADS is a **done-for-you** ad studio: you tell us the ad you want, we send back a finished **Before / After** film. **Before** is the problem, **After** is the solution — same frame, the change is the proof.",
+      "Adillu is a **done-for-you** ad studio: you tell us the ad you want, we send back a finished **Before / After** film. **Before** is the problem, **After** is the solution — same frame, the change is the proof.",
       "Ask me how it works, what you send, how fast it is, or what it costs. Or hit **Start my ad** and I'll draft your first one right here."
     ];
 
@@ -1073,7 +1073,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          _subject: 'New B4ADS ad request — ' + first + ' ' + last,
+          _subject: 'New Adillu ad request — ' + first + ' ' + last,
           _template: 'table',
           _captcha: 'false',
           'First name': first,

@@ -1,89 +1,91 @@
-# B4ADS — Before is the problem. After is the proof.
+# Adillu — Ads with one impossible moment
+
+Adillu is a film studio that makes short video ads built around one impossible
+moment. Plain HTML, CSS and JavaScript in `public/`. Small server functions in
+`api/`. No database, no packages, no build.
 
 ```
-- Top:     white page + very tiny halftone dots (assets/dots.svg); brand left,
-           center pill nav (Show / How it works / Search), right: Get ads videos.
-           Film carousel: big center card (copy + video) flanked by portrait video
-           cards, far cards peeking. Front film plays muted; on end the row scrolls
-           one card over and the next film plays — endlessly.
-           Floating "Talk to us" pill at the foot of the hero (opens the chat popup).
-- How:     "Three steps. Zero lift." — two columns under the heading: LEFT the
-           stacked steps (01 You brief / 02 We build / 03 You post + the note),
-           RIGHT the independent ETS film Skip the Circles (1:1, 13.3 s).
-           A parking loop transforms into a transit line on game night.
-           Autoplays muted in view, loops; stacks steps-then-video on mobile.
-- Search:  nav "Search" (round button on mobile) opens a full-screen search. All
-           films loop fast in a marquee; typing or chips filter by name / tags /
-           meta (landscaping → sodly; headlights → REVIK;
-           ETS → the ETS film). "All" clears. Tap a result: carousel films jump into
-           the big carousel card; ETS scrolls to the featured film.
-- Chat:     draggable popup (open from "Talk to us" pill / text link). Greeting
-           "Hey — I'm right here! How can I help?", scripted B4 agent + brief flow.
-- Form:     every "Get ads videos" button swipes in the full-page white/orange form
-           (name, email, ads select, language English/French/Spanish, details).
-           Submits to the studio inbox via FormSubmit (address never on the page).
+public/
+  index.html            opening doors, before/after slider, film wall, brief form, theatre
+  css/site.css          palette, hero door animation, lower sections, motion
+  css/agent.css         Lu panel: chat, brief form, offer cards, live call
+  js/site.js            opening reel, colour changes, slider, film wall, form chips
+  js/films.js           film index (title, what it sells, line, colours)
+  js/agent.js           Lu chat, tools, brief form, live voice
+  media/                silent loops, full films, posters, stills, share image
+  fonts/                Outfit variable font
+api/
+  chat.js               streams Lu's replies from DeepSeek
+  voice.js              live voice token + WebRTC answer from Google
+  lead.js               sends a brief to the studio inbox (Resend)
+  checkout.js           Stripe Checkout sessions
+  stripe-webhook.js     paid notifications
+  config.js             public feature flags and package list
+lib/                    shared agent rules, email, Stripe, HTTP guard
+tests/api.test.mjs      API tests against local stand-ins
+tools/dev.mjs           local server with Vercel-style routes and headers
+tools/add_film.py       cuts a new film into loop, full film and poster
 ```
 
-Palette: `#ffffff` page · `#f9f1ec` soft surfaces · `#ff402a` accent · `#141414` ink.
-Fonts: Flodesk Sans (400/500) for everything, Courier Prime for tiny mono labels.
+## Sections
 
-```
-index.html    header, 5 carousel cards, how (3 steps), featured ETS film,
-              search overlay, chat popup, lead form
-review.html   ETS first, then REVIK, brikk and sodly with playback controls
-styles.css    carousel, steps, featured, search + marquee, popups, palette
-main.js       carousel engine, featured video, search (FILMS index + filter + marquee
-              playback), chat popup, lead form
-assets/
-  dots.svg                     tiny halftone dot background (1568×600)
-  videos/{revik,brikk,sodly}.mp4   11 s concept films, 480×640
-  videos/reset-interior.mp4    fictional detailing demo, 480×640, 10.2 s
-  videos/ets-skip-the-circles.mp4   independent ETS concept, 480×480, 13.3 s
-  videos/deck-*.mp4            one active kitchen study and archived samples
-  posters/                     JPEG covers for carousel, featured film and search
-  fonts/                       flodesk-sans-400/500, courier-prime-400/700
-dev-server.mjs                 static server with HTTP Range
-```
+- **Stage:** the `adi || u` logo is two doors framing the opening film. On end
+  the doors shut, the page colour changes and the next film opens. Pause,
+  next-film, film counter and a thin play-progress bar sit beside it. "Get your
+  ad" opens Lu; "Play with sound" opens the theatre.
+- **Ticker:** cherry-red strip between the stage and the proof section.
+- **Proof:** cream section with the Hush before/after slider. Drag the pole
+  between the noisy train and the quiet forest.
+- **Films:** forest-green film wall. Doors open wide on hover/focus and play a
+  muted loop; tap opens the full film with sound in the theatre.
+- **What goes into yours:** sky-blue section. Four numbered cards (idea, camera,
+  sound, ending) and the "What do you sell?" form. Example chips submit
+  instantly; Lu pitches one impossible moment back.
+- **Lu:** chat drawer with greeting chips, streaming replies, film cards, brief
+  form, optional package cards, WhatsApp link and live voice call (when keys
+  are set). If the text model is unreachable, Lu offers the brief form
+  prefilled with what you typed so the studio still gets the request.
+- **Theatre:** full film with sound, plus a "I want one like this" button that
+  opens Lu with the film named.
 
-## Portfolio
-Reset is a fictional illustration of interior extraction. The ETS film is an
-independent game-night transit concept. Neither is a client testimonial.
-The five concept films are 24 fps H.264 with AAC and fast-start metadata.
-The originals are unreferenced and remain available for comparison.
+Palette follows the reference colour-blocking: sun `#ffc531`, deep teal ink
+`#0b3b3c`, cream `#fff6e6`, cherry `#ee4b2b`, sea `#5cc4cc`, forest `#0f3d2e`.
+Each film also carries its own `bg` / `ink` / `mark` in `public/js/films.js`.
 
 ## Run locally
 
 ```bash
-cd B4ads
-node dev-server.mjs 8000
-# open http://127.0.0.1:8000/
+node tools/dev.mjs 8180
+# http://localhost:8180
 ```
 
-## Add or rename a film for search
+Node 22+. Copy `.env.example` to `.env.local` for keys. `npm test` runs the API
+tests with stand-ins and costs nothing. See `docs/SETUP.md` for deployment.
 
-`main.js` → `FILMS` array (inside the SEARCH block):
+## Add a film
 
-```js
-{ name: 'Reset Auto Detailing', meta: 'Auto detailing · Concept ad · 0:10',
-  tags: 'auto detailing interior coffee stain',   // search keywords
-  src: 'assets/videos/reset-interior.mp4', poster: 'assets/posters/reset-interior.jpg',
-  carousel: 3 }   // index of the matching reel card, or -1 to scroll to #featured
+```bash
+python tools/add_film.py FILM.mp4 --id name --title "Name" --sells "What it sells" \
+  --line "What happens" --start 2 --length 8 \
+  --bg "#ffc531" --ink "#0b3b3c" --mark "#0b3b3c"
 ```
 
-Search is token-based: every typed word must appear in name, tags or meta
-(`house renovation` → the four kitchen films; `ets` / `lrt` → the ETS film).
+It writes the silent loop, the full film and the poster, then adds the film to
+`public/js/films.js`. The first film opens the site. `--start` and `--length`
+choose the hook.
 
 ## Notes
 
-- **Carousel:** `data-pos` (`0, ±1, ±2`) drives the slots; active video `ended` calls
-  `next()`, duration fallback timer; off-screen cards `inert`; videos `preload="none"`;
-  corner speaker unmutes the front film; pause + next buttons; reduced motion shows
-  the first poster until Play.
-- **Search:** filter runs on `input`; chips set the query; `All` chip or the clear ×
-  resets; Enter opens a single match; Esc / Close leaves; background inert + scroll
-  locked; marquee videos play only while visible; clone set is `aria-hidden`.
-- **Lead form:** posts JSON to `https://formsubmit.co/ajax/<studio inbox>`; the
-  address is assembled in JS and never rendered. FormSubmit needs a one-time
-  activation click in the inbox on the first submission.
-- **Before going live:** the four remaining kitchen clips are placeholders; activate FormSubmit
-  once; make the repo public → Settings → Pages → Deploy from `main` / root.
+- **CSP:** `vercel.json` allows only same-origin scripts/styles/media. Keep new
+  assets local and inline styles out of HTML; set CSS custom properties from JS
+  via CSSOM instead.
+- **Fast:** videos use `preload="none"` and load only the active film/loop;
+  offscreen loops are paused; loops are skipped for reduced motion or Save-Data.
+- **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
+  override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
+  needs topping up; the UI falls back to the brief form.
+- **Leads:** sent by Resend to `LEAD_TO`; nothing is reported as sent unless the
+  provider accepted it.
+- **Legacy files:** the older root site (`index.html`, `main.js`, `styles.css`,
+  `review.html`, `assets/`) is kept for reference and rebranded to Adillu. The
+  deployable site is `public/` as set in `vercel.json`.
