@@ -10,6 +10,7 @@
 .lu header strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.05}
 .lu header .id span{display:flex;align-items:center;gap:6px;opacity:.82;font-size:12.5px;margin-top:3px}
 .lu header .id .on{width:8px;height:8px;border-radius:50%;background:#6ee7a8;box-shadow:0 0 0 3px rgba(110,231,168,.18);animation:lu-pulse 2.4s ease-in-out infinite}
+.lu header .id .on.off{background:#ffc531;box-shadow:0 0 0 3px rgba(255,197,49,.2);animation:none}
 @keyframes lu-pulse{50%{opacity:.45}}
 .lu .x{border:0;background:none;width:42px;height:42px;padding:9px;border-radius:50%;color:#fff6e6;display:grid;place-items:center;flex:none}
 .lu .x:hover{background:rgba(255,246,230,.12)}

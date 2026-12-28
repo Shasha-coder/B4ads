@@ -33,18 +33,20 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   the doors shut, the page colour changes and the next film opens. Pause,
   next-film, film counter and a thin play-progress bar sit beside it. "Get your
   ad" opens Lu; "Play with sound" opens the theatre.
-- **Ticker:** cherry-red strip between the stage and the proof section.
 - **Proof:** cream section with the Hush before/after slider. Drag the pole
   between the noisy train and the quiet forest.
 - **Films:** forest-green film wall. Doors open wide on hover/focus and play a
   muted loop; tap opens the full film with sound in the theatre.
-- **What goes into yours:** sky-blue section. Four numbered cards (idea, camera,
-  sound, ending) and the "What do you sell?" form. Example chips submit
-  instantly; Lu pitches one impossible moment back.
+- **What goes into yours:** sky-blue section with a full-width headline, a dark
+  teal ask card and four numbered cards (idea, camera, sound, ending) in a 2×2
+  grid. Example chips submit instantly; Lu asks what you sell first and pitches
+  one impossible moment back.
 - **Lu:** chat drawer with greeting chips, streaming replies, film cards, brief
   form, optional package cards, WhatsApp link and live voice call (when keys
-  are set). If the text model is unreachable, Lu offers the brief form
-  prefilled with what you typed so the studio still gets the request.
+  are set). Lu greets, asks what you sell and learns what the ad should make
+  people feel before showing a form. If the text model is unreachable, a small
+  local flow keeps the same tone, answers greetings and basics, then offers the
+  brief form prefilled with what it learned so the studio still gets the request.
 - **Theatre:** full film with sound, plus a "I want one like this" button that
   opens Lu with the film named.
 
@@ -83,7 +85,8 @@ choose the hook.
   offscreen loops are paused; loops are skipped for reduced motion or Save-Data.
 - **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
   override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
-  needs topping up; the UI falls back to the brief form.
+  needs topping up; Lu switches to a small local flow that greets, asks
+  questions and then offers the prefilled brief form.
 - **Leads:** sent by Resend to `LEAD_TO`; nothing is reported as sent unless the
   provider accepted it.
 - **Legacy files:** the older root site (`index.html`, `main.js`, `styles.css`,
