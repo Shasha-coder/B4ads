@@ -11,6 +11,35 @@ const down = () => { log.scrollTop = log.scrollHeight; };
 const add = n => { log.append(n); down(); return n; };
 const bubble = (text, who = '') => add(el('div', { className: `m ${who}`.trim(), textContent: text }));
 const sellingFrom = t => String(t || '').replace(/^I sell:\s*/i, '').split(/(?:\.\s+|\?\s+)(?:What|Can|Could|Do|How|Is|Tell)\b/i)[0].replace(/[.?!\s]+$/, '').slice(0, 500);
+const GREET = /^(hi+|hello+|hey+|yo+|hiya|howdy|sup|good\s+(morning|afternoon|evening)|hola|bonjour|salut|salam|assalam[uo]?\s*alaikum)\b[\s!,.?]*$/i;
+const THANKS = /^(thanks|thank you|thx|cheers|bye|goodbye|see ya|later)\b/i;
+const HELP = /\b(what do you do|what is (this|adillu)|who are you|how does (this|it) work|what can you do|help|services?)\b/i;
+const FILM = /\b(film|films|work|portfolio|show me|best film|example|examples)\b/i;
+const PRICE = /\b(price|prices|pricing|cost|costs|how much|quote|budget|charge)\b/i;
+const FAST = /\b(how fast|how long|turnaround|deadline|when can|timeline)\b/i;
+const CONTACT = /\b(contact|email|e-mail|call me|phone|whatsapp|speak to (a )?human|talk to (a )?human|real person)\b/i;
+const PITCH = /\b(pitch|idea|impossible moment|ad idea|concept)\b/i;
+const ASK_AD = /\b(need|want|looking for|interested in|make me|help me with)\b.*\b(ad|ads|video|videos|commercial|promo|marketing)\b/i;
+const lowerFirst = s => (s ? s[0].toLowerCase() + s.slice(1) : s);
+let chatDown = false;                 // Live model unreachable: keep the conversation going locally.
+const desk = { selling: '', wish: '' }; // What the local flow has learned so far.
+function productOf(t) {
+  const raw = String(t || '').trim();
+  if (!raw) return '';
+  const s = raw.replace(/^(hi+|hello+|hey+|yo+)[,!.\s]+/i, '').trim();
+  if (s.length < 2 || GREET.test(s) || THANKS.test(s) || CONTACT.test(s) || ASK_AD.test(s)) return '';
+  if ((PRICE.test(s) || FAST.test(s) || FILM.test(s) || PITCH.test(s) || HELP.test(s)) && s.split(/\s+/).length < 8) return '';
+  const out = sellingFrom(s).replace(/^(i|we)\s+(sell|make|run|own|have|offer|do)\s*:?\s+/i, '').replace(/^my (business|brand|company|shop|store|product)\s+(is|sells|makes|does)\s+/i, '').replace(/^(it'?s|it is)\s+/i, '').replace(/^["']|["']$/g, '').trim();
+  if (!out || out.length > 140) return '';
+  return out[0].toUpperCase() + out.slice(1);
+}
+function goOffline() {
+  chatDown = true;
+  const st = box?.querySelector('header .id span');
+  if (!st) return;
+  st.lastChild.textContent = 'AI producer · briefs by email';
+  st.querySelector('.on')?.classList.add('off');
+}
 
 export async function start(context) {
   ctx = context;
@@ -50,6 +79,7 @@ let from;
 async function open(message = '', state = '') {
   from = document.activeElement;
   config ??= await fetch('/api/config').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!config.chat) goOffline();
   box.querySelector('.call').hidden = !config.voice || !window.RTCPeerConnection || !navigator.mediaDevices;
   void box.offsetWidth;
   box.classList.add('in');
@@ -59,12 +89,10 @@ async function open(message = '', state = '') {
     bubble('Thank you. Stripe is confirming your payment and will email your receipt. The studio gets a message as soon as it clears.');
   } else if (!log.children.length && !message) {
     bubble("Hi, I'm Lu — Adillu's AI producer. Tell me what you sell and I'll pitch you one impossible moment for it. Free.");
-    if (config.chat) {
-      const tips = el('div', { className: 'tips' });
-      for (const t of ['Pitch me an idea', 'Show me your best film', 'What does it cost?', 'How fast can you make it?'])
-        tips.append(el('button', { type: 'button', textContent: t, onclick: () => { tips.remove(); send(t); } }));
-      add(tips);
-    }
+    const tips = el('div', { className: 'tips' });
+    for (const t of ['Pitch me an idea', 'Show me your best film', 'What does it cost?', 'How fast can you make it?'])
+      tips.append(el('button', { type: 'button', textContent: t, onclick: () => { tips.remove(); send(t); } }));
+    add(tips);
   }
   if (message) send(message); else if (matchMedia('(min-width: 821px)').matches) field.focus();
 }
@@ -76,12 +104,7 @@ async function send(content) {
   log.querySelector('.tips')?.remove();
   bubble(content, 'me');
   said.push({ role: 'user', content });
-  const selling = sellingFrom(content);
-  if (!config.chat) {
-    bubble("Lu's chat is offline right now, but the studio reads every brief. Leave your details and we'll reply by email.", 'note');
-    briefForm({ selling });
-    return;
-  }
+  if (!config.chat || chatDown) { await offlineFlow(content); return; }
   busy = true;
   box.classList.add('busy');
   sendBtn.disabled = true;
@@ -96,14 +119,82 @@ async function send(content) {
   } catch (e) {
     log.querySelector('.wait')?.remove();
     if (e.message === 'slow_down') bubble('That was a lot of messages at once. Give me a minute, then try again.', 'note');
-    else if (e.message === 'unavailable' || e.message === 'not_ready') {
-      bubble("Lu's line is down for a moment. Leave your brief and the studio will write back by email.", 'note');
-      briefForm({ selling });
-    } else {
-      bubble('I lost the connection. Send that again, or leave your details and the studio will write to you.', 'note');
-      briefForm({ selling });
-    }
+    else { goOffline(); await offlineFlow(content); }
   } finally { busy = false; box.classList.remove('busy'); sendBtn.disabled = false; }
+}
+/* When the live model is unreachable, Lu still greets, asks what they sell and learns what the ad should do before showing any form. */
+async function offlineFlow(content) {
+  const raw = String(content).trim();
+  if (!raw) return;
+  const t = raw.toLowerCase();
+  const words = t.split(/\s+/).filter(Boolean);
+  const hadSelling = Boolean(desk.selling);
+  const given = productOf(raw);
+  if (given && !desk.selling) desk.selling = given;
+  const chips = list => {
+    const row = el('div', { className: 'tips' });
+    for (const [label, msg] of list) row.append(el('button', { type: 'button', textContent: label, onclick: () => { row.remove(); send(msg ?? label); } }));
+    add(row);
+  };
+  if (CONTACT.test(t)) {
+    bubble(desk.selling ? `Of course. Leave your details and a human from the studio will write back about ${desk.selling.toLowerCase()}.` : 'Of course. Leave your details and a human from the studio will write back.');
+    briefForm({ selling: desk.selling, idea: desk.wish });
+    return;
+  }
+  if (THANKS.test(t) && words.length <= 4) {
+    bubble("Anytime. Come back when you want to make something impossible — I'll be here.");
+    return;
+  }
+  if (GREET.test(t)) {
+    bubble("Hi! I'm Lu, Adillu's AI producer. We make short video ads around one impossible moment that shows people exactly why to buy. What do you sell — or what are you hoping to make?");
+    chips([['See a film', 'Show me your best film'], ['What does it cost?']]);
+    return;
+  }
+  if (FILM.test(t) && !given) {
+    bubble("Meet Hush: noise-cancelling headphones. He puts them on and the train is gone. One moment you can picture, doing all the selling.");
+    await act('show_film', { film_id: 'hush' }, 'chat');
+    bubble(desk.selling ? `Picture one moment like that for ${desk.selling.toLowerCase()}. What should it make people feel?` : "Can you picture one impossible moment like that for what you sell? Tell me what you sell and I'll take it from there.");
+    return;
+  }
+  if (PRICE.test(t)) {
+    if ((config.offers || []).length) {
+      bubble("Here are the packages. Tell me what you sell and I'll point you to the right one.");
+      await act('show_offers', {}, 'chat');
+    } else bubble("The studio prices each film after reading the brief, so I won't guess a number. Tell me what you sell and what you want the ad to do, and we'll get you a real quote.");
+    if (!desk.selling) chips([['What do you do?'], ['See a film', 'Show me your best film']]);
+    return;
+  }
+  if (FAST.test(t)) {
+    bubble("Once the idea is locked, the studio moves fast — usually days, not months. What do you sell? I'll tell you how we'd make yours stand out.");
+    return;
+  }
+  if (ASK_AD.test(t) && !given) {
+    bubble("Love it. What do you sell, and who should the ad stop in their scroll?");
+    return;
+  }
+  if (HELP.test(t) && !given) {
+    bubble("I turn what you sell into one impossible moment — a short ad people stop and watch. The first idea is free. What do you sell?");
+    return;
+  }
+  if (PITCH.test(t) && !given) {
+    bubble(desk.selling ? `You sell ${desk.selling.toLowerCase()} — what should the ad make people feel? Give me that and the studio will send a real idea.` : 'Happy to pitch one. What do you sell, and who should it stop in their scroll?');
+    return;
+  }
+  if (given && !hadSelling && !desk.wish) {
+    bubble(`Nice — ${desk.selling.toLowerCase()}. What's the one thing you want people to think or feel when they watch the ad?`);
+    return;
+  }
+  if (desk.selling && !desk.wish && raw.length > 1) {
+    desk.wish = raw.replace(/^["']|["']$/g, '').slice(0, 240);
+    bubble(`Got it — ${desk.selling.toLowerCase()}, ${lowerFirst(desk.wish)}. Honest note: my live line is down for a moment, so I won't fake you an idea. Leave your email and the studio will send one real impossible moment for it.`);
+    briefForm({ selling: desk.selling, idea: desk.wish });
+    return;
+  }
+  if (desk.selling && desk.wish) {
+    bubble("I have your brief so far. Leave your email in the form and the studio will write back with a real idea — or keep telling me about your business and I'll pass it along.");
+    return;
+  }
+  bubble("I'm listening. Tell me what you sell, or what you want the ad to do, and we'll find the impossible moment.");
 }
 async function reply() {
   const b = add(el('div', { className: 'm wait' }, el('span', { className: 'typing' }, el('i'), el('i'), el('i'))));
