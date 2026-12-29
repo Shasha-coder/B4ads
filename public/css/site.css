@@ -97,7 +97,7 @@ button{cursor:pointer}
 
 /* Trending Now */
 .row-section{position:relative;z-index:2;padding:30px var(--pad) 28px;background:#000}
-.trend-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:22px 0 6px}
+.trend-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:22px 0 6px}
 .trend-card{position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;background:#141414;color:#fff;text-align:left;cursor:pointer;transition:transform .3s var(--soft),box-shadow .3s var(--soft);overflow:hidden;isolation:isolate}
 .trend-card>img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;z-index:1;transition:transform .5s var(--soft)}
 .trend-card:hover>img{transform:scale(1.035)}
@@ -202,6 +202,9 @@ footer{background:#000;color:#b3b3b3;padding:40px var(--pad) max(96px,calc(env(s
 .credit .btn{margin-top:2px}
 .credit form{margin:0}
 
+@media (max-width:1100px) and (min-width:821px){
+  .trend-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:980px){
   .reason-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .reason-grid article{min-height:220px}
