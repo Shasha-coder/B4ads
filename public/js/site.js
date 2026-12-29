@@ -18,7 +18,7 @@ const heroVids = [...document.querySelectorAll('.hero-vid')];
 const heroDots = [...document.querySelectorAll('.hero-dot')];
 const heroTitle = $('[data-hero-title]');
 const heroNum = $('[data-hero-num]');
-let cur = 0, switching = false, heroIn = false;
+let cur = 0, switching = false, heroIn = false, preloadTimer = 0;
 
 function loadVid(v) {
   if (v.getAttribute('src')) return;
@@ -36,9 +36,12 @@ function heroMeta(i) {
 }
 function heroSync() {
   const run = heroIn && !document.hidden && !calm && !thrifty && !theatre.open;
+  clearTimeout(preloadTimer);
   if (run) {
     loadVid(heroVids[cur]);
     heroVids[cur].play().catch(() => {});
+    const next = heroVids[(cur + 1) % heroVids.length];
+    if (next) preloadTimer = setTimeout(() => { if (heroIn && !document.hidden) loadVid(next); }, 1200);
   } else heroVids[cur]?.pause();
 }
 async function heroAdvance(next = (cur + 1) % heroVids.length) {
@@ -82,9 +85,6 @@ async function heroAdvance(next = (cur + 1) % heroVids.length) {
 }
 
 if (hero && heroVids.length) {
-  const primeRest = () => { for (let i = 1; i < heroVids.length; i++) loadVid(heroVids[i]); };
-  heroVids[0].addEventListener('playing', () => setTimeout(primeRest, 500), { once: true });
-  setTimeout(primeRest, 3000);
   heroVids.forEach((v, i) => {
     v.addEventListener('ended', () => { if (i === cur && !switching) heroAdvance((cur + 1) % heroVids.length); });
     v.addEventListener('timeupdate', () => {

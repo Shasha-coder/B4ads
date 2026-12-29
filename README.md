@@ -10,12 +10,12 @@ public/
   mobile.html           TikTok-style full-screen phone player with swipe feed, WhatsApp + voice actions
   css/site.css          dark Netflix-style theme with yellow accent, hero slide transitions, rows, accordion, responsive
   css/mobile.css        full-screen snap feed, captions, action rail, sound toggle
-  css/agent.css         Lu panel: chat, brief form, offer cards, browser voice (dark theme, yellow accent)
+  css/agent.css         Lu panel: chat, brief form, offer cards, Google Live voice (dark theme, yellow accent)
   js/site.js            continuous hero video sequence, trending, FAQ, theatre, ask forms, phone QR + voice buttons
   js/mobile.js          auto-advancing swipe feed, sound toggle, WhatsApp/Lu chat and voice buttons
   js/films.js           film index (id, title, what it sells, line) used by trending, mobile feed and Lu
-  js/agent.js           Lu chat, tools, brief form, live voice + browser voice fallback
-  media/                three Adillu films, posters, stills, share image, QR code for /mobile
+  js/agent.js           Lu chat, tools, brief form, Google Live voice
+  media/                four Adillu films (720p H.264 + AAC), posters, stills, share image, QR code for /mobile
   fonts/                Outfit variable font
 api/
   chat.js               streams Lu's replies from DeepSeek
@@ -39,19 +39,20 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   immediately; "What do you sell?" + yellow "Get my idea" (shortens to "Go ›"
   on phones, icons stay compact).
 - **Hero:** full-bleed video billboard with no dark overlay or vignette. The
-  three Adillu films play back to back without stopping — `Adillu Shop` →
-  `Adillu Pixar` → `Adillu Duck` → loop — and when one ends the next swipes in
-  from the right over 900ms while already playing. The old hero copy is now a
-  small italic yellow card in the bottom-right corner; a matching yellow
-  now-playing chip (label, 01/03 counter, three progress-bar dots) sits in the
-  bottom-left corner and dots jump to a film. First video loads on view; the
-  other two preload behind it; sequence pauses offscreen, on hidden tabs or
-  while the theatre is open; skipped for reduced motion or Save-Data.
+  four Adillu films play back to back without stopping — `Adillu Shop` →
+  `Adillu Pixar` → `Adillu Duck` → `Adillu Our World` → loop — and when one
+  ends the next swipes in from the right over 900ms while already playing. The
+  old hero copy is now a small italic yellow card in the bottom-right corner; a
+  matching yellow now-playing chip (label, 01/04 counter, four progress-bar
+  dots) sits in the bottom-left corner and dots jump to a film. First video
+  loads on view; only the next film preloads behind it; sequence pauses
+  offscreen, on hidden tabs or while the theatre is open; skipped for reduced
+  motion or Save-Data.
 - **Trending Now:** yellow "Now streaming" eyebrow + large heading with an
-  italic side note; three equal 16:9 film cards in a row on desktop (swipeable
-  cards on phones) built from `films.js`, each with title, sells line and a
-  yellow play badge; click or tap to open the theatre with sound. No rank
-  numbers.
+  italic side note; four equal 16:9 film cards in a row on desktop (two-up on
+  mid-width screens, swipeable cards on phones) built from `films.js`, each
+  with title, sells line and a yellow play badge; click or tap to open the
+  theatre with sound. No rank numbers.
 - **More Reasons to Join:** four dark gradient cards (idea, camera, sound,
   ending) with 16:9 stills from the new films.
 - **Frequently Asked Questions:** two-column editorial layout — sticky intro and
@@ -81,7 +82,7 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   sound toggle (muted by default), yellow Adillu logo + "For you", caption
   overlay, hint pill. Right action rail has green WhatsApp "Need ADs?" button
   (opens Lu chat — or `wa.me` once `WHATSAPP_NUMBER` is configured) and yellow
-  Voice button (opens Lu + browser voice). Feed pauses while the Lu sheet is
+  Voice button (opens Lu + Google Live voice). Feed pauses while the Lu sheet is
   open or tab hidden.
 - **Theatre:** full film with sound in a black player view, plus a "I want one
   like this" button that opens Lu with the film named.
@@ -106,9 +107,9 @@ tests with stand-ins and costs nothing. See `docs/SETUP.md` for deployment.
 
 Copy the film to `/media/{id}.mp4` and a 16:9 poster to `/media/{id}.webp`, then
 append `{ id, title, sells, line }` to `public/js/films.js`; Trending Now, Lu's
-`show_film` and the `/mobile` feed pick it up automatically. The hero sequence is the three
+`show_film` and the `/mobile` feed pick it up automatically. The hero sequence is the four
 `<video class="hero-vid">` tags in `public/index.html` (with matching
-`data-hero` dots and `films` order); add a fourth tag/dot there to feature it on
+`data-hero` dots and `films` order); add another tag/dot there to feature it on
 top. `tools/add_film.py` still cuts loops and posters from a new film.
 
 ## Notes
@@ -131,11 +132,14 @@ top. `tools/add_film.py` still cuts loops and posters from a new film.
   the log, never as chat messages.
 - **QR:** `public/media/qr-mobile.svg` encodes `https://adillu.com/mobile`
   (regenerate if the domain/path changes).
-- **Fast:** the first hero film loads when the hero is visible; the other two
-  preload once it starts playing, so the swipe transition never waits on the
-  network. The sequence pauses offscreen, on hidden tabs and while the theatre
-  is open; it is skipped for reduced motion or Save-Data. Theatre films load
-  only when opened.
+- **Fast:** the first hero film loads when the hero is visible; only the next
+  film preloads once it starts playing, so transitions wait as little as
+  possible without pulling every film up front. `Adillu Our World`'s 1080p
+  14.6MB source was transcoded to 720p H.264 CRF 30 + AAC 128k (≈3.9MB) to match
+  the other three; the original 13MB would still stream and play, but is heavy
+  for mobile autoplay. The sequence pauses offscreen, on hidden tabs and while
+  the theatre is open; it is skipped for reduced motion or Save-Data. Theatre
+  films load only when opened.
 - **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
   override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
   needs topping up; Lu switches to a small local flow that greets, asks
