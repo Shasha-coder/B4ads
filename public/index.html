@@ -29,8 +29,12 @@
     <a href="#trending">Films</a>
     <a href="#reasons">How it works</a>
     <a href="#faq">FAQ</a>
-    <button class="btn yellow small" type="button" data-talk>Get your ad</button>
   </nav>
+  <form class="top-ask" data-ask>
+    <label class="sr-only" for="top-sell">What do you sell?</label>
+    <input id="top-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
+    <button class="btn yellow top-btn" type="submit" aria-label="Get my idea"><span class="btn-long">Get my idea</span><span class="btn-short">Go</span><span aria-hidden="true">›</span></button>
+  </form>
 </header>
 
 <main id="main">
@@ -40,20 +44,10 @@
       <video class="hero-vid" muted playsinline preload="none" poster="/media/pixar.webp" data-src="/media/pixar.mp4" tabindex="-1"></video>
       <video class="hero-vid" muted playsinline preload="none" poster="/media/duck.webp" data-src="/media/duck.mp4" tabindex="-1"></video>
     </div>
-    <div class="hero-fade" aria-hidden="true"></div>
-
     <div class="hero-copy">
       <p class="kicker">Ads + illusions</p>
       <h1>Ads you can&rsquo;t scroll past.</h1>
       <p class="sub">One impossible moment, shot like a film — and built to show people exactly why to buy.</p>
-      <form class="hero-form" data-ask>
-        <label class="sr-only" for="hero-sell">What do you sell?</label>
-        <div class="hero-field">
-          <input id="hero-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
-          <button class="btn yellow hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
-        </div>
-        <p class="hero-note">First idea is free. Lu, our AI producer, answers in seconds. <button class="link" type="button" data-talk>Or talk to Lu</button></p>
-      </form>
     </div>
 
     <div class="hero-now">

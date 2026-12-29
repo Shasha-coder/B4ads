@@ -29,17 +29,18 @@ tools/add_film.py       cuts a new film into loop, full film and poster
 
 ## Sections
 
-- **Header:** fixed black gradient bar (solid `#141414` after scroll) with the
-  yellow Adillu wordmark, anchor links and yellow "Get your ad".
-- **Hero:** full-screen video billboard. The three Adillu films play back to
-  back without stopping — `Adillu Shop` → `Adillu Pixar` → `Adillu Duck` →
-  loop — and when one ends the next swipes in from the right over 900ms while
-  already playing. Dark vignette, centered headline, subline and a Netflix-style
-  ask form ("What do you sell?" + yellow "Get my idea"), plus a now-playing
-  label, 01/03 counter and three progress-bar dots (click a dot to jump).
-  First video loads on view; the other two preload behind it; sequence pauses
-  offscreen, on hidden tabs or while the theatre is open; skipped for reduced
-  motion or Save-Data.
+- **Header:** compact dark glass bar (solid `#141414` after scroll) with the
+  yellow Adillu wordmark, anchor links and the ask form on the right:
+  "What do you sell?" + yellow "Get my idea" (shortens to "Go ›" on phones).
+- **Hero:** full-bleed video billboard with no dark overlay or vignette. The
+  three Adillu films play back to back without stopping — `Adillu Shop` →
+  `Adillu Pixar` → `Adillu Duck` → loop — and when one ends the next swipes in
+  from the right over 900ms while already playing. The old hero copy is now a
+  small italic yellow card in the bottom-right corner; a matching yellow
+  now-playing chip (label, 01/03 counter, three progress-bar dots) sits in the
+  bottom-left corner and dots jump to a film. First video loads on view; the
+  other two preload behind it; sequence pauses offscreen, on hidden tabs or
+  while the theatre is open; skipped for reduced motion or Save-Data.
 - **Trending Now:** horizontally scrolling numbered landscape cards (1–3, big
   outlined ranks) built from `films.js`; swipe/scroll the row on small screens,
   click or tap a card to open the theatre with sound.
