@@ -1,8 +1,7 @@
 """Add a film to adillu.com in one command.
 
-  python tools/add_film.py FILM.mp4 --id hush --title "Hush" --sells "Noise cancelling headphones" \
-      --line "He puts them on. The train is gone." --start 3.6 --length 8 \
-      --bg "#0f3d2e" --ink "#f3f7e9" --mark "#ffc800"
+  python tools/add_film.py FILM.mp4 --id shop --title "Adillu Shop" --sells "Online shopping" \
+      --line "A shopper rides her cart straight into the phone." --start 0 --length 8
 
 Makes public/media/<id>-loop.mp4 (silent hook), <id>.mp4 (full film with sound), <id>.webp (poster),
 then adds the film to public/js/films.js. Run it again with the same id to replace a film.

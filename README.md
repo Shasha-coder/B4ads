@@ -6,13 +6,13 @@ moment. Plain HTML, CSS and JavaScript in `public/`. Small server functions in
 
 ```
 public/
-  index.html            hero video wall, trending row, reasons cards, FAQ, join form, footer, theatre
-  css/site.css          dark Netflix-style theme, hero wall motion, rows, accordion, responsive
-  css/agent.css         Lu panel: chat, brief form, offer cards, live call (dark theme)
-  js/site.js            hero video tiles, trending carousel, FAQ, theatre, form forms
-  js/films.js           film index (title, what it sells, line, colours)
+  index.html            sequential hero videos, trending row, reasons cards, FAQ, join form, footer, theatre
+  css/site.css          dark Netflix-style theme with yellow accent, hero slide transitions, rows, accordion, responsive
+  css/agent.css         Lu panel: chat, brief form, offer cards, live call (dark theme, yellow accent)
+  js/site.js            continuous hero video sequence, trending carousel, FAQ, theatre, ask forms
+  js/films.js           film index (id, title, what it sells, line)
   js/agent.js           Lu chat, tools, brief form, live voice
-  media/                silent loops, full films, posters, stills, share image
+  media/                three Adillu films, posters, stills, share image
   fonts/                Outfit variable font
 api/
   chat.js               streams Lu's replies from DeepSeek
@@ -30,17 +30,21 @@ tools/add_film.py       cuts a new film into loop, full film and poster
 ## Sections
 
 - **Header:** fixed black gradient bar (solid `#141414` after scroll) with the
-  red Adillu wordmark, anchor links and "Get your ad".
-- **Hero:** full-screen dark hero with a tilted wall of film posters and four
-  looping video tiles drifting slowly behind a dark vignette. Centered
-  headline, subline and a Netflix-style ask form ("What do you sell?" + red
-  "Get my idea"). Videos load and play only while the hero is visible; skipped
-  for reduced motion or Save-Data.
-- **Trending Now:** horizontally scrolling numbered poster cards (1–4, big
+  yellow Adillu wordmark, anchor links and yellow "Get your ad".
+- **Hero:** full-screen video billboard. The three Adillu films play back to
+  back without stopping — `Adillu Shop` → `Adillu Pixar` → `Adillu Duck` →
+  loop — and when one ends the next swipes in from the right over 900ms while
+  already playing. Dark vignette, centered headline, subline and a Netflix-style
+  ask form ("What do you sell?" + yellow "Get my idea"), plus a now-playing
+  label, 01/03 counter and three progress-bar dots (click a dot to jump).
+  First video loads on view; the other two preload behind it; sequence pauses
+  offscreen, on hidden tabs or while the theatre is open; skipped for reduced
+  motion or Save-Data.
+- **Trending Now:** horizontally scrolling numbered landscape cards (1–3, big
   outlined ranks) built from `films.js`; swipe/scroll the row on small screens,
-  click or tap a card to open the theatre.
+  click or tap a card to open the theatre with sound.
 - **More Reasons to Join:** four dark gradient cards (idea, camera, sound,
-  ending) with small stills.
+  ending) with 16:9 stills from the new films.
 - **Frequently Asked Questions:** accordion of grey rows with +/× toggle for
   what Adillu is, pricing, speed, inputs, usage and revisions.
 - **Ready when you are:** bottom join CTA repeating the ask form, then a dark
@@ -55,10 +59,11 @@ tools/add_film.py       cuts a new film into loop, full film and poster
 - **Theatre:** full film with sound in a black player view, plus a "I want one
   like this" button that opens Lu with the film named.
 
-Theme follows a Netflix-style dark player: black `#000`, panel `#141414`, grey
-cards `#2d2d2d`, white text, red `#e50914` actions, soft shadows and no border
-lines. Each film keeps its `bg` / `ink` / `mark` fields in
-`public/js/films.js`.
+Theme follows a Netflix-style dark player with the red swapped for Adillu
+yellow: black `#000`, panel `#141414`, grey cards `#2d2d2d`, white text,
+yellow `#f9c126` logo/buttons/user bubbles, black text on yellow, soft shadows
+and no border lines. `public/js/films.js` lists the three films (`shop`,
+`pixar`, `duck`) used by Trending Now and Lu.
 
 ## Run locally
 
@@ -72,25 +77,23 @@ tests with stand-ins and costs nothing. See `docs/SETUP.md` for deployment.
 
 ## Add a film
 
-```bash
-python tools/add_film.py FILM.mp4 --id name --title "Name" --sells "What it sells" \
-  --line "What happens" --start 2 --length 8 \
-  --bg "#ffc531" --ink "#0b3b3c" --mark "#0b3b3c"
-```
-
-It writes the silent loop, the full film and the poster, then adds the film to
-`public/js/films.js`. The first four films fill the hero wall and the numbered
-Trending Now row. `--start` and `--length` choose the hook.
+Copy the film to `/media/{id}.mp4` and a 16:9 poster to `/media/{id}.webp`, then
+append `{ id, title, sells, line }` to `public/js/films.js`; Trending Now and
+Lu's `show_film` pick it up automatically. The hero sequence is the three
+`<video class="hero-vid">` tags in `public/index.html` (with matching
+`data-hero` dots and `films` order); add a fourth tag/dot there to feature it on
+top. `tools/add_film.py` still cuts loops and posters from a new film.
 
 ## Notes
 
 - **CSP:** `vercel.json` allows only same-origin scripts/styles/media. Keep new
   assets local and inline styles out of HTML; set CSS custom properties from JS
   via CSSOM instead.
-- **Fast:** hero video tiles use `preload="none"` and only load/play while the
-  hero is visible and the tile is on screen (outer columns are hidden and
-  skipped on mobile); they pause offscreen or on hidden tabs and are skipped
-  for reduced motion or Save-Data. Full films load only when the theatre opens.
+- **Fast:** the first hero film loads when the hero is visible; the other two
+  preload once it starts playing, so the swipe transition never waits on the
+  network. The sequence pauses offscreen, on hidden tabs and while the theatre
+  is open; it is skipped for reduced motion or Save-Data. Theatre films load
+  only when opened.
 - **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
   override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
   needs topping up; Lu switches to a small local flow that greets, asks
