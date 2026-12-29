@@ -16,8 +16,8 @@ films.forEach(f => {
   v.playsInline = true;
   v.setAttribute('playsinline', '');
   v.preload = 'metadata';
-  v.poster = `/media/${f.id}.webp`;
-  v.src = `/media/${f.id}.mp4`;
+  v.poster = `/media/${f.id}-mobile.webp`;
+  v.src = `/media/${f.id}-mobile.mp4`;
   const cap = document.createElement('div');
   cap.className = 'cap';
   const who = document.createElement('p'); who.className = 'who'; who.textContent = '@adillu';
@@ -41,6 +41,12 @@ function activate(i, reset = false) {
       if (!chatOpen) v.play().catch(() => {});
     } else v.pause();
   });
+  /* Buffer the next vertical film while this one plays so auto-advance stays smooth. */
+  const next = vids[(i + 1) % vids.length];
+  if (next && next.preload !== 'auto') {
+    next.preload = 'auto';
+    try { next.load(); } catch { /* Ignore. */ }
+  }
 }
 function go(i) {
   const n = (i + cards.length) % cards.length;
