@@ -1,6 +1,5 @@
 // Lu: text chat, live voice, and the things Lu can put on screen. Loaded only when someone reaches for it.
 let ctx, box, scrim, log, field, sendBtn, config, busy = false, call = null;
-let voiceOn = false, speakQueue = [], speaking = false, localRec = null;
 const said = [];                       // What the text model sees, including anything said on a call.
 const recent = () => said.filter(m => m.content && m.role !== 'tool').slice(-24).map(({ role, content }) => ({ role, content }));
 
@@ -10,7 +9,7 @@ const attr = (n, k, v) => { n.setAttribute(k, v); return n; };
 const post = (path, body, signal) => fetch(`/api/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
 const down = () => { log.scrollTop = log.scrollHeight; };
 const add = n => { log.append(n); down(); return n; };
-const bubble = (text, who = '') => { const n = add(el('div', { className: `m ${who}`.trim(), textContent: text })); if (!who && voiceOn) say(text); return n; };
+const bubble = (text, who = '') => add(el('div', { className: `m ${who}`.trim(), textContent: text }));
 const sellingFrom = t => String(t || '').replace(/^I sell:\s*/i, '').split(/(?:\.\s+|\?\s+)(?:What|Can|Could|Do|How|Is|Tell)\b/i)[0].replace(/[.?!\s]+$/, '').slice(0, 500);
 const GREET = /^(hi+|hello+|hey+|yo+|hiya|howdy|sup|good\s+(morning|afternoon|evening)|hola|bonjour|salut|salam|assalam[uo]?\s*alaikum)\b[\s!,.?]*$/i;
 const THANKS = /^(thanks|thank you|thx|cheers|bye|goodbye|see ya|later)\b/i;
@@ -86,7 +85,7 @@ async function open(message = '', state = '') {
   from = document.activeElement;
   config ??= await fetch('/api/config').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   if (!config.chat) goOffline();
-  const canCall = (config.voice && window.RTCPeerConnection && navigator.mediaDevices) || ('speechSynthesis' in window);
+  const canCall = Boolean(config.voice && window.RTCPeerConnection && navigator.mediaDevices);
   box.querySelector('.call').hidden = !canCall;
   void box.offsetWidth;
   box.classList.add('in');
@@ -109,10 +108,9 @@ function hide() { endCall(''); box.classList.remove('in'); document.documentElem
 async function send(content) {
   if (busy) return;
   log.querySelector('.tips')?.remove();
-  if (voiceOn && call?.local) { stopListening(); box.classList.remove('listening'); setLiveStatus('Thinking'); }
   bubble(content, 'me');
   said.push({ role: 'user', content });
-  if (!config.chat || chatDown) { await offlineFlow(content); voiceIdle(); return; }
+  if (!config.chat || chatDown) { await offlineFlow(content); return; }
   busy = true;
   box.classList.add('busy');
   sendBtn.disabled = true;
@@ -128,7 +126,7 @@ async function send(content) {
     log.querySelector('.wait')?.remove();
     if (e.message === 'slow_down') bubble('That was a lot of messages at once. Give me a minute, then try again.', 'note');
     else { goOffline(); await offlineFlow(content); }
-  } finally { busy = false; box.classList.remove('busy'); sendBtn.disabled = false; voiceIdle(); }
+  } finally { busy = false; box.classList.remove('busy'); sendBtn.disabled = false; }
 }
 /* When the live model is unreachable, Lu still greets, asks what they sell and learns what the ad should do before showing any form. */
 async function offlineFlow(content) {
@@ -237,7 +235,6 @@ async function reply() {
   }
   if (!ended) throw new Error('cut_off');
   if (!text) b.remove();
-  if (text && voiceOn) say(text);
   return { text, calls };
 }
 
@@ -341,8 +338,7 @@ function offerCard(o) {
     bad, pay, el('p', { className: 'fineprint', textContent: 'Secure checkout by Stripe · one-time payment' })));
 }
 
-/* Voice: Google Live when configured, otherwise browser speech synthesis + recognition. */
-function setLiveStatus(s) { const p = box?.querySelector('.live p'); if (p) p.textContent = s; }
+/* Voice: Google Live Interactions only. Browser speech is never used. */
 function liveNote(s) { const n = box?.querySelector('.live-note'); if (n) n.textContent = s; }
 let toastTimer = 0, toastHide = 0;
 function flashNote(msg) {
@@ -357,109 +353,11 @@ function flashNote(msg) {
     toastHide = setTimeout(() => { t.hidden = true; }, 260);
   }, 4800);
 }
-const VOICE_FALLBACK = "Still here — I'm on browser voice now. What do you sell, and what do you want the ad to make people feel?";
-function switchToLocal(reason, intro) {
-  endCall('');
-  if (reason) flashNote(reason);
-  if ('speechSynthesis' in window) startLocalVoice(intro);
-}
-function stopListening() {
-  const rec = localRec;
-  localRec = null;
-  box?.classList.remove('listening');
-  try { rec?.abort(); } catch { /* Already stopped. */ }
-}
-function startListening() {
-  if (!call?.local || !voiceOn || speaking || speakQueue.length || localRec) return;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR || call.noMic) { setLiveStatus('Type below — I will answer'); return; }
-  const rec = localRec = new SR();
-  rec.lang = 'en-US'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
-  rec.onstart = () => { if (localRec === rec) { box.classList.add('listening'); setLiveStatus('Listening — speak now'); } };
-  rec.onresult = e => {
-    const text = [...e.results].map(r => r[0]?.transcript || '').join(' ').trim();
-    if (!text) return;
-    stopListening();
-    setLiveStatus('Thinking');
-    send(text);
-  };
-  rec.onerror = e => {
-    if (localRec !== rec) return;
-    localRec = null;
-    box.classList.remove('listening');
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-      if (call?.local) call.noMic = true;
-      setLiveStatus('Mic blocked — type below');
-    } else if (call?.local && voiceOn) setTimeout(startListening, 700);
-  };
-  rec.onend = () => { if (localRec === rec) { localRec = null; box.classList.remove('listening'); } };
-  try { rec.start(); } catch { localRec = null; if (call?.local) call.noMic = true; setLiveStatus('Type below — I will answer'); }
-}
-function voiceIdle() {
-  if (!voiceOn || !call?.local) return;
-  if (speaking || speakQueue.length) return;
-  box.classList.remove('talking');
-  startListening();
-}
-function nextSpeech() {
-  if (!voiceOn) { speakQueue = []; speaking = false; return; }
-  const text = speakQueue.shift();
-  if (!text) {
-    speaking = false;
-    box?.classList.remove('talking');
-    if (call?.local) voiceIdle();
-    return;
-  }
-  stopListening();
-  speaking = true;
-  box?.classList.add('talking');
-  box?.classList.remove('listening');
-  if (call?.local) setLiveStatus('Lu is talking');
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = 1.02; u.pitch = 1.02;
-  let done = false, guard = 0;
-  const finish = () => {
-    if (done) return;
-    done = true;
-    clearTimeout(guard);
-    if (call?.local) nextSpeech();
-    else { speaking = false; box?.classList.remove('talking'); }
-  };
-  guard = setTimeout(finish, Math.max(6000, text.split(/\s+/).length * 700 + 2500));
-  u.onend = finish;
-  u.onerror = finish;
-  try { speechSynthesis.speak(u); } catch { finish(); }
-}
-function say(text) {
-  if (!voiceOn || !text || !('speechSynthesis' in window)) return;
-  const line = String(text).replace(/\s+/g, ' ').trim();
-  if (!line) return;
-  speakQueue.push(line);
-  if (!speaking) nextSpeech();
-}
-function startLocalVoice(intro) {
-  log.querySelector('.tips')?.remove();
-  const me = call = { local: true, tell() {}, noMic: false };
-  voiceOn = true;
-  box.classList.add('calling', 'local');
-  setLiveStatus('Lu is talking');
-  liveNote('Browser speech · keep passwords and card numbers off the call');
-  const time = box.querySelector('.live time');
-  time.textContent = '00:00';
-  const t0 = Date.now();
-  me.clock = setInterval(() => {
-    const s = Math.floor((Date.now() - t0) / 1000);
-    time.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  }, 1000);
-  say(intro || "Hi, I'm Lu, Adillu's AI producer. We make short video ads around one impossible moment — single films or ongoing contracts. To start, I just need to know what you sell and what you want people to feel. What do you sell?");
-}
 async function startCall() {
   if (call) return;
   log.querySelector('.tips')?.remove();
-  const liveOK = config.voice && window.RTCPeerConnection && navigator.mediaDevices;
-  if (!liveOK) {
-    if ('speechSynthesis' in window) startLocalVoice();
-    else flashNote('Voice is not supported in this browser. Type below and I will answer.');
+  if (!(config.voice && window.RTCPeerConnection && navigator.mediaDevices)) {
+    flashNote('Live voice is not available right now. Type below and I will answer.');
     return;
   }
   const status = box.querySelector('.live p'), time = box.querySelector('.live time'), bars = box.querySelectorAll('.meter i');
@@ -493,8 +391,8 @@ async function startCall() {
     const wire = pc.createDataChannel('events');
     const tell = me.wire = o => wire.readyState === 'open' && wire.send(JSON.stringify(o));
     wire.onmessage = e => { try { hear(JSON.parse(e.data), tell); } catch { /* Not an event we know. */ } };
-    wire.onclose = () => { if (!gone()) switchToLocal('Live voice ended — continuing in browser voice.', VOICE_FALLBACK); };
-    pc.onconnectionstatechange = () => { if ((pc.connectionState === 'failed' || pc.connectionState === 'closed') && !gone()) switchToLocal('Live voice dropped — continuing in browser voice.', VOICE_FALLBACK); };
+    wire.onclose = () => { if (!gone()) endCall('The call ended. You can keep typing here.'); };
+    pc.onconnectionstatechange = () => { if ((pc.connectionState === 'failed' || pc.connectionState === 'closed') && !gone()) endCall('The call dropped. Try Talk live again or keep typing.'); };
     await pc.setLocalDescription(await pc.createOffer());
     const r = await post('voice', { offer: pc.localDescription.sdp, recent: recent().slice(-12) }, AbortSignal.timeout(45_000));
     const data = await r.json();
@@ -506,21 +404,16 @@ async function startCall() {
       if (data.textTurns) me.tell('The client just joined the call. Greet them.');
     };
     await pc.setRemoteDescription({ type: 'answer', sdp: data.answer });
-    me.wait = setTimeout(() => { if (wire.readyState !== 'open' && !gone()) switchToLocal("Live voice couldn't connect — continuing in browser voice.", VOICE_FALLBACK); }, 20_000);
+    me.wait = setTimeout(() => { if (wire.readyState !== 'open' && !gone()) endCall("The call couldn't connect. Try Talk live again or keep typing."); }, 20_000);
     me.limit = setTimeout(() => endCall("We've reached the end of this call. You can keep typing here."), data.minutes * 60_000);
     const draw = () => { if (gone()) return; for (const m of meters) m?.(); requestAnimationFrame(draw); };
     draw();
   } catch (e) {
     if (gone()) return;
-    if (e.name === 'NotAllowedError') { endCall('Your microphone is blocked. Allow it in your browser settings, or type here.'); return; }
-    if (e.name === 'NotFoundError') { endCall("I can't find a microphone. You can type here."); return; }
-    if ('speechSynthesis' in window) {
-      switchToLocal(e.message === 'slow_down' ? 'Live voice is resting — continuing in browser voice.' : 'Live voice is unavailable — continuing in browser voice.',
-        "Hi, I'm Lu, Adillu's AI producer. What do you sell, and what do you want the ad to make people feel?");
-      return;
-    }
-    endCall(e.message === 'slow_down' ? 'That was a few calls in a row. Try again in ten minutes, or type here.'
-      : "The call couldn't connect. You can keep typing here.");
+    endCall(e.name === 'NotAllowedError' ? 'Your microphone is blocked. Allow it in your browser settings, or type here.'
+      : e.name === 'NotFoundError' ? "I can't find a microphone. You can type here."
+      : e.message === 'slow_down' ? 'That was a few calls in a row. Try again in ten minutes, or type here.'
+      : "The call couldn't connect. Try Talk live again or keep typing.");
   }
 }
 const lines = new Map();
@@ -541,19 +434,12 @@ async function hear(e, tell) {
     const result = await act(e.name, args, 'voice').catch(() => ({ ok: false }));
     tell({ event_type: 'function_result', call_id: e.call_id, name: e.name, is_error: !result.ok, result });
   } else if (e.event_type === 'interaction.completed' || e.event_type === 'interaction.cancelled') endCall('The call ended. You can keep typing here.');
-  else if (e.event_type === 'interaction.requires_reconnection') switchToLocal('The line needs a refresh — continuing in browser voice.', VOICE_FALLBACK);
-  else if (e.event_type === 'error') switchToLocal('Live voice dropped — continuing in browser voice.', VOICE_FALLBACK);
+  else if (e.event_type === 'interaction.requires_reconnection') endCall("The line needs a refresh — press Talk live again or type here.");
+  else if (e.event_type === 'error') endCall('The call dropped — try Talk live again or type here.');
 }
 function endCall(message = 'Call ended. You can keep typing here.') {
   const c = call;
-  if (voiceOn || localRec) {
-    voiceOn = false;
-    speakQueue = [];
-    speaking = false;
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
-    stopListening();
-  }
-  if (!c) { box?.classList.remove('calling', 'local', 'talking', 'listening'); return; }
+  if (!c) { box?.classList.remove('calling'); return; }
   call = null;
   clearInterval(c.clock);
   clearTimeout(c.wait); clearTimeout(c.limit);
@@ -562,6 +448,6 @@ function endCall(message = 'Call ended. You can keep typing here.') {
   c.voice?.pause();
   setTimeout(() => { c.pc?.close(); c.sound?.close(); }, 250);
   lines.clear();
-  box.classList.remove('calling', 'local', 'talking', 'listening');
+  box.classList.remove('calling');
   if (message) flashNote(message);
 }

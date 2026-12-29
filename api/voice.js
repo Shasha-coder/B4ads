@@ -20,7 +20,7 @@ async function google(path, body, key, query = '') {
 }
 
 export async function POST(request) {
-  const { body, stop } = await guard(request, 'voice', { each: [[4, 600], [12, 86400]], all: [60, 3600], bytes: 80_000 });
+  const { body, stop } = await guard(request, 'voice', { each: [[8, 600], [20, 86400]], all: [60, 3600], bytes: 80_000 });
   if (stop) return stop;
   const key = env('GEMINI_API_KEY');
   if (!key || env('VOICE_ENABLED', 'true') === 'false') return json({ error: 'not_ready' }, 503);
