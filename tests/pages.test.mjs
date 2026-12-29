@@ -47,3 +47,11 @@ test('each film has a page Google can read as a video', async () => {
     for (const u of [video.contentUrl, ...video.thumbnailUrl]) assert.ok(existsSync(file(new URL(u).pathname)), u);
   }
 });
+test('other addresses forward to adillu.com, home page included', () => {
+  const { redirects } = JSON.parse(read(join(root, 'vercel.json')));
+  for (const host of ['www.adillu.com', 'adillu.vercel.app']) {
+    const r = redirects.find(x => x.has[0].value === host);
+    // "/:path*" looks right but Vercel does not apply it to "/".
+    assert.equal(r.source, '/(.*)'); assert.equal(r.destination, 'https://adillu.com/$1'); assert.equal(r.permanent, true);
+  }
+});
