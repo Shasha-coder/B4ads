@@ -6,8 +6,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.adillu.com" }], "destination": "https://adillu.com/:path*", "permanent": true },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "adillu.vercel.app" }], "destination": "https://adillu.com/:path*", "permanent": true }
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.adillu.com" }], "destination": "https://adillu.com/$1", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "adillu.vercel.app" }], "destination": "https://adillu.com/$1", "permanent": true }
   ],
   "functions": { "api/*.js": { "maxDuration": 60 } },
   "headers": [
