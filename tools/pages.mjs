@@ -85,6 +85,32 @@ export const filmPages = {
 <li><strong>Change the scale, not the product.</strong> Powder can be a desert, bubbles can be planets, a capsule can be a submarine.</li>
 <li><strong>Show the pour.</strong> However strange the middle is, end with the thing people will hold in their hand.</li>
 <li><strong>Leave health claims out of the picture.</strong> The film sells taste and mood. Anything about results needs proof and the right wording for your country.</li>
+    </ul>` },
+  hockey: {
+    since: '2026-12-29T09:00:00-07:00',
+    updated: '2026-12-29', seconds: 26, link: 'Hockey latte ad', product: 'Superfood lattes and greens',
+    title: 'Superfood Latte Ad Example: One Kick Onto the Bench', h1: 'A hockey ad where one kick lands a fan on the bench',
+    description: 'Watch a 26-second hockey ad: a fan kicks at the TV and lands on the bench beside his team, where a player drinks a green Adillu bottle.',
+    alt: 'A hockey player in a blue and orange jersey drinks from a green Adillu bottle beside his teammates',
+    body: `<h2>What happens</h2>
+<p>A fan in a yellow hoodie sits on his couch watching hockey. He gets fed up and kicks at the screen. Instead of shattering the TV, the room bursts into white ice and he lands on the team bench beside the players. The star skates away, takes a drink from a green Adillu bottle, and then the fan is back home with a sachet of Adillu Superfood Latte in his hands.</p>
+<h2>The impossible moment</h2>
+<p>The kick goes through the screen. One frustrated foot turns a living room into the bench of a professional hockey team, and nobody stops to question it. The product is in the captain's hand before anyone has to explain why.</p>
+<h2>Why it works for a superfood latte</h2>
+<p>Nobody gets excited about a sachet. Show the green bottle in an athlete's hand in the middle of a game and the feeling lands first: this is what you reach for when you need to stay in it. The film closes on the slogan and the cup, so the name and the feeling stay together.</p>
+<h2>Shot by shot</h2>
+<ol>
+<li><strong>The couch.</strong> A normal living room, a fan, a game on TV.</li>
+<li><strong>The kick.</strong> The screen answers with a shower of ice instead of breaking.</li>
+<li><strong>The bench.</strong> He is inside the game, next to the team.</li>
+<li><strong>The bottle.</strong> The player drinks; the green bottle is impossible to miss.</li>
+<li><strong>The sachet.</strong> Back home with the product he can actually make.</li>
+</ol>
+<h2>How to borrow the idea for a drink or supplement</h2>
+<ul>
+<li><strong>Put the product in the moment people want it.</strong> Not on a table at the end — in the hand of someone doing what your customer wishes they were doing.</li>
+<li><strong>Use one clean sound.</strong> A kick, a hit or a skate cut gives the cut its rhythm without dialogue.</li>
+<li><strong>Do not claim results.</strong> The film sells the feeling of being ready. Anything about performance or health needs proof and careful wording.</li>
 </ul>` }
 };
 const all = films.filter(f => filmPages[f.id]).map(f => ({ ...f, ...filmPages[f.id] }));
@@ -96,7 +122,7 @@ const cards = (list, tag) => `<ul class="film-cards">\n${list.map(f => card(f, t
 const still = (id, name, alt) => `<img class="still" src="/media/${name}.webp" width="640" height="360" loading="lazy" decoding="async" alt="${esc(alt)}">`;
 
 const pages = [
-  { path: '/films', updated: '2026-12-28', crumb: 'Films', title: 'AI Video Ad Examples: Watch Our Films | Adillu',
+  { path: '/films', updated: '2026-12-29', crumb: 'Films', title: 'AI Video Ad Examples: Watch Our Films | Adillu',
     h1: 'AI video ad examples you can watch and borrow from',
     description: 'Watch short AI video ads made by Adillu for shopping, snacks, supplements and logos, with a plain breakdown of the idea behind each one.',
     lead: 'Each film is built around one moment that could never happen, chosen because it explains the product. Open one to watch it with sound and see how the idea works.',
@@ -366,7 +392,7 @@ for (const f of all) pages.push({ path: f.page, updated: f.updated, crumb: f.lin
 for (const p of pages) save(`${p.path}.html`, html(p));
 save('404.html', html({ missing: true, path: '/404', title: 'Page not found | Adillu', h1: 'That page did a vanishing act.', description: 'This page does not exist.', lead: 'The page you wanted isn\'t here. The films are.', body: cards(all, 'h2') }));
 
-const listed = [{ path: '/', updated: '2026-12-28' }, ...pages, { path: '/privacy', updated: '2026-12-28' }];
+const listed = [{ path: '/', updated: '2026-12-29' }, ...pages, { path: '/privacy', updated: '2026-12-28' }];
 save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${listed.map(p => `  <url><loc>${site}${p.path}</loc><lastmod>${p.updated}</lastmod></url>`).join('\n')}

@@ -1,4 +1,4 @@
-// The three Adillu films. Edit this list to change Trending Now and Lu's film picker.
+// The Adillu films. Edit this list to change Trending Now, the film pages and Lu's film picker.
 export const films = [
   {
     "id": "shop",
@@ -27,5 +27,12 @@ export const films = [
     "title": "Adillu Our World",
     "sells": "Protein + hydration",
     "line": "One scoop opens a golden world of sand, sun and ultra clear protein."
+  },
+  {
+    "id": "hockey",
+    "page": "/films/hockey-latte-ad",
+    "title": "Adillu Hockey Kick",
+    "sells": "Superfood latte",
+    "line": "One kick at the TV lands him on the bench, where the team reaches for Adillu."
   }
 ];

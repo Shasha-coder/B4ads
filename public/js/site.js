@@ -135,6 +135,16 @@ films.forEach(f => {
   card.append(img, meta);
   trend.append(card);
 });
+const arrows = [...document.querySelectorAll('[data-scroll]')];
+const arrowStep = () => (trend.firstElementChild?.getBoundingClientRect().width || 320) + 20;
+const syncArrows = () => {
+  const max = trend.scrollWidth - trend.clientWidth;
+  for (const b of arrows) b.disabled = max <= 4 || (Number(b.dataset.scroll) < 0 ? trend.scrollLeft <= 4 : trend.scrollLeft >= max - 4);
+};
+for (const b of arrows) b.addEventListener('click', () => trend.scrollBy({ left: Number(b.dataset.scroll) * arrowStep(), behavior: calm ? 'auto' : 'smooth' }));
+trend.addEventListener('scroll', syncArrows, { passive: true });
+addEventListener('resize', syncArrows);
+syncArrows();
 
 /* FAQ accordion. */
 for (const q of document.querySelectorAll('.faq-q')) {
