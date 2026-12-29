@@ -151,8 +151,9 @@ async function offlineFlow(content) {
     return;
   }
   if (FILM.test(t) && !given) {
-    bubble("Meet Hush: noise-cancelling headphones. He puts them on and the train is gone. One moment you can picture, doing all the selling.");
-    await act('show_film', { film_id: 'hush' }, 'chat');
+    const pick = ctx.films[0];
+    bubble(`Here's ${pick.title}: ${pick.sells.toLowerCase()}. ${pick.line} One moment you can picture, doing all the selling.`);
+    await act('show_film', { film_id: pick.id }, 'chat');
     bubble(desk.selling ? `Picture one moment like that for ${desk.selling.toLowerCase()}. What should it make people feel?` : "Can you picture one impossible moment like that for what you sell? Tell me what you sell and I'll take it from there.");
     return;
   }

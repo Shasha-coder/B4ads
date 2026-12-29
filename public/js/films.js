@@ -1,39 +1,21 @@
-// Edited by tools/add_film.py. The first film opens the site.
+// The three Adillu films. Edit this list to change Trending Now and Lu's film picker.
 export const films = [
   {
-    "id": "cove",
-    "title": "Cove",
-    "sells": "Zero sugar soda",
-    "line": "Someone reaches into the phone and takes his drink.",
-    "bg": "#ffc531",
-    "ink": "#0a3b3c",
-    "mark": "#0a3b3c"
+    "id": "shop",
+    "title": "Adillu Shop",
+    "sells": "Online shopping",
+    "line": "A shopper rides her cart straight into the phone."
   },
   {
-    "id": "hush",
-    "title": "Hush",
-    "sells": "Noise cancelling headphones",
-    "line": "He puts the headphones on and the train is gone.",
-    "bg": "#0f3d2e",
-    "ink": "#f3f7e9",
-    "mark": "#ffc800"
+    "id": "pixar",
+    "title": "Adillu Pixar",
+    "sells": "Snack chips",
+    "line": "One bite turns an ordinary afternoon into a cartoon."
   },
   {
-    "id": "blume",
-    "title": "Blume",
-    "sells": "Matcha superfood latte",
-    "line": "A fan breaks through his TV to help a tired player.",
-    "bg": "#f4793b",
-    "ink": "#12302b",
-    "mark": "#12302b"
-  },
-  {
-    "id": "vegain",
-    "title": "Vegain",
-    "sells": "Pre-workout energy",
-    "line": "Two friends live in the tub. Then the spoon comes.",
-    "bg": "#5cc4cc",
-    "ink": "#0b3b3c",
-    "mark": "#ee4b2b"
+    "id": "duck",
+    "title": "Adillu Duck",
+    "sells": "Brand film",
+    "line": "A duck kicks over a paint bucket and spells the name."
   }
 ];

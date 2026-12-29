@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/media/cove.webp" as="image">
+<link rel="preload" href="/media/shop.webp" as="image">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="modulepreload" href="/js/films.js">
 <script type="module" src="/js/site.js"></script>
@@ -29,43 +29,16 @@
     <a href="#trending">Films</a>
     <a href="#reasons">How it works</a>
     <a href="#faq">FAQ</a>
-    <button class="btn red small" type="button" data-talk>Get your ad</button>
+    <button class="btn yellow small" type="button" data-talk>Get your ad</button>
   </nav>
 </header>
 
 <main id="main">
   <section class="hero" aria-label="Adillu">
-    <div class="wall" aria-hidden="true">
-      <div class="wall-col">
-        <div class="tile"><img src="/media/cove.webp" alt="" width="480" height="854" fetchpriority="high"></div>
-        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><img src="/media/hush.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="wall-col">
-        <div class="tile"><video muted loop playsinline preload="none" poster="/media/cove.webp" data-src="/media/cove-loop.mp4" tabindex="-1"></video></div>
-        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><img src="/media/cove.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="wall-col">
-        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><video muted loop playsinline preload="none" poster="/media/hush.webp" data-src="/media/hush-loop.mp4" tabindex="-1"></video></div>
-        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="wall-col">
-        <div class="tile"><video muted loop playsinline preload="none" poster="/media/blume.webp" data-src="/media/blume-loop.mp4" tabindex="-1"></video></div>
-        <div class="tile"><img src="/media/hush.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="wall-col">
-        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><video muted loop playsinline preload="none" poster="/media/vegain.webp" data-src="/media/vegain-loop.mp4" tabindex="-1"></video></div>
-        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="wall-col">
-        <div class="tile"><img src="/media/cove.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><img src="/media/hush.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
-      </div>
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-vid on" muted playsinline preload="none" poster="/media/shop.webp" data-src="/media/shop.mp4" tabindex="-1"></video>
+      <video class="hero-vid" muted playsinline preload="none" poster="/media/pixar.webp" data-src="/media/pixar.mp4" tabindex="-1"></video>
+      <video class="hero-vid" muted playsinline preload="none" poster="/media/duck.webp" data-src="/media/duck.mp4" tabindex="-1"></video>
     </div>
     <div class="hero-fade" aria-hidden="true"></div>
 
@@ -77,10 +50,20 @@
         <label class="sr-only" for="hero-sell">What do you sell?</label>
         <div class="hero-field">
           <input id="hero-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
-          <button class="btn red hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
+          <button class="btn yellow hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
         </div>
         <p class="hero-note">First idea is free. Lu, our AI producer, answers in seconds. <button class="link" type="button" data-talk>Or talk to Lu</button></p>
       </form>
+    </div>
+
+    <div class="hero-now">
+      <p class="hero-now-label">Now playing <strong data-hero-title>Adillu Shop</strong></p>
+      <span class="hero-count"><b data-hero-num>01</b> / 03</span>
+      <div class="hero-dots" role="group" aria-label="Choose a film">
+        <button class="hero-dot on" type="button" data-hero="0" aria-label="Play Adillu Shop"><i></i></button>
+        <button class="hero-dot" type="button" data-hero="1" aria-label="Play Adillu Pixar"><i></i></button>
+        <button class="hero-dot" type="button" data-hero="2" aria-label="Play Adillu Duck"><i></i></button>
+      </div>
     </div>
   </section>
 
@@ -90,7 +73,7 @@
       <h2 id="trending-title">Trending Now</h2>
     </div>
     <div class="trend-row" id="trendRow" role="list" aria-label="Concept films"></div>
-    <noscript><p class="noscript">Watch the films: <a href="/media/cove.mp4">Cove</a>, <a href="/media/hush.mp4">Hush</a>, <a href="/media/blume.mp4">Blume</a>, <a href="/media/vegain.mp4">Vegain</a></p></noscript>
+    <noscript><p class="noscript">Watch the films: <a href="/media/shop.mp4">Adillu Shop</a>, <a href="/media/pixar.mp4">Adillu Pixar</a>, <a href="/media/duck.mp4">Adillu Duck</a></p></noscript>
   </section>
 
   <section class="reasons" id="reasons" aria-labelledby="reasons-title">
@@ -101,19 +84,19 @@
     <div class="reason-grid">
       <article class="r1">
         <div><h3>The idea</h3><p>One thing your product does, shown in a way nobody has seen before.</p></div>
-        <img src="/media/part-idea.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
+        <img src="/media/still-shop.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
       </article>
       <article class="r2">
         <div><h3>The camera</h3><p>Film angles and slow motion that keep every eye on the trick.</p></div>
-        <img src="/media/part-camera.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
+        <img src="/media/still-pixar.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
       </article>
       <article class="r3">
         <div><h3>The sound</h3><p>Effects you can feel, music, and a voice that fits your brand.</p></div>
-        <img src="/media/part-sound.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
+        <img src="/media/still-duck.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
       </article>
       <article class="r4">
         <div><h3>The ending</h3><p>The story turns into your logo, so your name is what stays.</p></div>
-        <img src="/media/part-ending.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
+        <img src="/media/still-logo.webp" width="640" height="360" loading="lazy" decoding="async" alt="">
       </article>
     </div>
   </section>
@@ -156,7 +139,7 @@
       <label class="sr-only" for="join-sell">What do you sell?</label>
       <div class="hero-field">
         <input id="join-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
-        <button class="btn red hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
+        <button class="btn yellow hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
       </div>
       <p class="hero-note">No account. No deck. Just one impossible moment.</p>
     </form>
@@ -172,10 +155,9 @@
       <a href="#faq">FAQ</a>
     </div>
     <div>
-      <button class="flink" type="button" data-film="cove">Cove</button>
-      <button class="flink" type="button" data-film="hush">Hush</button>
-      <button class="flink" type="button" data-film="blume">Blume</button>
-      <button class="flink" type="button" data-film="vegain">Vegain</button>
+      <button class="flink" type="button" data-film="shop">Adillu Shop</button>
+      <button class="flink" type="button" data-film="pixar">Adillu Pixar</button>
+      <button class="flink" type="button" data-film="duck">Adillu Duck</button>
     </div>
     <div>
       <button class="flink" type="button" data-talk>Talk to Lu</button>
@@ -201,7 +183,7 @@
     <div class="credit">
       <p class="kicker">Concept film</p>
       <h2></h2><p class="what"></p><p class="how"></p>
-      <button class="btn red big" type="button" data-talk="film">I want one like this</button>
+      <button class="btn yellow big" type="button" data-talk="film">I want one like this</button>
       <form method="dialog"><button class="btn big">Close</button></form>
     </div>
   </div>

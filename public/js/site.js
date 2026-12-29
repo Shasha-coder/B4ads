@@ -12,27 +12,97 @@ const onScroll = () => root.classList.toggle('scrolled', scrollY > 32);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* Hero wall: the looping tiles load and play only while the hero is on screen. */
+/* Hero: the three films play one after another without a pause, swiping left on each end. */
 const hero = $('.hero');
-const wallVideos = [...document.querySelectorAll('.wall video')];
-let heroSeen = false, wallTimer = 0;
-function wallUpdate() {
-  const run = heroSeen && !document.hidden && !calm && !thrifty;
-  clearTimeout(wallTimer);
-  if (!run) { for (const v of wallVideos) v.pause(); return; }
-  wallTimer = setTimeout(() => {
-    for (const v of wallVideos) {
-      if (!v.offsetWidth || !heroSeen || document.hidden) continue;
-      if (!v.getAttribute('src')) v.src = v.dataset.src;
-      v.muted = true;
-      v.play().catch(() => {});
-    }
-  }, 320);
+const heroVids = [...document.querySelectorAll('.hero-vid')];
+const heroDots = [...document.querySelectorAll('.hero-dot')];
+const heroTitle = $('[data-hero-title]');
+const heroNum = $('[data-hero-num]');
+let cur = 0, switching = false, heroIn = false;
+
+function loadVid(v) {
+  if (v.getAttribute('src')) return;
+  v.src = v.dataset.src;
+  v.preload = 'auto';
+  v.load();
 }
-if (hero && wallVideos.length) {
-  new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; wallUpdate(); }, { threshold: .04 }).observe(hero);
-  document.addEventListener('visibilitychange', wallUpdate);
-  matchMedia('(min-width: 821px)').addEventListener('change', wallUpdate);
+function heroMeta(i) {
+  const f = films[i];
+  if (f) {
+    if (heroTitle) heroTitle.textContent = f.title;
+    if (heroNum) heroNum.textContent = String(i + 1).padStart(2, '0');
+  }
+  heroDots.forEach((d, j) => d.classList.toggle('on', j === i));
+}
+function heroSync() {
+  const run = heroIn && !document.hidden && !calm && !thrifty && !theatre.open;
+  if (run) {
+    loadVid(heroVids[cur]);
+    heroVids[cur].play().catch(() => {});
+  } else heroVids[cur]?.pause();
+}
+async function heroAdvance(next = (cur + 1) % heroVids.length) {
+  if (switching || next === cur || !heroVids[next]) return;
+  switching = true;
+  const out = heroVids[cur], inc = heroVids[next];
+  loadVid(inc);
+  inc.muted = true;
+  if (!calm && !thrifty) {
+    if (inc.readyState < 3) {
+      await Promise.race([
+        new Promise(r => inc.addEventListener('canplay', r, { once: true })),
+        new Promise(r => setTimeout(r, 900))
+      ]);
+    }
+    inc.play().catch(() => {});
+  }
+  heroMeta(next);
+  if (!calm && !thrifty && inc.animate && out.animate) {
+    const ease = 'cubic-bezier(.22,.9,.3,1)', ms = 900;
+    inc.classList.add('on');
+    out.classList.add('on');
+    inc.style.zIndex = 3;
+    out.style.zIndex = 2;
+    const a = inc.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], { duration: ms, easing: ease, fill: 'both' });
+    out.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-32%)' }], { duration: ms, easing: ease, fill: 'forwards' });
+    await a.finished.catch(() => {});
+    inc.style.zIndex = '';
+    out.style.zIndex = '';
+    out.getAnimations().forEach(x => x.cancel());
+    out.classList.remove('on');
+  } else {
+    inc.classList.add('on');
+    out.classList.remove('on');
+  }
+  out.pause();
+  cur = next;
+  heroDots[cur]?.style.setProperty('--p', 0);
+  switching = false;
+  heroSync();
+}
+
+if (hero && heroVids.length) {
+  const primeRest = () => { for (let i = 1; i < heroVids.length; i++) loadVid(heroVids[i]); };
+  heroVids[0].addEventListener('playing', () => setTimeout(primeRest, 500), { once: true });
+  setTimeout(primeRest, 3000);
+  heroVids.forEach((v, i) => {
+    v.addEventListener('ended', () => { if (i === cur && !switching) heroAdvance((cur + 1) % heroVids.length); });
+    v.addEventListener('timeupdate', () => {
+      if (i !== cur || switching) return;
+      const d = v.duration;
+      if (d > 0 && Number.isFinite(d)) heroDots[cur]?.style.setProperty('--p', Math.min(1, v.currentTime / d));
+    });
+  });
+  for (const dot of heroDots) {
+    dot.addEventListener('click', () => {
+      const i = Number(dot.dataset.hero);
+      if (i !== cur) heroAdvance(i);
+    });
+  }
+  new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; heroSync(); }, { threshold: .05 }).observe(hero);
+  document.addEventListener('visibilitychange', heroSync);
+  heroMeta(0);
+  if (calm || thrifty) heroDots[0]?.style.setProperty('--p', 1);
 }
 
 /* Trending Now: numbered film cards. */
@@ -44,7 +114,7 @@ films.forEach((f, i) => {
   card.dataset.film = f.id;
   card.setAttribute('role', 'listitem');
   card.setAttribute('aria-label', `${f.title} — ${f.sells}. Watch the film`);
-  const img = new Image(480, 854);
+  const img = new Image(1280, 720);
   img.src = `/media/${f.id}.webp`;
   img.alt = '';
   img.loading = 'lazy';
@@ -63,6 +133,7 @@ films.forEach((f, i) => {
   card.append(img, rank, meta);
   trend.append(card);
 });
+
 /* FAQ accordion. */
 for (const q of document.querySelectorAll('.faq-q')) {
   q.addEventListener('click', () => {
@@ -83,6 +154,7 @@ export function play(id) {
   $('.how', theatre).textContent = f.line;
   v.poster = `/media/${f.id}.webp`;
   v.src = `/media/${f.id}.mp4`;
+  heroVids[cur]?.pause();
   if (!theatre.open) theatre.showModal();
   v.play().catch(() => {});
 }
@@ -91,6 +163,7 @@ theatre.addEventListener('close', () => {
   v.pause();
   v.removeAttribute('src');
   v.load();
+  heroSync();
 });
 
 /* Lu can bring a film to the row without opening the theatre. */
