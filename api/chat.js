@@ -1,8 +1,5 @@
-import { instructions, offers, tools } from '../lib/agent.js';
+import { flat, instructions, secretText, tools, WINDOW } from '../lib/agent.js';
 import { env, guard, json, report, text } from '../lib/http.js';
-
-const flat = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ');
-const WINDOW = 90;
 
 // Browsers send the conversation, so rebuild it from known-good parts. A "system" message can't get in.
 function clean(input) {
@@ -58,8 +55,7 @@ export async function POST(request) {
   if (!up.ok || !up.body) { report('chat', up.status); up.body?.cancel(); return json({ error: 'unavailable' }, 502); }
 
   // Our own small format goes out: {t:"words"}, {call:{...}}, {end:true}. Nothing else from the model is forwarded.
-  // Package details are public, so Lu may repeat those.
-  const secret = flat(offers().reduce((s, o) => (o.description ? s.replace(o.description, '|') : s), system)), calls = [], enc = new TextEncoder(), dec = new TextDecoder();
+  const secret = secretText(system), calls = [], enc = new TextEncoder(), dec = new TextDecoder();
   const line = o => enc.encode(JSON.stringify(o) + '\n');
   let buffer = '', said = '', halted = false, finished = false;
   const read = (raw, out) => {
