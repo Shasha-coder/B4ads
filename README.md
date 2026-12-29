@@ -46,10 +46,13 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   click or tap a card to open the theatre with sound.
 - **More Reasons to Join:** four dark gradient cards (idea, camera, sound,
   ending) with 16:9 stills from the new films.
-- **Frequently Asked Questions:** accordion of grey rows with +/× toggle for
-  what Adillu is, pricing, speed, inputs, usage and revisions.
-- **Ready when you are:** bottom join CTA repeating the ask form, then a dark
-  footer with link columns, film shortcuts, Lu links and legal note.
+- **Frequently Asked Questions:** two-column editorial layout — sticky intro and
+  yellow "Ask Lu anything" button on the left, numbered rounded cards with
+  yellow circular +/× toggles on the right — covering what Adillu is, pricing,
+  speed, inputs, usage and revisions.
+- **Ready when you are:** bottom join CTA with underline-only "What do you
+  sell?" line input + yellow button, then a dark footer with link columns, film
+  shortcuts, Lu links and legal note.
 - **Lu:** dark chat drawer with greeting chips, streaming replies, film cards,
   brief form, optional package cards, WhatsApp link and live voice call (when
   keys are set). Lu greets, asks what you sell and learns what the ad should
