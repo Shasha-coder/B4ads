@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adillu | Watch films</title>
+<meta name="description" content="Adillu films — one impossible moment after another. Swipe through, or let them play.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/mobile.css">
+<link rel="modulepreload" href="/js/films.js">
+<script type="module" src="/js/mobile.js"></script>
+</head>
+<body>
+<main class="feed" id="feed" aria-label="Adillu films"></main>
+
+<header class="m-top">
+  <a class="m-logo" href="/" aria-label="Adillu home"><span>adi</span><i></i><i></i><span>u</span></a>
+  <span class="m-tag">For you</span>
+  <button class="m-icon m-sound" type="button" data-sound aria-pressed="false" aria-label="Turn sound on">
+    <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/></svg>
+    <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  </button>
+</header>
+
+<nav class="m-rail" aria-label="Talk to Adillu">
+  <button class="rail-act" type="button" data-ads>
+    <span class="rail-ic wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.83 14.13c-.24.68-1.42 1.3-1.97 1.38-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.08s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.39-.44.53-.15.15-.3.32-.13.62.17.3.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.15.46.13.63-.08.17-.2.72-.84.91-1.13.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></span>
+    <span class="rail-txt">Need ADs?<small>Chat with Lu</small></span>
+  </button>
+  <button class="rail-act" type="button" data-voice>
+    <span class="rail-ic mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>
+    <span class="rail-txt">Voice<small>Talk to Lu</small></span>
+  </button>
+</nav>
+
+<div class="m-hint" aria-hidden="true">Swipe up or let it play</div>
+<noscript><p class="m-noscript">Watch the films: <a href="/media/shop.mp4">Adillu Shop</a>, <a href="/media/pixar.mp4">Adillu Pixar</a>, <a href="/media/duck.mp4">Adillu Duck</a></p></noscript>
+</body>
+</html>

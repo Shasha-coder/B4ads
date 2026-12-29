@@ -6,13 +6,16 @@ moment. Plain HTML, CSS and JavaScript in `public/`. Small server functions in
 
 ```
 public/
-  index.html            sequential hero videos, trending row, reasons cards, FAQ, join form, footer, theatre
+  index.html            sequential hero videos, trending row, reasons cards, FAQ, join form, footer, QR popup, theatre
+  mobile.html           TikTok-style full-screen phone player with swipe feed, WhatsApp + voice actions
   css/site.css          dark Netflix-style theme with yellow accent, hero slide transitions, rows, accordion, responsive
-  css/agent.css         Lu panel: chat, brief form, offer cards, live call (dark theme, yellow accent)
-  js/site.js            continuous hero video sequence, trending carousel, FAQ, theatre, ask forms
-  js/films.js           film index (id, title, what it sells, line)
-  js/agent.js           Lu chat, tools, brief form, live voice
-  media/                three Adillu films, posters, stills, share image
+  css/mobile.css        full-screen snap feed, captions, action rail, sound toggle
+  css/agent.css         Lu panel: chat, brief form, offer cards, browser voice (dark theme, yellow accent)
+  js/site.js            continuous hero video sequence, trending, FAQ, theatre, ask forms, phone QR + voice buttons
+  js/mobile.js          auto-advancing swipe feed, sound toggle, WhatsApp/Lu chat and voice buttons
+  js/films.js           film index (id, title, what it sells, line) used by trending, mobile feed and Lu
+  js/agent.js           Lu chat, tools, brief form, live voice + browser voice fallback
+  media/                three Adillu films, posters, stills, share image, QR code for /mobile
   fonts/                Outfit variable font
 api/
   chat.js               streams Lu's replies from DeepSeek
@@ -30,8 +33,11 @@ tools/add_film.py       cuts a new film into loop, full film and poster
 ## Sections
 
 - **Header:** compact dark glass bar (solid `#141414` after scroll) with the
-  yellow Adillu wordmark, anchor links and the ask form on the right:
-  "What do you sell?" + yellow "Get my idea" (shortens to "Go ›" on phones).
+  yellow Adillu wordmark, anchor links, two round icon buttons and the ask form
+  on the right: phone icon opens a QR popup on desktop (or goes straight to
+  `/mobile` on phones); microphone icon opens Lu and starts a voice call
+  immediately; "What do you sell?" + yellow "Get my idea" (shortens to "Go ›"
+  on phones, icons stay compact).
 - **Hero:** full-bleed video billboard with no dark overlay or vignette. The
   three Adillu films play back to back without stopping — `Adillu Shop` →
   `Adillu Pixar` → `Adillu Duck` → loop — and when one ends the next swipes in
@@ -56,12 +62,24 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   sell?" line input + yellow button, then a dark footer with link columns, film
   shortcuts, Lu links and legal note.
 - **Lu:** dark chat drawer with greeting chips, streaming replies, film cards,
-  brief form, optional package cards, WhatsApp link and live voice call (when
-  keys are set). Lu greets, asks what you sell and learns what the ad should
-  make people feel before showing a form. If the text model is unreachable, a
-  small local flow keeps the same tone, answers greetings and basics, then
-  offers the brief form prefilled with what it learned so the studio still gets
-  the request.
+  brief form, optional package cards, WhatsApp link and voice. Lu is a
+  strategic, low-pressure seller: find out what they sell / what the ad should
+  do first, tell them what we need to start when asked (what they sell, the
+  feeling, logo/product footage/colours), and recommend a single film or an
+  ongoing contract honestly. Voice uses Google Live when `GEMINI_API_KEY` is
+  set; otherwise browser speech synthesis + speech recognition speaks the intro
+  and listens, with the composer still available. If the text model is
+  unreachable, a small local flow keeps the same tone, answers greetings,
+  basics, "what do you need" and "single film or contract", then offers the
+  brief form prefilled with what it learned.
+- **Phone player (`/mobile`):** full-screen TikTok-style snap feed built from
+  `films.js`; active film plays immediately, auto-advances to the next when it
+  ends and wraps, or user swipes vertically; tap video pauses/resumes, top-right
+  sound toggle (muted by default), yellow Adillu logo + "For you", caption
+  overlay, hint pill. Right action rail has green WhatsApp "Need ADs?" button
+  (opens Lu chat — or `wa.me` once `WHATSAPP_NUMBER` is configured) and yellow
+  Voice button (opens Lu + browser voice). Feed pauses while the Lu sheet is
+  open or tab hidden.
 - **Theatre:** full film with sound in a black player view, plus a "I want one
   like this" button that opens Lu with the film named.
 
@@ -84,8 +102,8 @@ tests with stand-ins and costs nothing. See `docs/SETUP.md` for deployment.
 ## Add a film
 
 Copy the film to `/media/{id}.mp4` and a 16:9 poster to `/media/{id}.webp`, then
-append `{ id, title, sells, line }` to `public/js/films.js`; Trending Now and
-Lu's `show_film` pick it up automatically. The hero sequence is the three
+append `{ id, title, sells, line }` to `public/js/films.js`; Trending Now, Lu's
+`show_film` and the `/mobile` feed pick it up automatically. The hero sequence is the three
 `<video class="hero-vid">` tags in `public/index.html` (with matching
 `data-hero` dots and `films` order); add a fourth tag/dot there to feature it on
 top. `tools/add_film.py` still cuts loops and posters from a new film.
@@ -95,6 +113,13 @@ top. `tools/add_film.py` still cuts loops and posters from a new film.
 - **CSP:** `vercel.json` allows only same-origin scripts/styles/media. Keep new
   assets local and inline styles out of HTML; set CSS custom properties from JS
   via CSSOM instead.
+- **Focus strokes:** every field/button focus is a 1px yellow stroke or 1px
+  underline colour shift — no thick white focus rings. Bottom join input is an
+  underline-only line; header input has a 1px inset ring.
+- **Voice + QR:** `public/media/qr-mobile.svg` encodes `https://adillu.com/mobile`
+  (regenerate if the domain/path changes). Local browser voice uses
+  `speechSynthesis` + `SpeechRecognition`/`webkitSpeechRecognition`; the Lu
+  composer stays visible so typing works if the mic is blocked or unsupported.
 - **Fast:** the first hero film loads when the hero is visible; the other two
   preload once it starts playing, so the swipe transition never waits on the
   network. The sequence pauses offscreen, on hidden tabs and while the theatre
