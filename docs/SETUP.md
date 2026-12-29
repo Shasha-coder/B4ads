@@ -1,6 +1,6 @@
 # Adillu setup
 
-Plain HTML, CSS and JavaScript in `public/`. Small server functions in `api/`. No database, no packages, no build.
+Plain HTML, CSS and JavaScript in `public/`. Small server functions in `api/`. No packages, no build. The website uses no database. WhatsApp uses a small store that empties itself.
 
 ## Run it here
 
@@ -21,7 +21,7 @@ It makes the silent loop, the full film and the poster, then adds the film to th
 3. Resend: verify adillu.com, then set `RESEND_API_KEY` and `LEAD_TO`. Until then the brief form tells clients it didn't send.
 4. Stripe: use a restricted key that can only write Checkout Sessions. Add a webhook to `https://adillu.com/api/stripe-webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
 5. Prices, in cents: `OFFERS_JSON=[{"id":"one-film","name":"One film","amount":50000,"currency":"cad","description":"What is included"}]`. The amount here is only an example. Without this setting Lu gives no prices and no pay button appears.
-6. Vercel Firewall: add a rate limit on paths starting with `/api/`, by IP address. The limits in the code are per server, so this is the one that holds under attack.
+6. Vercel Firewall: add a rate limit on paths starting with `/api/`, by IP address, but leave out `/api/whatsapp` because all of Meta's calls come from Meta. The limits in the code are per server, so this is the one that holds under attack.
 7. Set a monthly spending cap at Google and DeepSeek. This is the backstop for call costs.
 8. Point adillu.com at the project.
 
@@ -33,6 +33,33 @@ Change `VOICE_MODEL` in Vercel and redeploy.
 |---|---|---|
 | `gemini-live-duplex-1` | Listens while speaking, feels most human. Tuned for English. | $0.09 a minute, plus thinking |
 | `gemini-live-1` | More than 70 languages. | About $0.005 a minute listening and $0.018 a minute speaking, plus text |
+
+## Lu on WhatsApp
+
+Build and test on Meta's free test number first. Don't add your real number in Meta's developer page: without a partner that supports sharing a number with the app ("coexistence"), it can disconnect the number from the WhatsApp Business app on your phone.
+
+1. **Memory.** In Vercel, open the project, then Storage, and add Upstash for Redis. It adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` itself.
+2. **Meta app.** At developers.facebook.com create an app, add WhatsApp and choose Start using the API. Meta gives you a test number. Add your own phone as a recipient.
+3. **Variables** in Vercel, for Production, marked Sensitive:
+   - `WHATSAPP_PHONE_ID`: the phone number ID on the API Setup page.
+   - `WHATSAPP_APP_SECRET`: App settings, Basic, App secret.
+   - `WHATSAPP_TOKEN`: Business settings, System users, Add, assign the app and the WhatsApp account, Generate token, with `whatsapp_business_messaging` and `whatsapp_business_management`. Note its expiry date. When it expires, Lu goes silent and you get an email.
+   - `WHATSAPP_VERIFY_TOKEN`: a long random password you make up.
+   - `WHATSAPP_OWNER`: your own WhatsApp number, digits only.
+4. **Redeploy** in Vercel, or the variables do nothing.
+5. **Connect.** In the Meta app, WhatsApp, Configuration, set the callback URL to `https://adillu.com/api/whatsapp` (no `www`), enter the same verify token, save, then subscribe to `messages`.
+6. Send "Hi" from your phone to the test number.
+
+With a coexistence partner later, also subscribe to `smb_message_echoes`. That is how Lu knows you typed a reply. Turn off greeting and away messages in the WhatsApp Business app, or Lu may take them for you and go quiet.
+
+### Running it
+
+- **Taking over:** reply in the WhatsApp Business app and Lu goes quiet in that chat for 24 hours after your last message. On the test number, which has no app, use the commands.
+- **Commands,** from the `WHATSAPP_OWNER` number: `/status`, `/pause all`, `/resume all`, `/pause 17805551234`, `/resume 17805551234`, `/forget 17805551234`. Anything else you send is treated as a client's message, so you can try Lu yourself.
+- **Emails to `LEAD_TO`:** new brief, price question, complaint, payment question, request for a person, Lu unable to answer, replies failing, daily limit reached. Each client email includes the recent chat.
+- **Money:** Lu gives no prices and takes no payments on WhatsApp, even when `OFFERS_JSON` is set.
+- **Your instructions** go in `AGENT_BRIEF`, shared with the website. Up to 8,000 characters.
+- **Photos and voice messages:** Lu can't open them yet and asks the client to type.
 
 ## How Lu stays safe
 
