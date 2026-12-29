@@ -60,12 +60,15 @@ export async function start(context) {
   const talk = el('button', { className: 'btn call', type: 'button', textContent: 'Talk live', hidden: true, onclick: startCall });
   const live = el('div', { className: 'live' },
     el('div', { className: 'meter' }, el('i'), el('i')),
-    el('div', { className: 'live-copy' }, el('p', { textContent: 'Connecting' }), el('time', { textContent: '00:00' })),
+    el('div', { className: 'live-copy' }, el('p', { textContent: 'Connecting' }), el('time', { textContent: '00:00' }), el('small', { className: 'live-note' })),
     el('button', { className: 'btn', type: 'button', textContent: 'End call', onclick: () => endCall() }));
   const id = el('p', { className: 'id' }, el('strong', { textContent: 'Lu' }), el('span', {}, el('i', { className: 'on' }), 'AI producer · online'));
   const avatar = attr(el('span', { className: 'lu-ava', textContent: 'Lu' }), 'aria-hidden', 'true');
   const header = el('header', {}, avatar, id, talk, close);
-  box = el('aside', { className: 'lu', id: 'lu' }, header, log, live, form);
+  const toast = el('div', { className: 'lu-toast', hidden: true });
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  box = el('aside', { className: 'lu', id: 'lu' }, header, log, live, toast, form);
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Talk to Lu');
   scrim = el('div', { className: 'lu-scrim', onclick: hide });
@@ -248,7 +251,7 @@ async function act(name, args = {}, via) {
     const copy = el('span', { className: 'film-copy' },
       el('small', { textContent: 'Concept film' }), el('strong', { textContent: f.title }),
       el('span', { className: 'sells', textContent: f.sells }), el('em', { textContent: 'Watch with sound' }));
-    add(el('button', { className: 'film', type: 'button', onclick: () => { endCall(); ctx.play(f.id); } }, thumb, copy));
+    add(el('button', { className: 'film', type: 'button', onclick: () => { endCall(''); ctx.play(f.id); } }, thumb, copy));
     if (args.sound && via === 'chat') ctx.play(f.id);
     else await ctx.show(f.id);
     return { ok: true, on_screen: f.title };
@@ -340,6 +343,26 @@ function offerCard(o) {
 
 /* Voice: Google Live when configured, otherwise browser speech synthesis + recognition. */
 function setLiveStatus(s) { const p = box?.querySelector('.live p'); if (p) p.textContent = s; }
+function liveNote(s) { const n = box?.querySelector('.live-note'); if (n) n.textContent = s; }
+let toastTimer = 0, toastHide = 0;
+function flashNote(msg) {
+  const t = box?.querySelector('.lu-toast');
+  if (!t || !msg) return;
+  clearTimeout(toastTimer); clearTimeout(toastHide);
+  t.textContent = msg;
+  t.hidden = false;
+  requestAnimationFrame(() => t.classList.add('show'));
+  toastTimer = setTimeout(() => {
+    t.classList.remove('show');
+    toastHide = setTimeout(() => { t.hidden = true; }, 260);
+  }, 4800);
+}
+const VOICE_FALLBACK = "Still here — I'm on browser voice now. What do you sell, and what do you want the ad to make people feel?";
+function switchToLocal(reason, intro) {
+  endCall('');
+  if (reason) flashNote(reason);
+  if ('speechSynthesis' in window) startLocalVoice(intro);
+}
 function stopListening() {
   const rec = localRec;
   localRec = null;
@@ -414,12 +437,13 @@ function say(text) {
   speakQueue.push(line);
   if (!speaking) nextSpeech();
 }
-function startLocalVoice() {
+function startLocalVoice(intro) {
   log.querySelector('.tips')?.remove();
   const me = call = { local: true, tell() {}, noMic: false };
   voiceOn = true;
   box.classList.add('calling', 'local');
   setLiveStatus('Lu is talking');
+  liveNote('Browser speech · keep passwords and card numbers off the call');
   const time = box.querySelector('.live time');
   time.textContent = '00:00';
   const t0 = Date.now();
@@ -427,8 +451,7 @@ function startLocalVoice() {
     const s = Math.floor((Date.now() - t0) / 1000);
     time.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }, 1000);
-  bubble('Voice uses your browser speech. Please keep passwords and card numbers off the call.', 'note');
-  say("Hi, I'm Lu, Adillu's AI producer. We make short video ads around one impossible moment — single films or ongoing contracts. To start, I just need to know what you sell and what you want people to feel. What do you sell?");
+  say(intro || "Hi, I'm Lu, Adillu's AI producer. We make short video ads around one impossible moment — single films or ongoing contracts. To start, I just need to know what you sell and what you want people to feel. What do you sell?");
 }
 async function startCall() {
   if (call) return;
@@ -436,7 +459,7 @@ async function startCall() {
   const liveOK = config.voice && window.RTCPeerConnection && navigator.mediaDevices;
   if (!liveOK) {
     if ('speechSynthesis' in window) startLocalVoice();
-    else bubble('Voice is not supported in this browser. Type below and I will answer.', 'note');
+    else flashNote('Voice is not supported in this browser. Type below and I will answer.');
     return;
   }
   const status = box.querySelector('.live p'), time = box.querySelector('.live time'), bars = box.querySelectorAll('.meter i');
@@ -445,7 +468,7 @@ async function startCall() {
   box.classList.add('calling');
   status.textContent = 'Allow your microphone to start';
   time.textContent = '00:00';
-  bubble('Live calls are transcribed and handled by Google AI. Please keep passwords and card numbers off the call.', 'note');
+  liveNote('Transcribed by Google AI · keep passwords and card numbers off the call');
   const t0 = Date.now();
   me.clock = setInterval(() => {
     const s = Math.floor((Date.now() - t0) / 1000);
@@ -470,8 +493,8 @@ async function startCall() {
     const wire = pc.createDataChannel('events');
     const tell = me.wire = o => wire.readyState === 'open' && wire.send(JSON.stringify(o));
     wire.onmessage = e => { try { hear(JSON.parse(e.data), tell); } catch { /* Not an event we know. */ } };
-    wire.onclose = () => { if (!gone()) endCall('The call ended. You can keep typing here.'); };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' && !gone()) endCall('The call dropped. You can call again or keep typing.'); };
+    wire.onclose = () => { if (!gone()) switchToLocal('Live voice ended — continuing in browser voice.', VOICE_FALLBACK); };
+    pc.onconnectionstatechange = () => { if ((pc.connectionState === 'failed' || pc.connectionState === 'closed') && !gone()) switchToLocal('Live voice dropped — continuing in browser voice.', VOICE_FALLBACK); };
     await pc.setLocalDescription(await pc.createOffer());
     const r = await post('voice', { offer: pc.localDescription.sdp, recent: recent().slice(-12) }, AbortSignal.timeout(45_000));
     const data = await r.json();
@@ -483,17 +506,20 @@ async function startCall() {
       if (data.textTurns) me.tell('The client just joined the call. Greet them.');
     };
     await pc.setRemoteDescription({ type: 'answer', sdp: data.answer });
-    me.wait = setTimeout(() => { if (wire.readyState !== 'open' && !gone()) endCall("The call couldn't connect. You can keep typing here."); }, 20_000);
+    me.wait = setTimeout(() => { if (wire.readyState !== 'open' && !gone()) switchToLocal("Live voice couldn't connect — continuing in browser voice.", VOICE_FALLBACK); }, 20_000);
     me.limit = setTimeout(() => endCall("We've reached the end of this call. You can keep typing here."), data.minutes * 60_000);
     const draw = () => { if (gone()) return; for (const m of meters) m?.(); requestAnimationFrame(draw); };
     draw();
   } catch (e) {
     if (gone()) return;
-    const blocked = e.name === 'NotAllowedError' || e.name === 'NotFoundError' || e.message === 'slow_down';
-    if (!blocked && 'speechSynthesis' in window) { endCall(''); startLocalVoice(); return; }
-    endCall(e.name === 'NotAllowedError' ? 'Your microphone is blocked. Allow it in your browser settings, or type here.'
-      : e.name === 'NotFoundError' ? "I can't find a microphone. You can type here."
-      : e.message === 'slow_down' ? 'That was a few calls in a row. Try again in ten minutes, or type here.'
+    if (e.name === 'NotAllowedError') { endCall('Your microphone is blocked. Allow it in your browser settings, or type here.'); return; }
+    if (e.name === 'NotFoundError') { endCall("I can't find a microphone. You can type here."); return; }
+    if ('speechSynthesis' in window) {
+      switchToLocal(e.message === 'slow_down' ? 'Live voice is resting — continuing in browser voice.' : 'Live voice is unavailable — continuing in browser voice.',
+        "Hi, I'm Lu, Adillu's AI producer. What do you sell, and what do you want the ad to make people feel?");
+      return;
+    }
+    endCall(e.message === 'slow_down' ? 'That was a few calls in a row. Try again in ten minutes, or type here.'
       : "The call couldn't connect. You can keep typing here.");
   }
 }
@@ -515,8 +541,8 @@ async function hear(e, tell) {
     const result = await act(e.name, args, 'voice').catch(() => ({ ok: false }));
     tell({ event_type: 'function_result', call_id: e.call_id, name: e.name, is_error: !result.ok, result });
   } else if (e.event_type === 'interaction.completed' || e.event_type === 'interaction.cancelled') endCall('The call ended. You can keep typing here.');
-  else if (e.event_type === 'interaction.requires_reconnection') endCall('The line needs a refresh. Press Talk live and Lu will pick up where you left off.');
-  else if (e.event_type === 'error') endCall('The call dropped. You can call again or keep typing.');
+  else if (e.event_type === 'interaction.requires_reconnection') switchToLocal('The line needs a refresh — continuing in browser voice.', VOICE_FALLBACK);
+  else if (e.event_type === 'error') switchToLocal('Live voice dropped — continuing in browser voice.', VOICE_FALLBACK);
 }
 function endCall(message = 'Call ended. You can keep typing here.') {
   const c = call;
@@ -537,5 +563,5 @@ function endCall(message = 'Call ended. You can keep typing here.') {
   setTimeout(() => { c.pc?.close(); c.sound?.close(); }, 250);
   lines.clear();
   box.classList.remove('calling', 'local', 'talking', 'listening');
-  if (message) bubble(message, 'note');
+  if (message) flashNote(message);
 }

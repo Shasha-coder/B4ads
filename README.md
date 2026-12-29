@@ -127,6 +127,9 @@ top. `tools/add_film.py` still cuts loops and posters from a new film.
   `voice:false` and Lu uses the browser speech fallback (`speechSynthesis` +
   `SpeechRecognition`/`webkitSpeechRecognition`). Optional:
   `VOICE_NAME` (default `Fola`) and `VOICE_MAX_MINUTES` (default `10`).
+  Call privacy notes live inside the call bar; ended/dropped/rate-limit notices
+  show as a transient toast above the log, never as chat messages. Dropped,
+  rate-limited or unavailable live calls fall back to browser voice.
 - **QR + browser voice fallback:** `public/media/qr-mobile.svg` encodes
   `https://adillu.com/mobile` (regenerate if the domain/path changes). The Lu
   composer stays visible during browser voice so typing works if the mic is
