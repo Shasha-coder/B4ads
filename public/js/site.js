@@ -105,9 +105,9 @@ if (hero && heroVids.length) {
   if (calm || thrifty) heroDots[0]?.style.setProperty('--p', 1);
 }
 
-/* Trending Now: numbered film cards. */
+/* Trending Now: film cards. */
 const trend = $('#trendRow');
-films.forEach((f, i) => {
+films.forEach(f => {
   const card = document.createElement('button');
   card.className = 'trend-card';
   card.type = 'button';
@@ -119,18 +119,21 @@ films.forEach((f, i) => {
   img.alt = '';
   img.loading = 'lazy';
   img.decoding = 'async';
-  const rank = document.createElement('span');
-  rank.className = 'rank';
-  rank.setAttribute('aria-hidden', 'true');
-  rank.textContent = String(i + 1);
   const meta = document.createElement('span');
   meta.className = 'meta';
+  const copy = document.createElement('span');
+  copy.className = 'tc-copy';
   const title = document.createElement('strong');
   title.textContent = f.title;
   const sells = document.createElement('span');
   sells.textContent = f.sells;
-  meta.append(title, sells);
-  card.append(img, rank, meta);
+  copy.append(title, sells);
+  const play = document.createElement('span');
+  play.className = 'play-ic';
+  play.setAttribute('aria-hidden', 'true');
+  play.textContent = '▶';
+  meta.append(copy, play);
+  card.append(img, meta);
   trend.append(card);
 });
 
