@@ -108,11 +108,10 @@ if (hero && heroVids.length) {
 /* Trending Now: film cards. */
 const trend = $('#trendRow');
 films.forEach(f => {
-  const card = document.createElement('button');
+  const card = document.createElement('a');
   card.className = 'trend-card';
-  card.type = 'button';
+  card.href = f.page;
   card.dataset.film = f.id;
-  card.setAttribute('role', 'listitem');
   card.setAttribute('aria-label', `${f.title} — ${f.sells}. Watch the film`);
   const img = new Image(1280, 720);
   img.src = `/media/${f.id}.webp`;
@@ -202,7 +201,12 @@ document.addEventListener('click', async e => {
     return;
   }
   const film = e.target.closest('[data-film]');
-  if (film) { play(film.dataset.film); return; }
+  if (film) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // Open the film's own page in a new tab.
+    e.preventDefault();
+    play(film.dataset.film);
+    return;
+  }
   const talk = e.target.closest('[data-talk]');
   if (!talk) return;
   const about = talk.dataset.talk === 'film' ? `I want an ad like ${watching.title}.` : '';

@@ -9,7 +9,7 @@ const root = resolve(import.meta.dirname, '..'), pub = join(root, 'public');
 const port = Number(process.argv[2] || process.env.PORT || 8180);
 if (existsSync(join(root, '.env.local'))) process.loadEnvFile(join(root, '.env.local'));
 const rules = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8')).headers;
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain', '.png': 'image/png', '.xml': 'application/xml' };
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);

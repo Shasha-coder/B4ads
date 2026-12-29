@@ -41,3 +41,9 @@ Change `VOICE_MODEL` in Vercel and redeploy.
 - Prices come from `OFFERS_JSON`. A visitor can't change an amount.
 - Every visitor is treated as a client, whoever they claim to be. Text chat also stops if Lu starts reciting its instructions.
 - No prompt is perfect. Never put a secret in `AGENT_BRIEF`.
+
+## Search pages
+
+The film, service and guide pages and `sitemap.xml` are written by `tools/pages.mjs`. To change words, edit that file, update the page's `updated` date, run `node tools/pages.mjs`, then commit.
+
+For a new film: run `tools/add_film.py`, add `"page": "/films/your-words-here"` to it in `public/js/films.js`, save a 1280x720 `public/media/<id>.jpg`, and add its entry in `tools/pages.mjs`. `npm test` tells you if anything is missing.

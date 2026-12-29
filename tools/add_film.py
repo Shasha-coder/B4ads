@@ -39,6 +39,6 @@ if not a.media_only:
     film = {k: getattr(a, k) for k in ("id", "title", "sells", "line", "bg", "ink", "mark")}
     at = next((i for i, f in enumerate(films) if f["id"] == a.id), None)
     if at is None: films.append(film)
-    else: films[at] = film
+    else: films[at] = {**films[at], **film}  # keeps its search page address
     MANIFEST.write_text((head or "// Edited by tools/add_film.py. The first film opens the site.\n") + "export const films = " + json.dumps(films, indent=2, ensure_ascii=False) + ";\n", "utf8")
 print("ready:", a.id, *(f"{f.name} {f.stat().st_size // 1024}KB" for f in sorted(MEDIA.glob(a.id + "*"))))
