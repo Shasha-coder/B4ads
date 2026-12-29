@@ -263,6 +263,9 @@ footer{background:#000;color:#b3b3b3;padding:40px var(--pad) max(96px,calc(env(s
   .hero-btn{width:100%}
   .hero-field input{height:54px}
   .hero-btn{height:54px}
+  .join .hero-field{flex-direction:column;align-items:stretch;gap:16px}
+  .join .hero-field input{flex:none;width:100%;height:auto;text-align:center;padding:10px 8px}
+  .join .hero-btn{width:100%;height:52px}
   .reason-grid{grid-template-columns:1fr}
   .reason-grid article{min-height:190px}
 }
