@@ -41,9 +41,11 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   bottom-left corner and dots jump to a film. First video loads on view; the
   other two preload behind it; sequence pauses offscreen, on hidden tabs or
   while the theatre is open; skipped for reduced motion or Save-Data.
-- **Trending Now:** horizontally scrolling numbered landscape cards (1–3, big
-  outlined ranks) built from `films.js`; swipe/scroll the row on small screens,
-  click or tap a card to open the theatre with sound.
+- **Trending Now:** yellow "Now streaming" eyebrow + large heading with an
+  italic side note; three equal 16:9 film cards in a row on desktop (swipeable
+  cards on phones) built from `films.js`, each with title, sells line and a
+  yellow play badge; click or tap to open the theatre with sound. No rank
+  numbers.
 - **More Reasons to Join:** four dark gradient cards (idea, camera, sound,
   ending) with 16:9 stills from the new films.
 - **Frequently Asked Questions:** two-column editorial layout — sticky intro and
