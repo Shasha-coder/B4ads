@@ -15,7 +15,7 @@ public/
   js/mobile.js          auto-advancing swipe feed, sound toggle, WhatsApp/Lu chat and voice buttons
   js/films.js           film index (id, title, what it sells, line) used by trending, mobile feed and Lu
   js/agent.js           Lu chat, tools, brief form, Google Live voice
-  media/                four Adillu films (720p H.264 + AAC), posters, stills, share image, QR code for /mobile
+  media/                four 16:9 films (720p) + four 9:16 TikTok cuts (1080x1920, *-mobile.mp4), posters, stills, share image, QR code
   fonts/                Outfit variable font
 api/
   chat.js               streams Lu's replies from DeepSeek
@@ -77,13 +77,17 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   basics, "what do you need" and "single film or contract", then offers the
   brief form prefilled with what it learned.
 - **Phone player (`/mobile`):** full-screen TikTok-style snap feed built from
-  `films.js`; active film plays immediately, auto-advances to the next when it
-  ends and wraps, or user swipes vertically; tap video pauses/resumes, top-right
-  sound toggle (muted by default), yellow Adillu logo + "For you", caption
-  overlay, hint pill. Right action rail has green WhatsApp "Need ADs?" button
-  (opens Lu chat — or `wa.me` once `WHATSAPP_NUMBER` is configured) and yellow
-  Voice button (opens Lu + Google Live voice). Feed pauses while the Lu sheet is
-  open or tab hidden.
+  `films.js` using the dedicated 9:16 vertical TikTok cuts
+  (`/media/{id}-mobile.mp4`, 1080×1920 H.264 CRF 28 + AAC, with
+  `/media/{id}-mobile.webp` posters) instead of the 16:9 films used on the
+  desktop hero/theatre; active film plays immediately, auto-advances to the
+  next when it ends and wraps, or user swipes vertically (left/right too in
+  landscape); the next card is buffered while the current one plays; tap video
+  pauses/resumes, top-right sound toggle (muted by default), yellow Adillu logo
+  + "For you", caption overlay, hint pill. Right action rail has green WhatsApp
+  "Need ADs?" button (opens Lu chat — or `wa.me` once `WHATSAPP_NUMBER` is
+  configured) and yellow Voice button (opens Lu + Google Live voice). Feed
+  pauses while the Lu sheet is open or tab hidden.
 - **Theatre:** full film with sound in a black player view, plus a "I want one
   like this" button that opens Lu with the film named.
 
