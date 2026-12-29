@@ -13,9 +13,9 @@ public/
   css/agent.css         Lu panel: chat, brief form, offer cards, Google Live voice (dark theme, yellow accent)
   js/site.js            continuous hero video sequence, trending, FAQ, theatre, ask forms, phone QR + voice buttons
   js/mobile.js          auto-advancing swipe feed, sound toggle, WhatsApp/Lu chat and voice buttons
-  js/films.js           film index (id, title, what it sells, line) used by trending, mobile feed and Lu
+  js/films.js           film index (id, page, title, what it sells, line) used by trending, film pages, mobile feed and Lu
   js/agent.js           Lu chat, tools, brief form, Google Live voice
-  media/                four 16:9 films (720p) + four 9:16 TikTok cuts (1080x1920, *-mobile.mp4), posters, stills, share image, QR code
+  media/                five 16:9 films (720p) + five 9:16 TikTok cuts (1080x1920, *-mobile.mp4), posters, stills, share image, QR code
   fonts/                Outfit variable font
 api/
   chat.js               streams Lu's replies from DeepSeek
@@ -39,20 +39,22 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   immediately; "What do you sell?" + yellow "Get my idea" (shortens to "Go ›"
   on phones, icons stay compact).
 - **Hero:** full-bleed video billboard with no dark overlay or vignette. The
-  four Adillu films play back to back without stopping — `Adillu Shop` →
-  `Adillu Pixar` → `Adillu Duck` → `Adillu Our World` → loop — and when one
-  ends the next swipes in from the right over 900ms while already playing. The
-  old hero copy is now a small italic yellow card in the bottom-right corner; a
-  matching yellow now-playing chip (label, 01/04 counter, four progress-bar
-  dots) sits in the bottom-left corner and dots jump to a film. First video
-  loads on view; only the next film preloads behind it; sequence pauses
-  offscreen, on hidden tabs or while the theatre is open; skipped for reduced
-  motion or Save-Data.
-- **Trending Now:** yellow "Now streaming" eyebrow + large heading with an
-  italic side note; four equal 16:9 film cards in a row on desktop (two-up on
-  mid-width screens, swipeable cards on phones) built from `films.js`, each
-  with title, sells line and a yellow play badge; click or tap to open the
-  theatre with sound. No rank numbers.
+  five Adillu films play back to back without stopping — `Adillu Shop` →
+  `Adillu Pixar` → `Adillu Duck` → `Adillu Our World` → `Adillu Hockey Kick` →
+  loop — and when one ends the next swipes in from the right over 900ms while
+  already playing. The old hero copy is now a small italic yellow card in the
+  bottom-right corner; a matching yellow now-playing chip (label, 01/05
+  counter, five progress-bar dots) sits in the bottom-left corner and dots jump
+  to a film. First video loads on view; only the next film preloads behind it;
+  sequence pauses offscreen, on hidden tabs or while the theatre is open;
+  skipped for reduced motion or Save-Data.
+- **Trending Now:** yellow "Now streaming" eyebrow + large heading, italic side
+  note and round left/right arrow controls. Cards keep a fixed 16:9 size
+  (`clamp(280px,22.3vw,336px)`; ~82vw on phones) and the row scrolls
+  horizontally with snap — adding films never shrinks existing cards. Built
+  from `films.js`, each card has title, sells line and a yellow play badge;
+  click or tap opens the theatre with sound, ctrl/cmd-click opens the film's
+  own page. No rank numbers.
 - **More Reasons to Join:** four dark gradient cards (idea, camera, sound,
   ending) with 16:9 stills from the new films.
 - **Frequently Asked Questions:** two-column editorial layout — sticky intro and
@@ -94,8 +96,10 @@ tools/add_film.py       cuts a new film into loop, full film and poster
 Theme follows a Netflix-style dark player with the red swapped for Adillu
 yellow: black `#000`, panel `#141414`, grey cards `#2d2d2d`, white text,
 yellow `#f9c126` logo/buttons/user bubbles, black text on yellow, soft shadows
-and no border lines. `public/js/films.js` lists the three films (`shop`,
-`pixar`, `duck`) used by Trending Now and Lu.
+and no border lines. `public/js/films.js` lists the five films (`shop`,
+`pixar`, `duck`, `world`, `hockey`) used by Trending Now, the film pages,
+the mobile feed and Lu. `node tools/pages.mjs` regenerates the search/film
+pages, footers and sitemap after a film is added.
 
 ## Run locally
 
@@ -109,12 +113,14 @@ tests with stand-ins and costs nothing. See `docs/SETUP.md` for deployment.
 
 ## Add a film
 
-Copy the film to `/media/{id}.mp4` and a 16:9 poster to `/media/{id}.webp`, then
-append `{ id, title, sells, line }` to `public/js/films.js`; Trending Now, Lu's
-`show_film` and the `/mobile` feed pick it up automatically. The hero sequence is the four
-`<video class="hero-vid">` tags in `public/index.html` (with matching
-`data-hero` dots and `films` order); add another tag/dot there to feature it on
-top. `tools/add_film.py` still cuts loops and posters from a new film.
+Copy the 16:9 film to `/media/{id}.mp4` (720p) and poster to `/media/{id}.webp`
+plus a 9:16 cut to `/media/{id}-mobile.mp4` and `/media/{id}-mobile.webp`, add
+`{ id, page, title, sells, line }` to `public/js/films.js`, add the film's
+search-page words to `tools/pages.mjs`, then run `node tools/pages.mjs`;
+Trending Now, Lu's `show_film`, the film pages and the `/mobile` feed pick it
+up automatically. The hero sequence is the `<video class="hero-vid">` tags in
+`public/index.html` (with matching `data-hero` dots, counter and `films`
+order); add another tag/dot there to feature it on top.
 
 ## Notes
 
@@ -140,10 +146,12 @@ top. `tools/add_film.py` still cuts loops and posters from a new film.
   film preloads once it starts playing, so transitions wait as little as
   possible without pulling every film up front. `Adillu Our World`'s 1080p
   14.6MB source was transcoded to 720p H.264 CRF 30 + AAC 128k (≈3.9MB) to match
-  the other three; the original 13MB would still stream and play, but is heavy
-  for mobile autoplay. The sequence pauses offscreen, on hidden tabs and while
-  the theatre is open; it is skipped for reduced motion or Save-Data. Theatre
-  films load only when opened.
+  the others; `Adillu Hockey Kick` (25.8s, 15.2MB landscape / 13.5MB vertical
+  sources) was transcoded to a 4.5MB 720p landscape film and a 9.4MB 1080×1920
+  vertical cut. Originals would still stream and play, but are heavy for mobile
+  autoplay. The sequence pauses offscreen, on hidden tabs and while the theatre
+  is open; it is skipped for reduced motion or Save-Data. Theatre films load
+  only when opened.
 - **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
   override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
   needs topping up; Lu switches to a small local flow that greets, asks
