@@ -388,10 +388,17 @@ async function startCall() {
     for (const t of me.mic.getAudioTracks()) pc.addTrack(t, me.mic);
     pc.addTransceiver('video', { direction: 'recvonly' });
     pc.ontrack = e => { if (e.track.kind !== 'audio') return; const s = new MediaStream([e.track]); voice.srcObject = s; voice.play().catch(() => {}); meters[1] = listen(s, bars[1]); };
-    const wire = pc.createDataChannel('events');
+    // Google answers on a second "events" channel that it opens itself, and sends its JSON as bytes.
+    let wire = pc.createDataChannel('events');
     const tell = me.wire = o => wire.readyState === 'open' && wire.send(JSON.stringify(o));
-    wire.onmessage = e => { try { hear(JSON.parse(e.data), tell); } catch { /* Not an event we know. */ } };
-    wire.onclose = () => { if (!gone()) endCall('The call ended. You can keep typing here.'); };
+    const utf8 = new TextDecoder();
+    const attach = ch => {
+      ch.binaryType = 'arraybuffer';
+      ch.onmessage = e => { try { hear(JSON.parse(typeof e.data === 'string' ? e.data : utf8.decode(e.data)), tell); } catch { /* Not an event we know. */ } };
+      ch.onclose = () => { if (!gone()) endCall('The call ended. You can keep typing here.'); };
+    };
+    attach(wire);
+    pc.ondatachannel = e => { if (e.channel.label === 'events') attach(wire = e.channel); };
     pc.onconnectionstatechange = () => { if ((pc.connectionState === 'failed' || pc.connectionState === 'closed') && !gone()) endCall('The call dropped. Try Talk live again or keep typing.'); };
     await pc.setLocalDescription(await pc.createOffer());
     const r = await post('voice', { offer: pc.localDescription.sdp, recent: recent().slice(-12) }, AbortSignal.timeout(45_000));
