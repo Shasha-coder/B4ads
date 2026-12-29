@@ -1,21 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://adillu.com/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://adillu.com/mobile</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://adillu.com/privacy</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://adillu.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/films</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/ai-video-ads</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/product-video-ads</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/guides/video-ad-hooks</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/films/online-shopping-ad</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/films/potato-chips-ad</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/films/animated-logo-ad</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/films/protein-powder-ad</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://adillu.com/privacy</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

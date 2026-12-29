@@ -93,6 +93,7 @@ button{cursor:pointer}
 .row-head .eyebrow{display:flex;align-items:center;gap:7px;color:var(--yellow);letter-spacing:.16em;margin-bottom:8px}
 .row-head .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
 .row-head h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.025em}
+.row-note a,.faq-a a{color:var(--yellow);text-underline-offset:3px}
 .row-note{font-size:15px;line-height:1.45;font-style:italic;color:#b3b3b3;max-width:23em;text-align:right}
 
 /* Trending Now */

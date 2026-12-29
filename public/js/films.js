@@ -2,24 +2,28 @@
 export const films = [
   {
     "id": "shop",
+    "page": "/films/online-shopping-ad",
     "title": "Adillu Shop",
     "sells": "Online shopping",
     "line": "A shopper rides her cart straight into the phone."
   },
   {
     "id": "pixar",
+    "page": "/films/potato-chips-ad",
     "title": "Adillu Pixar",
     "sells": "Snack chips",
     "line": "One bite turns an ordinary afternoon into a cartoon."
   },
   {
     "id": "duck",
+    "page": "/films/animated-logo-ad",
     "title": "Adillu Duck",
     "sells": "Brand film",
     "line": "A duck kicks over a paint bucket and spells the name."
   },
   {
     "id": "world",
+    "page": "/films/protein-powder-ad",
     "title": "Adillu Our World",
     "sells": "Protein + hydration",
     "line": "One scoop opens a golden world of sand, sun and ultra clear protein."
