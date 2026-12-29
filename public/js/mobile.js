@@ -77,6 +77,42 @@ const io = new IntersectionObserver(entries => {
 cards.forEach(c => io.observe(c));
 activate(0, true);
 
+/* Rotation / viewport changes: keep the current film aligned and playing. */
+let realignTimer = 0;
+function realign() {
+  if (!cards[active]) return;
+  target = active;
+  feed.scrollTo({ top: cards[active].offsetTop, behavior: 'auto' });
+  clearTimeout(realignTimer);
+  realignTimer = setTimeout(() => {
+    if (target === active) target = null;
+    const v = vids[active];
+    if (v && !chatOpen && !document.hidden) { v.muted = muted; v.play().catch(() => {}); }
+  }, 220);
+}
+const orientation = matchMedia('(orientation: landscape)');
+const onRotate = () => { realign(); setTimeout(realign, 280); };
+if (orientation.addEventListener) orientation.addEventListener('change', onRotate);
+else orientation.addListener?.(onRotate);
+addEventListener('orientationchange', onRotate);
+addEventListener('resize', () => { clearTimeout(realignTimer); realignTimer = setTimeout(realign, 90); });
+visualViewport?.addEventListener('resize', () => { clearTimeout(realignTimer); realignTimer = setTimeout(realign, 90); });
+
+/* Landscape also accepts left/right swipe; vertical swipe still works everywhere. */
+let touchX = 0, touchY = 0;
+feed.addEventListener('touchstart', e => {
+  const t = e.changedTouches[0];
+  touchX = t.clientX; touchY = t.clientY;
+}, { passive: true });
+feed.addEventListener('touchend', e => {
+  if (!matchMedia('(orientation: landscape)').matches || target !== null) return;
+  const t = e.changedTouches[0], dx = t.clientX - touchX, dy = t.clientY - touchY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    hint?.classList.add('hide');
+    go(active + (dx < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
 const soundBtn = $('[data-sound]');
 soundBtn?.addEventListener('click', () => {
   muted = !muted;

@@ -101,6 +101,9 @@
 .lu .live-copy{flex:1;min-width:0;line-height:1.2}
 .lu .live p{font-weight:600;line-height:1.2;font-size:15px}
 .lu .live time{font-size:13px;color:rgba(0,0,0,.7);font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.lu .live-copy small{display:block;margin-top:3px;font-size:10.5px;line-height:1.3;color:rgba(0,0,0,.66);max-width:26ch}
+.lu .lu-toast{position:absolute;z-index:6;left:14px;right:14px;top:78px;padding:9px 14px;border-radius:10px;background:#2a2a2a;color:#fff;font-size:13px;line-height:1.35;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.55);opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.lu .lu-toast.show{opacity:1;transform:none}
 .lu .live .btn{padding:9px 14px;font-size:14px;background:#000;color:#fff;flex:none}
 .lu .live .btn:hover{background:#222}
 
@@ -110,6 +113,7 @@
   .lu{inset:auto 0 0;width:auto;height:min(88dvh,780px);border-radius:16px 16px 0 0;transform:translateY(105%)}
   .lu::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:99px;background:rgba(255,255,255,.35);z-index:3}
   .lu header{padding-top:18px}
+  .lu .lu-toast{top:86px}
   .lu .m{max-width:90%}
 }
 @media (prefers-reduced-motion:reduce){
