@@ -7,7 +7,7 @@ import { films } from '../public/js/films.js';
 const pub = process.argv[2] ? resolve(process.argv[2]) : resolve(import.meta.dirname, '../public'), site = 'https://adillu.com';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
-const org = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'Adillu', url: `${site}/` };
+const org = { '@type': 'Organization', '@id': `${site}/#studio`, name: 'Adillu', url: `${site}/`, address: { '@type': 'PostalAddress', addressLocality: 'Edmonton', addressRegion: 'AB', addressCountry: 'CA' } };
 
 // One entry for each film in public/js/films.js. The page address is that film's "page".
 export const filmPages = {
@@ -148,7 +148,7 @@ ${cards(all)}
 <p>We price each film after reading the brief. Four things move the price: how long the film is, how many scenes it has, whether it needs a voice-over, and how many shapes and versions you want. One short film with one scene is the simplest place to start.</p>
 <h2>Being straight about AI</h2>
 <p>We say our films are made with AI. We don't invent customers, reviews or results, and we don't make ads that mislead people. If your product has to look exactly right, send us real photos or footage and we will work from those.</p>
-<p>Selling a physical product? See <a href="/product-video-ads">product video ads for online stores</a>.</p>` },
+<p>Selling a physical product? See <a href="/product-video-ads">product video ads for online stores</a>. Running a business nearby? See <a href="/edmonton-video-ads">video ads for Edmonton businesses</a>.</p>` },
 
   { path: '/product-video-ads', updated: '2026-12-28', crumb: 'Product video ads', title: 'Product Video Ads for Online Stores | Adillu',
     h1: 'Product video ads that make people want the thing',
@@ -188,6 +188,47 @@ ${cards(all.filter(f => ['pixar', 'world'].includes(f.id)))}
 <h3>Will it look like my real product?</h3>
 <p>That is the first thing we check, and you see it before it is finished. An ad that shows something you don't sell only earns you refunds.</p>
 <p>New to this? Start with <a href="/guides/video-ad-hooks">how to write a video ad hook</a>, or see <a href="/ai-video-ads">how the studio works</a>.</p>` },
+
+  { path: '/edmonton-video-ads', updated: '2026-12-28', crumb: 'Edmonton video ads', title: 'Edmonton Video Ads | AI Video Ad Studio | Adillu',
+    h1: 'Video ads for Edmonton businesses, without a film crew',
+    description: 'Adillu is an AI video ad studio based in Edmonton, Alberta. Short video ads for local businesses and online brands, with a free first idea.',
+    lead: 'Adillu is an AI video ad studio based in Edmonton. We make short ads for local businesses and online brands around one impossible moment, so there is no shoot to book and no shop to close for the day.',
+    body: `<p><button class="btn yellow big" type="button" data-talk="I have a business in Edmonton and I need an ad.">Get a free idea for my business</button></p>
+<h2>What an impossible moment looks like here</h2>
+<p>A local ad has one advantage a national one doesn't: everyone watching knows the place. You can use the cold, the light and the length of the winter as part of the joke. A few starting points:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Business</th><th scope="col">What people buy</th><th scope="col">An impossible moment</th></tr></thead>
+<tbody>
+<tr><th scope="row">Furnace repair</th><td>A warm house, tonight</td><td>The technician turns one screw and the frost on the window runs backwards</td></tr>
+<tr><th scope="row">Restaurant or café</th><td>A reason to go out in January</td><td>A lid comes off a bowl of soup and the snow on the street melts in a perfect circle</td></tr>
+<tr><th scope="row">Landscaping</th><td>A yard ready for a short summer</td><td>A roll of lawn is thrown across the snow and lands as July</td></tr>
+<tr><th scope="row">Car detailing</th><td>No more road salt</td><td>One wipe, and a whole winter slides off the car in a single sheet</td></tr>
+<tr><th scope="row">Gym</th><td>Energy in the dark months</td><td>Someone starts to run at six in the morning and the sun comes up to keep pace</td></tr>
+</tbody></table></div>
+<p>These are examples. Yours starts with what your own customers say about you.</p>
+<h2>When we are the right choice, and when we aren't</h2>
+<ul>
+<li><strong>Choose us</strong> when you need a short ad that makes people stop, for social media, YouTube or your website.</li>
+<li><strong>Choose us</strong> when the idea could never be filmed for real, or would cost far too much to try.</li>
+<li><strong>Hire a camera crew</strong> when you need your real staff, a customer interview, an event or a tour of your building. AI shouldn't invent those.</li>
+</ul>
+<h2>See the work</h2>
+${cards(all)}
+<p>These are concept films we made to show how we think. They weren't commissioned, and we don't pretend they were.</p>
+<h2>How it works</h2>
+<ol>
+<li><strong>Tell Lu about your business.</strong> Lu is our AI producer, on this site by chat or voice, day or night.</li>
+<li><strong>Send a short brief.</strong> What you sell, who buys it and where the ad will run.</li>
+<li><strong>Get a quote.</strong> Every film is priced after we read the brief.</li>
+<li><strong>Agree the idea, then we make it.</strong> Once the idea is locked it usually takes days, not months.</li>
+</ol>
+<h2>Questions from local businesses</h2>
+<h3>Do you only work with companies in Edmonton?</h3>
+<p>No. We are based here and work online, so the steps are the same if you are in Calgary, Toronto or anywhere else.</p>
+<h3>Can the ad show my real shop or product?</h3>
+<p>Yes, if you send clear photos or footage. If the exact look matters, we will work from those.</p>
+<h3>I have never run a video ad. Where do I start?</h3>
+<p>Start with one short film for one offer. Read <a href="/guides/video-ad-hooks">how to write a video ad hook</a> first, or see <a href="/ai-video-ads">what is included in an AI video ad</a>.</p>` },
 
   { path: '/guides/video-ad-hooks', updated: '2026-12-28', crumb: 'Video ad hooks', article: true, title: 'Video Ad Hooks: 5 Openings That Stop the Scroll | Adillu',
     h1: 'Video ad hooks: five openings that stop the scroll',
@@ -230,6 +271,7 @@ const foot = `<footer>
     <div>
       <a href="/ai-video-ads">AI video ads</a>
       <a href="/product-video-ads">Product video ads</a>
+      <a href="/edmonton-video-ads">Edmonton video ads</a>
       <a href="/guides/video-ad-hooks">Video ad hooks</a>
     </div>
     <div>
@@ -246,7 +288,7 @@ ${all.map(f => `      <a href="${f.page}">${esc(f.link)}</a>`).join('\n')}
       <span>© 2026 Adillu</span>
     </div>
   </div>
-  <p class="foot-legal">Adillu means ads and illusions. The films shown are original concept films made with AI tools and human direction. No brand commissioned them.</p>
+  <p class="foot-legal">Adillu means ads and illusions. Based in Edmonton, Canada. The films shown are original concept films made with AI tools and human direction. No brand commissioned them.</p>
 </footer>`;
 
 function html(p) {
