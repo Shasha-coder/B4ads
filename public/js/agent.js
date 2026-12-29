@@ -235,7 +235,7 @@ async function act(name, args = {}, via) {
       el('span', { className: 'sells', textContent: f.sells }), el('em', { textContent: 'Watch with sound' }));
     add(el('button', { className: 'film', type: 'button', onclick: () => { endCall(); ctx.play(f.id); } }, thumb, copy));
     if (args.sound && via === 'chat') ctx.play(f.id);
-    else { scrollTo({ top: 0, behavior: 'smooth' }); ctx.show(f.id); }
+    else await ctx.show(f.id);
     return { ok: true, on_screen: f.title };
   }
   if (name === 'show_brief_form') { briefForm(args, '', via); return { ok: true, note: 'The form is on screen. It is not sent until the client presses Send.' }; }

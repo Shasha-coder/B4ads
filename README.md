@@ -6,10 +6,10 @@ moment. Plain HTML, CSS and JavaScript in `public/`. Small server functions in
 
 ```
 public/
-  index.html            opening doors, before/after slider, film wall, brief form, theatre
-  css/site.css          palette, hero door animation, lower sections, motion
-  css/agent.css         Lu panel: chat, brief form, offer cards, live call
-  js/site.js            opening reel, colour changes, slider, film wall, form chips
+  index.html            hero video wall, trending row, reasons cards, FAQ, join form, footer, theatre
+  css/site.css          dark Netflix-style theme, hero wall motion, rows, accordion, responsive
+  css/agent.css         Lu panel: chat, brief form, offer cards, live call (dark theme)
+  js/site.js            hero video tiles, trending carousel, FAQ, theatre, form forms
   js/films.js           film index (title, what it sells, line, colours)
   js/agent.js           Lu chat, tools, brief form, live voice
   media/                silent loops, full films, posters, stills, share image
@@ -29,30 +29,36 @@ tools/add_film.py       cuts a new film into loop, full film and poster
 
 ## Sections
 
-- **Stage:** the `adi || u` logo is two doors framing the opening film. On end
-  the doors shut, the page colour changes and the next film opens. Pause,
-  next-film, film counter and a thin play-progress bar sit beside it. "Get your
-  ad" opens Lu; "Play with sound" opens the theatre.
-- **Proof:** cream section with the Hush before/after slider. Drag the pole
-  between the noisy train and the quiet forest.
-- **Films:** forest-green film wall. Doors open wide on hover/focus and play a
-  muted loop; tap opens the full film with sound in the theatre.
-- **What goes into yours:** sky-blue section with a full-width headline, a dark
-  teal ask card and four numbered cards (idea, camera, sound, ending) in a 2×2
-  grid. Example chips submit instantly; Lu asks what you sell first and pitches
-  one impossible moment back.
-- **Lu:** chat drawer with greeting chips, streaming replies, film cards, brief
-  form, optional package cards, WhatsApp link and live voice call (when keys
-  are set). Lu greets, asks what you sell and learns what the ad should make
-  people feel before showing a form. If the text model is unreachable, a small
-  local flow keeps the same tone, answers greetings and basics, then offers the
-  brief form prefilled with what it learned so the studio still gets the request.
-- **Theatre:** full film with sound, plus a "I want one like this" button that
-  opens Lu with the film named.
+- **Header:** fixed black gradient bar (solid `#141414` after scroll) with the
+  red Adillu wordmark, anchor links and "Get your ad".
+- **Hero:** full-screen dark hero with a tilted wall of film posters and four
+  looping video tiles drifting slowly behind a dark vignette. Centered
+  headline, subline and a Netflix-style ask form ("What do you sell?" + red
+  "Get my idea"). Videos load and play only while the hero is visible; skipped
+  for reduced motion or Save-Data.
+- **Trending Now:** horizontally scrolling numbered poster cards (1–4, big
+  outlined ranks) built from `films.js`; swipe/scroll the row on small screens,
+  click or tap a card to open the theatre.
+- **More Reasons to Join:** four dark gradient cards (idea, camera, sound,
+  ending) with small stills.
+- **Frequently Asked Questions:** accordion of grey rows with +/× toggle for
+  what Adillu is, pricing, speed, inputs, usage and revisions.
+- **Ready when you are:** bottom join CTA repeating the ask form, then a dark
+  footer with link columns, film shortcuts, Lu links and legal note.
+- **Lu:** dark chat drawer with greeting chips, streaming replies, film cards,
+  brief form, optional package cards, WhatsApp link and live voice call (when
+  keys are set). Lu greets, asks what you sell and learns what the ad should
+  make people feel before showing a form. If the text model is unreachable, a
+  small local flow keeps the same tone, answers greetings and basics, then
+  offers the brief form prefilled with what it learned so the studio still gets
+  the request.
+- **Theatre:** full film with sound in a black player view, plus a "I want one
+  like this" button that opens Lu with the film named.
 
-Palette follows the reference colour-blocking: sun `#ffc531`, deep teal ink
-`#0b3b3c`, cream `#fff6e6`, cherry `#ee4b2b`, sea `#5cc4cc`, forest `#0f3d2e`.
-Each film also carries its own `bg` / `ink` / `mark` in `public/js/films.js`.
+Theme follows a Netflix-style dark player: black `#000`, panel `#141414`, grey
+cards `#2d2d2d`, white text, red `#e50914` actions, soft shadows and no border
+lines. Each film keeps its `bg` / `ink` / `mark` fields in
+`public/js/films.js`.
 
 ## Run locally
 
@@ -73,16 +79,18 @@ python tools/add_film.py FILM.mp4 --id name --title "Name" --sells "What it sell
 ```
 
 It writes the silent loop, the full film and the poster, then adds the film to
-`public/js/films.js`. The first film opens the site. `--start` and `--length`
-choose the hook.
+`public/js/films.js`. The first four films fill the hero wall and the numbered
+Trending Now row. `--start` and `--length` choose the hook.
 
 ## Notes
 
 - **CSP:** `vercel.json` allows only same-origin scripts/styles/media. Keep new
   assets local and inline styles out of HTML; set CSS custom properties from JS
   via CSSOM instead.
-- **Fast:** videos use `preload="none"` and load only the active film/loop;
-  offscreen loops are paused; loops are skipped for reduced motion or Save-Data.
+- **Fast:** hero video tiles use `preload="none"` and only load/play while the
+  hero is visible and the tile is on screen (outer columns are hidden and
+  skipped on mobile); they pause offscreen or on hidden tabs and are skipped
+  for reduced motion or Save-Data. Full films load only when the theatre opens.
 - **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
   override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
   needs topping up; Lu switches to a small local flow that greets, asks
