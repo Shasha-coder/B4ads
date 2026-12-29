@@ -30,6 +30,14 @@
     <a href="#reasons">How it works</a>
     <a href="#faq">FAQ</a>
   </nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-phone aria-label="Watch Adillu on your phone" title="Watch on your phone">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>
+    </button>
+    <button class="icon-btn" type="button" data-voice aria-label="Talk to Lu by voice" title="Talk to Lu by voice">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+    </button>
+  </div>
   <form class="top-ask" data-ask>
     <label class="sr-only" for="top-sell">What do you sell?</label>
     <input id="top-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
@@ -178,6 +186,17 @@
 <button class="lu-launch" type="button" data-talk aria-label="Talk to Lu, Adillu's AI producer">
   <span class="lu-ava" aria-hidden="true">Lu</span><span>Talk to Lu</span><i class="lu-live" aria-hidden="true"></i>
 </button>
+
+<dialog class="phone-pop" aria-label="Watch on your phone">
+  <div class="pop-card">
+    <button class="pop-x" type="button" data-close-phone aria-label="Close">×</button>
+    <p class="eyebrow">Adillu Mobile</p>
+    <h3>Watch on your phone</h3>
+    <p>Scan to open the Adillu player — huge videos, swipe like TikTok.</p>
+    <img class="qr" src="/media/qr-mobile.svg" width="210" height="210" alt="QR code for adillu.com/mobile" loading="lazy">
+    <a class="btn yellow" href="/mobile">Open adillu.com/mobile</a>
+  </div>
+</dialog>
 
 <dialog class="theatre" aria-label="Film">
   <div class="house">

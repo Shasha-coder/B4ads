@@ -184,8 +184,23 @@ export async function show(id) {
 /* Lu loads only when someone wants to talk. */
 let lu;
 const agent = () => (lu ??= import('./agent.js').then(m => m.start({ films, show, play, closeTheatre: () => theatre.open && theatre.close() })));
-document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-talk],[data-ask]')) agent(); }, { passive: true });
+const phonePop = $('.phone-pop');
+document.addEventListener('pointerover', e => { if (e.target.closest?.('[data-talk],[data-ask],[data-voice]')) agent(); }, { passive: true });
 document.addEventListener('click', async e => {
+  const phone = e.target.closest('[data-phone]');
+  if (phone) {
+    if (matchMedia('(max-width: 820px)').matches) { location.href = '/mobile'; return; }
+    phonePop?.showModal();
+    return;
+  }
+  if (e.target.closest('[data-close-phone]')) { phonePop?.close(); return; }
+  const voice = e.target.closest('[data-voice]');
+  if (voice) {
+    const a = await agent();
+    await a.open();
+    a.voice();
+    return;
+  }
   const film = e.target.closest('[data-film]');
   if (film) { play(film.dataset.film); return; }
   const talk = e.target.closest('[data-talk]');
@@ -194,6 +209,7 @@ document.addEventListener('click', async e => {
   if (theatre.open) theatre.close();
   (await agent()).open(about);
 });
+phonePop?.addEventListener('click', e => { if (e.target === phonePop) phonePop.close(); });
 for (const ask of document.querySelectorAll('[data-ask]')) {
   ask.addEventListener('submit', async e => {
     e.preventDefault();
