@@ -3,163 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adillu | Ads with one impossible moment</title>
+<title>Adillu | Ads you can't scroll past</title>
 <meta name="description" content="Adillu makes short video ads built around one impossible moment that shows people exactly why to buy.">
-<meta name="theme-color" content="#ffc531">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://adillu.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adillu.com/">
-<meta property="og:title" content="Adillu | Ads with one impossible moment">
-<meta property="og:description" content="Short video ads built around one impossible moment that shows people exactly why to buy.">
+<meta property="og:title" content="Adillu | Ads you can't scroll past">
+<meta property="og:description" content="One impossible moment, shot like a film — built to show people exactly why to buy.">
 <meta property="og:image" content="https://adillu.com/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/media/cove.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/media/cove.webp" as="image">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="modulepreload" href="/js/films.js">
 <script type="module" src="/js/site.js"></script>
 </head>
 <body>
-<a class="skip" href="#proof">Skip the opening film</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <a class="logo" href="/" aria-label="Adillu home">
-    <span class="tuck"><span>adi</span></span><i></i><i></i><span class="tuck end"><span>u</span></span>
-  </a>
+<header class="top" id="topbar">
+  <a class="logo" href="/" aria-label="Adillu home"><span>adi</span><i></i><i></i><span>u</span></a>
   <nav aria-label="Main">
-    <a href="#proof">The trick</a>
-    <a href="#films">Films</a>
-    <a href="#yours">What you get</a>
-    <button class="btn accent" type="button" data-talk>Get your ad</button>
+    <a href="#trending">Films</a>
+    <a href="#reasons">How it works</a>
+    <a href="#faq">FAQ</a>
+    <button class="btn red small" type="button" data-talk>Get your ad</button>
   </nav>
 </header>
 
-<main>
-  <section class="stage" aria-label="Opening films">
-    <div class="word" aria-hidden="true">
-      <span class="adi">adi</span>
-      <div class="screen">
-        <video muted playsinline preload="none" poster="/media/cove.webp" width="480" height="854" disablepictureinpicture tabindex="-1"></video>
+<main id="main">
+  <section class="hero" aria-label="Adillu">
+    <div class="wall" aria-hidden="true">
+      <div class="wall-col">
+        <div class="tile"><img src="/media/cove.webp" alt="" width="480" height="854" fetchpriority="high"></div>
+        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><img src="/media/hush.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
       </div>
-      <i class="bar bar-l"></i><i class="bar bar-r"></i>
-      <span class="u">u</span>
-    </div>
-
-    <div class="pitch">
-      <p class="eyebrow"><i class="pip"></i> Ads + illusions</p>
-      <h1>Ads with one impossible moment.</h1>
-      <p>It stops the scroll, and it shows people exactly why to buy.</p>
-      <div class="row">
-        <button class="btn big accent" type="button" data-talk>Get your ad</button>
-        <button class="btn big line" type="button" data-play>Play with sound</button>
+      <div class="wall-col">
+        <div class="tile"><video muted loop playsinline preload="none" poster="/media/cove.webp" data-src="/media/cove-loop.mp4" tabindex="-1"></video></div>
+        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><img src="/media/cove.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="wall-col">
+        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><video muted loop playsinline preload="none" poster="/media/hush.webp" data-src="/media/hush-loop.mp4" tabindex="-1"></video></div>
+        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="wall-col">
+        <div class="tile"><video muted loop playsinline preload="none" poster="/media/blume.webp" data-src="/media/blume-loop.mp4" tabindex="-1"></video></div>
+        <div class="tile"><img src="/media/hush.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="wall-col">
+        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><video muted loop playsinline preload="none" poster="/media/vegain.webp" data-src="/media/vegain-loop.mp4" tabindex="-1"></video></div>
+        <div class="tile"><img src="/media/blume.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="wall-col">
+        <div class="tile"><img src="/media/cove.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><img src="/media/hush.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+        <div class="tile"><img src="/media/vegain.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
       </div>
     </div>
+    <div class="hero-fade" aria-hidden="true"></div>
 
-    <div class="now">
-      <div class="now-meta"><strong data-title>Cove</strong><span data-sells>Zero sugar soda</span></div>
-      <div class="now-bar" aria-hidden="true"><i data-progress></i></div>
-      <div class="now-foot">
-        <span class="count" aria-label="Film number"><b data-num>01</b><span>/</span><span data-total>04</span></span>
-        <div class="row">
-          <button class="round" type="button" data-pause aria-pressed="false" aria-label="Pause films">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
-          </button>
-          <button class="round" type="button" data-next aria-label="Next film">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+    <div class="hero-copy">
+      <p class="kicker">Ads + illusions</p>
+      <h1>Ads you can&rsquo;t scroll past.</h1>
+      <p class="sub">One impossible moment, shot like a film — and built to show people exactly why to buy.</p>
+      <form class="hero-form" data-ask>
+        <label class="sr-only" for="hero-sell">What do you sell?</label>
+        <div class="hero-field">
+          <input id="hero-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
+          <button class="btn red hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
         </div>
-      </div>
+        <p class="hero-note">First idea is free. Lu, our AI producer, answers in seconds. <button class="link" type="button" data-talk>Or talk to Lu</button></p>
+      </form>
     </div>
   </section>
 
-  <section class="proof" id="proof">
-    <div class="slide-wrap">
-      <div class="slide">
-        <img class="after" src="/media/hush-after.webp" width="480" height="854" loading="lazy" decoding="async" alt="The same man on the same yellow seat, eyes closed, now in a quiet forest.">
-        <img class="before" src="/media/hush-before.webp" width="480" height="854" loading="lazy" decoding="async" alt="A man on a crowded train puts on headphones.">
-        <span class="tag tag-b">Before</span>
-        <span class="tag tag-a">After</span>
-        <i class="pole" aria-hidden="true"></i>
-        <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
-        <input type="range" min="0" max="100" value="52" aria-label="Slide between the noisy train and the quiet forest">
-      </div>
-      <p class="hint"><span aria-hidden="true">←</span> Drag the pole <span aria-hidden="true">→</span></p>
+  <section class="row-section" id="trending" aria-labelledby="trending-title">
+    <div class="row-head">
+      <p class="eyebrow">Now streaming</p>
+      <h2 id="trending-title">Trending Now</h2>
     </div>
-    <div class="say">
-      <p class="eyebrow"><i class="pip"></i> The trick</p>
-      <h2>Slide the door.</h2>
-      <p class="lede">He puts the headphones on and the train is gone. Nobody has to explain noise cancelling after that.</p>
-      <p>We look for the moment your product earns, then make it happen in front of people. The trick does the selling.</p>
-      <div class="row">
-        <button class="btn big accent" type="button" data-play="hush">Watch Hush</button>
-        <a class="btn big line" href="#films">See every film</a>
-      </div>
-    </div>
+    <div class="trend-row" id="trendRow" role="list" aria-label="Concept films"></div>
+    <noscript><p class="noscript">Watch the films: <a href="/media/cove.mp4">Cove</a>, <a href="/media/hush.mp4">Hush</a>, <a href="/media/blume.mp4">Blume</a>, <a href="/media/vegain.mp4">Vegain</a></p></noscript>
   </section>
 
-  <section class="films" id="films">
-    <div class="films-head">
-      <p class="eyebrow"><i class="pip"></i> The films</p>
-      <h2>Pick a door.</h2>
-      <p class="lede">Four concept films, four impossible moments. Open a door to see it move — tap to watch with sound.</p>
+  <section class="reasons" id="reasons" aria-labelledby="reasons-title">
+    <div class="reasons-head">
+      <p class="eyebrow">Why Adillu</p>
+      <h2 id="reasons-title">More Reasons to Join</h2>
     </div>
-    <div class="doors"></div>
-    <noscript><p class="fine"><a href="/media/cove.mp4">Cove</a>, <a href="/media/hush.mp4">Hush</a>, <a href="/media/blume.mp4">Blume</a>, <a href="/media/vegain.mp4">Vegain</a></p></noscript>
-    <p class="fine">These are concept films made by Adillu to show the craft. The brands shown did not commission or endorse them.</p>
-  </section>
-
-  <section class="yours" id="yours">
-    <div class="yours-head">
-      <p class="eyebrow"><i class="pip"></i> Inside every film</p>
-      <h2>What goes into <span>yours.</span></h2>
-      <p class="lede">One impossible moment, cut for the way people watch today.</p>
-    </div>
-
-    <div class="parts">
-      <article>
-        <b class="num" aria-hidden="true">01</b>
-        <img src="/media/part-idea.webp" width="320" height="320" loading="lazy" decoding="async" alt="A hand reaches into a phone and pulls out a can of soda.">
-        <div><h3>The idea</h3><p>One thing your product does, shown in a way nobody has seen.</p></div>
+    <div class="reason-grid">
+      <article class="r1">
+        <div><h3>The idea</h3><p>One thing your product does, shown in a way nobody has seen before.</p></div>
+        <img src="/media/part-idea.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
       </article>
-      <article>
-        <b class="num" aria-hidden="true">02</b>
-        <img src="/media/part-camera.webp" width="320" height="320" loading="lazy" decoding="async" alt="A man rides a giant spoon as powder pours off it.">
-        <div><h3>The camera</h3><p>Film angles and slow motion that keep eyes on the trick.</p></div>
+      <article class="r2">
+        <div><h3>The camera</h3><p>Film angles and slow motion that keep every eye on the trick.</p></div>
+        <img src="/media/part-camera.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
       </article>
-      <article>
-        <b class="num" aria-hidden="true">03</b>
-        <img src="/media/part-sound.webp" width="320" height="320" loading="lazy" decoding="async" alt="A man on a train presses his headphones to his ears.">
+      <article class="r3">
         <div><h3>The sound</h3><p>Effects you can feel, music, and a voice that fits your brand.</p></div>
+        <img src="/media/part-sound.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
       </article>
-      <article>
-        <b class="num" aria-hidden="true">04</b>
-        <img src="/media/part-ending.webp" width="320" height="320" loading="lazy" decoding="async" alt="The word Hush appears over the same man in a quiet forest.">
+      <article class="r4">
         <div><h3>The ending</h3><p>The story turns into your logo, so your name is what stays.</p></div>
+        <img src="/media/part-ending.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
       </article>
     </div>
+  </section>
 
-    <form id="ask" data-ask>
-      <p class="eyebrow"><i class="pip"></i> Free idea</p>
-      <label for="sell">What do you sell?</label>
-      <div class="field">
-        <input id="sell" name="sell" maxlength="300" autocomplete="off" placeholder="Candles, a dental clinic, an app" required>
-        <button class="btn accent" type="submit">Find my trick</button>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What is Adillu?<i aria-hidden="true"></i></button>
+        <div class="faq-a"><p>Adillu makes short video ads built around one impossible moment — the part people stop scrolling for and remember the next day.</p></div>
       </div>
-      <div class="try" aria-label="Try an example">
-        <button type="button" data-fill="Hand-poured candles">Hand-poured candles</button>
-        <button type="button" data-fill="A dental clinic">A dental clinic</button>
-        <button type="button" data-fill="A budgeting app">A budgeting app</button>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How much does a film cost?<i aria-hidden="true"></i></button>
+        <div class="faq-a"><p>The studio prices each film after reading the brief, because a focused 15-second film and a full campaign are different jobs. Tell Lu what you sell for a free first idea, or leave your details and we will send a real quote.</p></div>
       </div>
-      <p class="who"><span class="dot" aria-hidden="true"></span> Lu, our AI producer, answers in seconds and pitches your impossible moment — free.</p>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How fast can you make my ad?<i aria-hidden="true"></i></button>
+        <div class="faq-a"><p>Once the idea is locked, the studio moves fast — usually days, not months. Lu asks a couple of quick questions and puts your brief in front of the team.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What do you need from me?<i aria-hidden="true"></i></button>
+        <div class="faq-a"><p>Just what you sell and what you want people to feel. If you already have logo files, product footage or colours, share them when the studio starts.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Do I own the finished film?<i aria-hidden="true"></i></button>
+        <div class="faq-a"><p>You get a vertical film made to run on your channels; usage and formats are agreed in your brief before work starts.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">What if the first idea isn't right?<i aria-hidden="true"></i></button>
+        <div class="faq-a"><p>Tell Lu what is off — too safe, wrong mood, wrong audience. Lu can pitch another angle, and the studio refines the idea with you before any film gets made.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="start" aria-labelledby="join-title">
+    <p class="eyebrow">Ready when you are</p>
+    <h2 id="join-title">Ready to make something impossible?</h2>
+    <p class="sub">Tell Lu what you sell. Your first impossible moment is free.</p>
+    <form class="hero-form" data-ask>
+      <label class="sr-only" for="join-sell">What do you sell?</label>
+      <div class="hero-field">
+        <input id="join-sell" name="sell" maxlength="300" autocomplete="off" placeholder="What do you sell?" required>
+        <button class="btn red hero-btn" type="submit">Get my idea <span aria-hidden="true">›</span></button>
+      </div>
+      <p class="hero-note">No account. No deck. Just one impossible moment.</p>
     </form>
   </section>
 </main>
 
 <footer>
-  <a class="foot-logo" href="/" aria-label="Adillu home">Adillu<span>®</span></a>
-  <p class="foot-mid">Ads and illusions.<br><span>Concept films by Adillu. Made fast, cut sharp.</span></p>
-  <p class="foot-links"><a href="#proof">The trick</a><a href="#films">Films</a><a href="/privacy">Privacy</a></p>
+  <p class="foot-q">Questions? <button class="link" type="button" data-talk>Talk to Lu</button> — she answers in seconds.</p>
+  <div class="foot-cols">
+    <div>
+      <a href="#trending">Films</a>
+      <a href="#reasons">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <button class="flink" type="button" data-film="cove">Cove</button>
+      <button class="flink" type="button" data-film="hush">Hush</button>
+      <button class="flink" type="button" data-film="blume">Blume</button>
+      <button class="flink" type="button" data-film="vegain">Vegain</button>
+    </div>
+    <div>
+      <button class="flink" type="button" data-talk>Talk to Lu</button>
+      <button class="flink" type="button" data-talk>Get your ad</button>
+      <a href="#start">Start a brief</a>
+    </div>
+    <div>
+      <a href="/privacy">Privacy</a>
+      <span>© 2026 Adillu</span>
+      <span>Made fast. Cut sharp.</span>
+    </div>
+  </div>
+  <p class="foot-legal">Adillu — ads and illusions. The films shown are original concept demos; the brands shown did not commission or endorse them.</p>
 </footer>
 
 <button class="lu-launch" type="button" data-talk aria-label="Talk to Lu, Adillu's AI producer">
@@ -170,9 +199,10 @@
   <div class="house">
     <video controls playsinline preload="none"></video>
     <div class="credit">
+      <p class="kicker">Concept film</p>
       <h2></h2><p class="what"></p><p class="how"></p>
-      <button class="btn big" type="button" data-talk="film">I want one like this</button>
-      <form method="dialog"><button class="btn big line">Close</button></form>
+      <button class="btn red big" type="button" data-talk="film">I want one like this</button>
+      <form method="dialog"><button class="btn big">Close</button></form>
     </div>
   </div>
 </dialog>
