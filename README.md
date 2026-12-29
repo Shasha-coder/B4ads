@@ -66,9 +66,12 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   strategic, low-pressure seller: find out what they sell / what the ad should
   do first, tell them what we need to start when asked (what they sell, the
   feeling, logo/product footage/colours), and recommend a single film or an
-  ongoing contract honestly. Voice uses Google Live when `GEMINI_API_KEY` is
-  set; otherwise browser speech synthesis + speech recognition speaks the intro
-  and listens, with the composer still available. If the text model is
+  ongoing contract honestly. Voice uses Google Live Interactions models —
+  `gemini-live-duplex-1` by default, or `gemini-live-1` when `VOICE_MODEL` is
+  set to it — whenever `GEMINI_API_KEY` is present and `VOICE_ENABLED` is not
+  `false`. Only when live voice is disabled or unavailable does Lu fall back to
+  browser speech synthesis + speech recognition for the intro and listening,
+  with the composer still available. If the text model is
   unreachable, a small local flow keeps the same tone, answers greetings,
   basics, "what do you need" and "single film or contract", then offers the
   brief form prefilled with what it learned.
@@ -116,10 +119,18 @@ top. `tools/add_film.py` still cuts loops and posters from a new film.
 - **Focus strokes:** every field/button focus is a 1px yellow stroke or 1px
   underline colour shift — no thick white focus rings. Bottom join input is an
   underline-only line; header input has a 1px inset ring.
-- **Voice + QR:** `public/media/qr-mobile.svg` encodes `https://adillu.com/mobile`
-  (regenerate if the domain/path changes). Local browser voice uses
-  `speechSynthesis` + `SpeechRecognition`/`webkitSpeechRecognition`; the Lu
-  composer stays visible so typing works if the mic is blocked or unsupported.
+- **Voice (`VOICE_MODEL`, `VOICE_ENABLED`, `GEMINI_API_KEY`):** `api/voice.js`
+  accepts only `gemini-live-duplex-1` (default; listens while speaking, en-US)
+  and `gemini-live-1`; empty or unknown `VOICE_MODEL` values fall back to
+  `gemini-live-duplex-1`. Live voice requires `GEMINI_API_KEY` and
+  `VOICE_ENABLED` not set to `false`; otherwise `/api/config` reports
+  `voice:false` and Lu uses the browser speech fallback (`speechSynthesis` +
+  `SpeechRecognition`/`webkitSpeechRecognition`). Optional:
+  `VOICE_NAME` (default `Fola`) and `VOICE_MAX_MINUTES` (default `10`).
+- **QR + browser voice fallback:** `public/media/qr-mobile.svg` encodes
+  `https://adillu.com/mobile` (regenerate if the domain/path changes). The Lu
+  composer stays visible during browser voice so typing works if the mic is
+  blocked or unsupported.
 - **Fast:** the first hero film loads when the hero is visible; the other two
   preload once it starts playing, so the swipe transition never waits on the
   network. The sequence pauses offscreen, on hidden tabs and while the theatre
