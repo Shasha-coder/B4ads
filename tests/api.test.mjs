@@ -153,3 +153,9 @@ test('without prices Lu is told not to guess', async () => {
   assert.match(instructions('chat'), /Never guess a number/);
   process.env.OFFERS_JSON = old;
 });
+
+test('on a call Lu knows it can open things on screen', async () => {
+  const { instructions } = await import('../lib/agent.js');
+  assert.match(instructions('voice'), /Never say you can't open or show things on their screen/);
+  assert.doesNotMatch(instructions('chat'), /You share the client's screen/);
+});
