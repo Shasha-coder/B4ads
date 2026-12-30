@@ -7,9 +7,9 @@ moment. Plain HTML, CSS and JavaScript in `public/`. Small server functions in
 ```
 public/
   index.html            sequential hero videos, trending row, reasons cards, FAQ, join form, footer, QR popup, theatre
-  mobile.html           TikTok-style full-screen phone player with swipe feed, WhatsApp + voice actions
+  mobile.html           TikTok-style phone player with swipe feed, WhatsApp + voice actions (full-bleed on phones, centered portrait on desktop)
   css/site.css          dark Netflix-style theme with yellow accent, hero slide transitions, rows, accordion, responsive
-  css/mobile.css        full-screen snap feed, captions, action rail, sound toggle
+  css/mobile.css        full-screen snap feed on phones, centered 9:16 portrait frame on desktop, captions, action rail, sound toggle
   css/agent.css         Lu panel: chat, brief form, offer cards, Google Live voice (dark theme, yellow accent)
   js/site.js            continuous hero video sequence, trending, FAQ, theatre, ask forms, phone QR + voice buttons
   js/mobile.js          auto-advancing swipe feed, sound toggle, WhatsApp/Lu chat and voice buttons
@@ -98,7 +98,13 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   configured) and yellow Voice button (opens Lu + Google Live voice; Lu's
   module loads on first tap). Feed pauses while the Lu sheet is open or tab
   hidden, and the feed only re-aligns on rotation or width change, never on
-  browser-bar height changes.
+  browser-bar height changes. On desktop/landscape viewports of at least
+  700×500 the player sits centered as a rounded 9:16 portrait frame
+  (`height: min(100dvh - 48px, 960px)`, max 540×960) on a dark ambient
+  background; mouse wheel/trackpad advances one film per gesture anywhere on
+  the page, Up/Down/PageUp/PageDown browse, Space pauses, and the hint reads
+  "Scroll, arrows or let it play". Phones stay full-bleed (portrait) or 16:9
+  edge-to-edge (landscape).
 - **Theatre:** full film with sound in a black player view, plus a "I want one
   like this" button that opens Lu with the film named.
 
