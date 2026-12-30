@@ -5,6 +5,7 @@ const feed = $('#feed');
 const hint = $('.m-hint');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const orientation = matchMedia('(orientation: landscape)');
+const desktop = matchMedia('(min-width: 700px) and (min-height: 500px) and (orientation: landscape)');
 /* Bump when any /media/*-mobile.mp4 changes so cached cuts are not reused. */
 const MEDIA_V = 2;
 
@@ -164,6 +165,47 @@ setTimeout(hideHint, 5000);
 feed.addEventListener('scroll', hideHint, { passive: true, once: true });
 feed.addEventListener('wheel', releaseTarget, { passive: true });
 
+/* Desktop wheel: one film per trackpad gesture or mouse-wheel notch, anywhere on the page. */
+let wheelSum = 0, wheelAt = 0, wheelQuiet = 0, wheelGesture = null, wheelUsed = false;
+addEventListener('wheel', e => {
+  if (!desktop.matches || chatOpen || e.ctrlKey || e.metaKey) return;
+  if (e.target instanceof Element && e.target.closest('.lu,.lu-scrim')) return;
+  e.preventDefault();
+  const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  const d = raw * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
+  if (!wheelGesture) {
+    wheelGesture = e.deltaMode === 0 && Math.abs(d) < 90 ? 'precise' : 'notch';
+    wheelUsed = false;
+  }
+  clearTimeout(wheelQuiet);
+  wheelQuiet = setTimeout(() => { wheelGesture = null; wheelSum = 0; wheelUsed = false; }, 160);
+  const now = performance.now();
+  if (wheelGesture === 'precise') {
+    if (wheelUsed) return;
+    wheelSum += d;
+    if (Math.abs(wheelSum) < 30) return;
+    wheelUsed = true;
+    go(active + Math.sign(wheelSum));
+    wheelSum = 0;
+    return;
+  }
+  if (now < wheelAt) return;
+  const dir = Math.sign(d);
+  if (!dir) return;
+  wheelAt = now + 350;
+  go(active + dir);
+}, { passive: false });
+
+/* Desktop keyboard: up/down browse films, space pauses the current one. */
+addEventListener('keydown', e => {
+  if (chatOpen || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  const el = e.target instanceof Element ? e.target : null;
+  if (el?.closest('input,textarea,select,[contenteditable]')) return;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(active + 1); }
+  else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(active - 1); }
+  else if (e.key === ' ' && (!el || el === document.body || el === document.documentElement)) { e.preventDefault(); vids[active]?.click(); }
+});
+
 vids.forEach((v, i) => {
   v.addEventListener('ended', () => { if (i === active && target === null) go(active + 1); });
   v.addEventListener('timeupdate', () => keepActiveFed(i));
@@ -208,7 +250,7 @@ function snapActive() {
 let lastLandscape = orientation.matches, lastWidth = innerWidth;
 function handleViewportChange() {
   const landscape = orientation.matches, width = innerWidth;
-  if (landscape === lastLandscape && Math.abs(width - lastWidth) <= 1) return;
+  if (!desktop.matches && landscape === lastLandscape && Math.abs(width - lastWidth) <= 1) return;
   lastLandscape = landscape;
   lastWidth = width;
   target = active;
