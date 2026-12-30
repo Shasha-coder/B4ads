@@ -148,7 +148,9 @@ order); add another tag/dot there to feature it on top.
   14.6MB source was transcoded to 720p H.264 CRF 30 + AAC 128k (≈3.9MB) to match
   the others; `Adillu Hockey Kick` (25.8s, 15.2MB landscape / 13.5MB vertical
   sources) was transcoded to a 4.5MB 720p landscape film and a 9.4MB 1080×1920
-  vertical cut. Originals would still stream and play, but are heavy for mobile
+  vertical cut. `Adillu Duck` v2 (8.9MB 1280×720 landscape / 11.1MB 1080×1920
+  vertical sources) was transcoded to a 0.56MB 720p landscape film and a 1.8MB
+  1080×1920 vertical cut. Originals would still stream and play, but are heavy for mobile
   autoplay. The sequence pauses offscreen, on hidden tabs and while the theatre
   is open; it is skipped for reduced motion or Save-Data. Theatre films load
   only when opened.
