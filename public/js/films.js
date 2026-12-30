@@ -8,9 +8,9 @@ export const films = [
     "line": "A shopper rides her cart straight into the phone."
   },
   {
-    "id": "pixar",
+    "id": "cartoon",
     "page": "/films/potato-chips-ad",
-    "title": "Adillu Pixar",
+    "title": "Adillu Cartoon",
     "sells": "Snack chips",
     "line": "One bite turns an ordinary afternoon into a cartoon."
   },
