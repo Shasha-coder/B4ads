@@ -47,6 +47,25 @@ test('each film has a page Google can read as a video', async () => {
     for (const u of [video.contentUrl, ...video.thumbnailUrl]) assert.ok(existsSync(file(new URL(u).pathname)), u);
   }
 });
+test('each mobile film has a vertical poster and a fast-start video', async () => {
+  const { mobileFilms } = await import('../public/js/films.js');
+  for (const f of mobileFilms) {
+    const base = f.media || f.id;
+    const mp4 = join(pub, `media/${base}-mobile.mp4`), poster = join(pub, (f.poster || `/media/${base}-mobile.webp`).replace(/^\//, ''));
+    assert.ok(existsSync(mp4), `${f.id} has no vertical video`);
+    assert.ok(existsSync(poster), `${f.id} has no vertical poster`);
+    const bytes = readFileSync(mp4), order = [];
+    for (let at = 0; at + 8 <= bytes.length && order.length < 2;) {
+      let size = bytes.readUInt32BE(at);
+      const type = bytes.toString('latin1', at + 4, at + 8);
+      if (size === 1) size = Number(bytes.readBigUInt64BE(at + 8));
+      if (size < 8 || at + size > bytes.length) break;
+      if (type === 'moov' || type === 'mdat') order.push(type);
+      at += size;
+    }
+    assert.deepEqual(order, ['moov', 'mdat'], `${base}-mobile.mp4 must put moov before mdat (+faststart)`);
+  }
+});
 test('other addresses forward to adillu.com, home page included', () => {
   const { redirects } = JSON.parse(read(join(root, 'vercel.json')));
   for (const host of ['www.adillu.com', 'adillu.vercel.app']) {

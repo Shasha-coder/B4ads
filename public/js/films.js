@@ -37,3 +37,15 @@ export const films = [
     "line": "One kick at the TV lands him on the bench, where the team reaches for Adillu."
   }
 ];
+
+// The /mobile feed: every 16:9 film above plus vertical-only films that have no 16:9 cut or film page.
+export const mobileFilms = [
+  ...films,
+  {
+    "id": "cove",
+    "poster": "/media/cove-mobile.webp",
+    "title": "Adillu Cove",
+    "sells": "Zero-sugar orange soda",
+    "line": "A hand reaches through the phone and takes the can right out of his hand."
+  }
+];

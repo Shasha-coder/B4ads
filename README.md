@@ -13,9 +13,9 @@ public/
   css/agent.css         Lu panel: chat, brief form, offer cards, Google Live voice (dark theme, yellow accent)
   js/site.js            continuous hero video sequence, trending, FAQ, theatre, ask forms, phone QR + voice buttons
   js/mobile.js          auto-advancing swipe feed, sound toggle, WhatsApp/Lu chat and voice buttons
-  js/films.js           film index (id, page, title, what it sells, line) used by trending, film pages, mobile feed and Lu
-  js/agent.js           Lu chat, tools, brief form, Google Live voice
-  media/                five 16:9 films (720p) + five 9:16 TikTok cuts (1080x1920, *-mobile.mp4), posters, stills, share image, QR code
+  js/films.js           film index (id, page, title, what it sells, line) used by trending, film pages and Lu, plus mobileFilms for the phone feed
+  js/agent.js           Lu chat, tools, brief form, Google Live voice (loaded on first tap on /mobile)
+  media/                five 16:9 films (720p) + six 9:16 TikTok cuts (720x1280, *-mobile.mp4), posters, stills, share image, QR code
   fonts/                Outfit variable font
 api/
   chat.js               streams Lu's replies from DeepSeek
@@ -79,27 +79,37 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   basics, "what do you need" and "single film or contract", then offers the
   brief form prefilled with what it learned.
 - **Phone player (`/mobile`):** full-screen TikTok-style snap feed built from
-  `films.js` using the dedicated 9:16 vertical TikTok cuts
-  (`/media/{id}-mobile.mp4`, 1080×1920 H.264 CRF 28 + AAC, with
-  `/media/{id}-mobile.webp` posters) instead of the 16:9 films used on the
-  desktop hero/theatre; active film plays immediately, auto-advances to the
-  next when it ends and wraps, or user swipes vertically (left/right too in
-  landscape); the next card is buffered while the current one plays; tap video
+  `mobileFilms` in `films.js` using the dedicated 9:16 vertical cuts
+  (`/media/{id}-mobile.mp4?v=2`, 720×1280 H.264 High + AAC 96k, faststart,
+  roughly 1.2–1.7 Mbps total, with `/media/{id}-mobile.webp` posters) instead
+  of the 16:9 films used on the desktop hero/theatre. `mobileFilms` is the five
+  site films plus vertical-only `Adillu Cove`. The active film starts before
+  any other cut is fetched; only the active film and its immediate neighbours
+  keep a video source. The next film starts buffering 500ms after the current
+  one is actually playing. If that preload starts eating the current film's
+  buffer (under 0.8s ahead) or the active film stalls, the preload is dropped
+  and the player stops preloading ahead for that session, so the film on screen
+  always gets the bandwidth. It auto-advances when a film ends (wrapping
+  straight to the first card without scrolling back through the feed), or the
+  user swipes vertically (left/right too in landscape). Tap video
   pauses/resumes, top-right sound toggle (muted by default), yellow Adillu logo
   + "For you", caption overlay, hint pill. Right action rail has green WhatsApp
   "Need ADs?" button (opens Lu chat — or `wa.me` once `WHATSAPP_NUMBER` is
-  configured) and yellow Voice button (opens Lu + Google Live voice). Feed
-  pauses while the Lu sheet is open or tab hidden.
+  configured) and yellow Voice button (opens Lu + Google Live voice; Lu's
+  module loads on first tap). Feed pauses while the Lu sheet is open or tab
+  hidden, and the feed only re-aligns on rotation or width change, never on
+  browser-bar height changes.
 - **Theatre:** full film with sound in a black player view, plus a "I want one
   like this" button that opens Lu with the film named.
 
 Theme follows a Netflix-style dark player with the red swapped for Adillu
 yellow: black `#000`, panel `#141414`, grey cards `#2d2d2d`, white text,
 yellow `#f9c126` logo/buttons/user bubbles, black text on yellow, soft shadows
-and no border lines. `public/js/films.js` lists the five films (`shop`,
-`cartoon`, `duck`, `world`, `hockey`) used by Trending Now, the film pages,
-the mobile feed and Lu. `node tools/pages.mjs` regenerates the search/film
-pages, footers and sitemap after a film is added.
+and no border lines. `public/js/films.js` lists the five site films (`shop`,
+`cartoon`, `duck`, `world`, `hockey`) used by Trending Now, the film pages and
+desktop Lu; `mobileFilms` adds the vertical-only `cove` for the `/mobile` feed.
+`node tools/pages.mjs` regenerates the search/film pages, footers and sitemap
+after a site film is added.
 
 ## Run locally
 
@@ -114,13 +124,21 @@ tests with stand-ins and costs nothing. See `docs/SETUP.md` for deployment.
 ## Add a film
 
 Copy the 16:9 film to `/media/{id}.mp4` (720p) and poster to `/media/{id}.webp`
-plus a 9:16 cut to `/media/{id}-mobile.mp4` and `/media/{id}-mobile.webp`, add
+plus a 9:16 faststart cut to `/media/{id}-mobile.mp4` (720×1280 H.264 High + AAC
+96k, `-g 48 -maxrate 1500k -bufsize 3000k -movflags +faststart`) and
+`/media/{id}-mobile.webp`, add
 `{ id, page, title, sells, line }` to `public/js/films.js`, add the film's
 search-page words to `tools/pages.mjs`, then run `node tools/pages.mjs`;
 Trending Now, Lu's `show_film`, the film pages and the `/mobile` feed pick it
 up automatically. The hero sequence is the `<video class="hero-vid">` tags in
 `public/index.html` (with matching `data-hero` dots, counter and `films`
 order); add another tag/dot there to feature it on top.
+
+For a vertical film that should only appear on `/mobile`, put its 9:16 cut and
+poster at `/media/{id}-mobile.mp4` and `/media/{id}-mobile.webp`, then add
+`{ id, poster, title, sells, line }` to `mobileFilms` in `public/js/films.js`.
+It needs no 16:9 cut or film page. Bump `MEDIA_V` in `public/js/mobile.js` when
+an existing `*-mobile.mp4` file changes so returning phones fetch the new cut.
 
 ## Notes
 
@@ -147,17 +165,27 @@ order); add another tag/dot there to feature it on top.
   possible without pulling every film up front. `Adillu Our World`'s 1080p
   14.6MB source was transcoded to 720p H.264 CRF 30 + AAC 128k (≈3.9MB) to match
   the others; `Adillu Hockey Kick` (25.8s, 15.2MB landscape / 13.5MB vertical
-  sources) was transcoded to a 4.5MB 720p landscape film and a 9.4MB 1080×1920
+  sources) was transcoded to a 4.5MB 720p landscape film and a 5.4MB 720×1280
   vertical cut. `Adillu Duck` v2 (8.9MB 1280×720 landscape / 11.1MB 1080×1920
   vertical sources; same scene as the 0.98MB / 2.81MB `_sml` deliveries) was
-  transcoded to a 0.56MB 720p landscape film and a 1.8MB 1080×1920 vertical
+  transcoded to a 0.56MB 720p landscape film and a 1.2MB 720×1280 vertical
   cut. Duck assets use versioned URLs (`duck-v2.*`, `duck-v2-mobile.*`,
   `still-duck-v2.*`, `still-logo-v2.*`) so browsers and the CDN do not keep
-  serving the old 24h-cached duck scene. Originals would still stream and play,
-  but are heavy for mobile
-  autoplay. The sequence pauses offscreen, on hidden tabs and while the theatre
-  is open; it is skipped for reduced motion or Save-Data. Theatre films load
-  only when opened.
+  serving the old 24h-cached duck scene. All six `/mobile` cuts are now
+  720×1280 H.264 High + AAC 96k at 24fps with a 2s GOP, a video cap near
+  1.5 Mbps and `moov` before `mdat` (+faststart): shop 1.5MB, cartoon 1.7MB,
+  duck 1.2MB, world 4.5MB, hockey 4.6MB and Cove 1.9MB (15.3MB total, down
+  from 27.9MB with the Cove source). `Cove-One-Sip-V2_sml.mp4` (720×1280,
+  12.7s, `moov` at the end) was re-encoded from the 1.8MB source to a 1.9MB
+  faststart cut; `mobile.js` appends `?v=2` to every `*-mobile.mp4` URL to
+  bypass the 24h media cache. On `/mobile` the active film loads first, the
+  next film loads only after it is playing, cards more than one step away drop
+  their source, and preloading ahead backs off whenever the active film runs
+  low on buffer. Under a 2 Mbps throttle this keeps the current film smooth
+  (at a short load on advance); at 4 Mbps the next film preloads and plays
+  with no dropped frames. The hero sequence pauses offscreen, on hidden tabs
+  and while the theatre is open; it is skipped for reduced motion or Save-Data.
+  Theatre films load only when opened.
 - **Live chat:** uses `DEEPSEEK_API_KEY` (model `deepseek-flash` by default,
   override with `CHAT_MODEL`). A 402 from DeepSeek means the prepaid balance
   needs topping up; Lu switches to a small local flow that greets, asks
