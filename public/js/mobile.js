@@ -16,8 +16,8 @@ films.forEach(f => {
   v.playsInline = true;
   v.setAttribute('playsinline', '');
   v.preload = 'metadata';
-  v.poster = `/media/${f.id}-mobile.webp`;
-  v.src = `/media/${f.id}-mobile.mp4`;
+  v.poster = `/media/${f.media || f.id}-mobile.webp`;
+  v.src = `/media/${f.media || f.id}-mobile.mp4`;
   const cap = document.createElement('div');
   cap.className = 'cap';
   const who = document.createElement('p'); who.className = 'who'; who.textContent = '@adillu';

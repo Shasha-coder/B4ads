@@ -149,8 +149,12 @@ order); add another tag/dot there to feature it on top.
   the others; `Adillu Hockey Kick` (25.8s, 15.2MB landscape / 13.5MB vertical
   sources) was transcoded to a 4.5MB 720p landscape film and a 9.4MB 1080×1920
   vertical cut. `Adillu Duck` v2 (8.9MB 1280×720 landscape / 11.1MB 1080×1920
-  vertical sources) was transcoded to a 0.56MB 720p landscape film and a 1.8MB
-  1080×1920 vertical cut. Originals would still stream and play, but are heavy for mobile
+  vertical sources; same scene as the 0.98MB / 2.81MB `_sml` deliveries) was
+  transcoded to a 0.56MB 720p landscape film and a 1.8MB 1080×1920 vertical
+  cut. Duck assets use versioned URLs (`duck-v2.*`, `duck-v2-mobile.*`,
+  `still-duck-v2.*`, `still-logo-v2.*`) so browsers and the CDN do not keep
+  serving the old 24h-cached duck scene. Originals would still stream and play,
+  but are heavy for mobile
   autoplay. The sequence pauses offscreen, on hidden tabs and while the theatre
   is open; it is skipped for reduced motion or Save-Data. Theatre films load
   only when opened.

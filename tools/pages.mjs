@@ -117,7 +117,8 @@ const all = films.filter(f => filmPages[f.id]).map(f => ({ ...f, ...filmPages[f.
 const missing = films.filter(f => !f.page || !filmPages[f.id]);
 if (missing.length) { console.error(`No search page for: ${missing.map(f => f.id).join(', ')}. Add "page" in films.js and words in tools/pages.mjs.`); process.exit(1); }
 
-const card = (f, tag = 'h3') => `<li><a class="film-card" href="${f.page}"><img src="/media/${f.id}.webp" width="1280" height="720" loading="lazy" decoding="async" alt="${esc(f.alt)}"><${tag}>${esc(f.link)}</${tag}><p>${esc(f.product)} · ${f.seconds} seconds</p></a></li>`;
+const mediaOf = f => f.media || f.id;
+const card = (f, tag = 'h3') => `<li><a class="film-card" href="${f.page}"><img src="/media/${mediaOf(f)}.webp" width="1280" height="720" loading="lazy" decoding="async" alt="${esc(f.alt)}"><${tag}>${esc(f.link)}</${tag}><p>${esc(f.product)} · ${f.seconds} seconds</p></a></li>`;
 const cards = (list, tag) => `<ul class="film-cards">\n${list.map(f => card(f, tag)).join('\n')}\n</ul>`;
 const still = (id, name, alt) => `<img class="still" src="/media/${name}.webp" width="640" height="360" loading="lazy" decoding="async" alt="${esc(alt)}">`;
 
@@ -269,7 +270,7 @@ ${still('shop', 'still-shop', 'A shopper in a trolley takes a bag from a hand th
 <p>Show the product so close that people mistake it for something else, then reveal it. The dunes in our <a href="${films.find(f => f.id === 'world').page}">protein powder ad</a> are a desert until a giant spoon arrives. The surprise and the product are the same picture.</p>
 <h2>3. Start with a small disaster</h2>
 <p>Something tips over, spills or goes wrong, and people wait to see how it ends. A duck knocks over a can of paint in our <a href="${films.find(f => f.id === 'duck').page}">animated logo ad</a>, and the mess becomes the name of the brand.</p>
-${still('duck', 'still-duck', 'A white duck with paint on its feet beside a tipped-over can of red paint')}
+${still('duck', 'still-duck-v2', 'A white duck with paint on its feet beside a tipped-over can of red paint')}
 <h2>4. Open on a face that already feels it</h2>
 <p>We look at faces first. Begin with the reaction and let people wonder what caused it. Our <a href="${films.find(f => f.id === 'cartoon').page}">potato chips ad</a> opens on pure excitement, and the reason is in her hand.</p>
 <h2>5. Finish the action first</h2>
@@ -319,9 +320,9 @@ ${all.map(f => `      <a href="${f.page}">${esc(f.link)}</a>`).join('\n')}
 
 function html(p) {
   const url = site + p.path, trail = [['Adillu', '/'], ...(p.film ? [['Films', '/films']] : []), [p.crumb, p.path]];
-  const image = `${site}/media/${p.film ? p.film.id : 'share'}.jpg`;
+  const image = `${site}/media/${p.film ? mediaOf(p.film) : 'share'}.jpg`;
   const data = p.missing ? [] : [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([name, to], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + to })) }];
-  if (p.film) data.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: p.h1, description: p.description, thumbnailUrl: [image], uploadDate: p.film.since || '2026-12-28T19:24:22-05:00', duration: `PT${p.film.seconds}S`, contentUrl: `${site}/media/${p.film.id}.mp4`, creator: org });
+  if (p.film) data.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: p.h1, description: p.description, thumbnailUrl: [image], uploadDate: p.film.since || '2026-12-28T19:24:22-05:00', duration: `PT${p.film.seconds}S`, contentUrl: `${site}/media/${mediaOf(p.film)}.mp4`, creator: org });
   if (p.article) data.push({ '@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.description, image: [image], datePublished: '2026-12-28', dateModified: p.updated, author: org, publisher: org, mainEntityOfPage: url });
   return `<!doctype html>
 <html lang="en">
@@ -363,7 +364,7 @@ ${data.map(ld).join('\n')}
 <main id="main" class="words${p.film ? ' watch' : ''}">
 ${p.missing ? '' : `  <nav class="crumbs" aria-label="Breadcrumb"><ol>${trail.map(([name, to], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${to}">${esc(name)}</a>`}</li>`).join('')}</ol></nav>
 `}  <h1>${esc(p.h1)}</h1>
-${p.film ? `  <video controls playsinline preload="metadata" width="1280" height="720" poster="/media/${p.film.id}.jpg" src="/media/${p.film.id}.mp4" aria-label="${esc(p.film.alt)}"></video>
+${p.film ? `  <video controls playsinline preload="metadata" width="1280" height="720" poster="/media/${mediaOf(p.film)}.jpg" src="/media/${mediaOf(p.film)}.mp4" aria-label="${esc(p.film.alt)}"></video>
   <p class="facts">Concept film by Adillu · ${p.film.seconds} seconds · Sound on · Made with AI tools and human direction</p>` : `  <p class="lead">${esc(p.lead)}</p>`}
 ${p.body}
 ${p.film ? `<p><button class="btn yellow big" type="button" data-talk="I want something like your ${esc(p.film.link.toLowerCase())}.">I want one like this</button></p>
