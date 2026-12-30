@@ -1,23 +1,32 @@
-import { films } from './films.js';
-import { start } from './agent.js';
+import { mobileFilms as films } from './films.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const feed = $('#feed');
 const hint = $('.m-hint');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let muted = true, active = 0, target = null, chatOpen = false;
-const cards = [], vids = [];
+const orientation = matchMedia('(orientation: landscape)');
+/* Bump when any /media/*-mobile.mp4 changes so cached cuts are not reused. */
+const MEDIA_V = 2;
+
+let muted = true, active = 0, target = null, chatOpen = false, manualPause = false;
+let nextTimer = 0, targetTimer = 0, rotateA = 0, rotateB = 0;
+const cards = [], vids = [], srcs = [];
+const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+const slowConnection = () => Boolean(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+let slowNet = slowConnection();
 
 films.forEach(f => {
+  const base = f.media || f.id;
   const card = document.createElement('article');
   card.className = 'card';
   const v = document.createElement('video');
   v.muted = true;
+  v.defaultMuted = true;
+  v.setAttribute('muted', '');
   v.playsInline = true;
   v.setAttribute('playsinline', '');
-  v.preload = 'metadata';
-  v.poster = `/media/${f.media || f.id}-mobile.webp`;
-  v.src = `/media/${f.media || f.id}-mobile.mp4`;
+  v.preload = 'none';
+  v.poster = f.poster || `/media/${base}-mobile.webp`;
   const cap = document.createElement('div');
   cap.className = 'cap';
   const who = document.createElement('p'); who.className = 'who'; who.textContent = '@adillu';
@@ -29,89 +38,207 @@ films.forEach(f => {
   feed.append(card);
   cards.push(card);
   vids.push(v);
+  srcs.push(`/media/${base}-mobile.mp4?v=${MEDIA_V}`);
 });
+
+/* Only the active film and its neighbours keep a source. Everything else shows its poster,
+   so the first film gets the bandwidth instead of six cuts competing at once. */
+function ensureSource(i, preload = 'auto') {
+  const v = vids[i];
+  if (!v) return;
+  if (!v.getAttribute('src')) {
+    v.preload = preload;
+    v.src = srcs[i];
+    v.load();
+  } else if (preload === 'auto') {
+    v.preload = 'auto';
+  }
+}
+
+function unload(i) {
+  const v = vids[i];
+  if (!v?.getAttribute('src')) return;
+  v.pause();
+  v.removeAttribute('src');
+  v.preload = 'none';
+  v.load();
+}
+
+function keepWindow(i) {
+  const prev = (i - 1 + vids.length) % vids.length;
+  const next = (i + 1) % vids.length;
+  vids.forEach((_, j) => {
+    if (j !== i && j !== prev && j !== next) unload(j);
+  });
+}
+
+function rewind(v) {
+  if (v.readyState < 1) return;
+  try { v.currentTime = 0; } catch { /* No metadata yet. */ }
+}
+
+/* Buffer the next film once the current one is actually playing, never before. */
+function scheduleNext(i) {
+  clearTimeout(nextTimer);
+  if (slowNet || vids.length < 2 || chatOpen || document.hidden) return;
+  nextTimer = setTimeout(() => {
+    if (slowNet || active !== i || chatOpen || document.hidden) return;
+    const v = vids[i];
+    if (v.paused || v.readyState < 3) return;
+    ensureSource((i + 1) % vids.length, 'auto');
+  }, 500);
+}
+
+function bufferAhead(v) {
+  const b = v.buffered, d = v.duration;
+  if (!b.length || !Number.isFinite(d)) return Infinity;
+  const end = b.end(b.length - 1);
+  if (end >= d - 0.15) return Infinity; // Fully buffered: a short tail is not starvation.
+  return end - v.currentTime;
+}
+
+/* If preloading the next film starts eating the current film's buffer, drop the preload
+   and stop preloading ahead. The film on screen always gets the bandwidth. */
+function easeNetwork(i) {
+  if (slowNet) return;
+  slowNet = true;
+  clearTimeout(nextTimer);
+  const next = (i + 1) % vids.length;
+  if (next !== active && vids[next]?.getAttribute('src')) unload(next);
+}
+
+function keepActiveFed(i) {
+  if (i !== active || slowNet || chatOpen || document.hidden) return;
+  const v = vids[i], next = (i + 1) % vids.length;
+  if (next === i || v.paused || v.readyState < 3) return;
+  if (!vids[next]?.getAttribute('src')) return;
+  if (bufferAhead(v) < 0.8 && v.currentTime > 0.5) easeNetwork(i);
+}
+
+function playActive(i) {
+  const v = vids[i];
+  if (!v) return;
+  let p;
+  try { p = v.play(); } catch { return; }
+  if (p && typeof p.then === 'function') p.then(() => scheduleNext(i), () => {});
+  else scheduleNext(i);
+}
 
 function activate(i, reset = false) {
   if (!cards[i]) return;
   active = i;
-  vids.forEach((v, j) => {
-    v.muted = muted;
-    if (j === i) {
-      if (reset) { try { v.currentTime = 0; } catch { /* No metadata yet. */ } }
-      if (!chatOpen) v.play().catch(() => {});
-    } else v.pause();
-  });
-  /* Buffer the next vertical film while this one plays so auto-advance stays smooth. */
-  const next = vids[(i + 1) % vids.length];
-  if (next && next.preload !== 'auto') {
-    next.preload = 'auto';
-    try { next.load(); } catch { /* Ignore. */ }
-  }
+  manualPause = false;
+  clearTimeout(nextTimer);
+  vids.forEach((v, j) => { if (j !== i) v.pause(); });
+  const v = vids[i];
+  v.muted = muted;
+  ensureSource(i, 'auto');
+  if (reset) rewind(v);
+  if (!chatOpen && !document.hidden) playActive(i);
+  keepWindow(i);
 }
+
+function releaseTarget() {
+  if (target === null) return;
+  clearTimeout(targetTimer);
+  target = null;
+}
+
 function go(i) {
+  if (!cards.length) return;
   const n = (i + cards.length) % cards.length;
+  if (n === active) return;
+  const wrap = Math.abs(n - active) > 1;
+  const instant = calm || wrap;
   target = n;
-  const nv = vids[n];
-  nv.muted = muted;
-  try { nv.currentTime = 0; } catch { /* No metadata yet. */ }
-  if (!chatOpen) nv.play().catch(() => {});
-  vids[active]?.pause();
-  active = n;
-  cards[n].scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-  setTimeout(() => { if (target === n) target = null; }, 850);
+  clearTimeout(targetTimer);
+  activate(n, true);
   hint?.classList.add('hide');
+  feed.scrollTo({ top: cards[n].offsetTop, behavior: instant ? 'auto' : 'smooth' });
+  /* Touch, wheel, or this timer releases the lock. */
+  targetTimer = setTimeout(() => { if (target === n) target = null; }, instant ? 80 : 1800);
 }
+
 const hideHint = () => hint?.classList.add('hide');
 setTimeout(hideHint, 5000);
 feed.addEventListener('scroll', hideHint, { passive: true, once: true });
+feed.addEventListener('wheel', releaseTarget, { passive: true });
 
 vids.forEach((v, i) => {
   v.addEventListener('ended', () => { if (i === active && target === null) go(active + 1); });
-  v.addEventListener('click', () => { if (i === active) { if (v.paused) v.play().catch(() => {}); else v.pause(); } });
+  v.addEventListener('timeupdate', () => keepActiveFed(i));
+  v.addEventListener('progress', () => keepActiveFed(i));
+  v.addEventListener('waiting', () => { if (i === active && v.currentTime > 0.5 && v.currentTime < v.duration - 1) easeNetwork(i); });
+  v.addEventListener('click', () => {
+    if (i !== active) return;
+    if (v.paused) { manualPause = false; playActive(i); }
+    else { manualPause = true; v.pause(); }
+  });
+});
+
+conn?.addEventListener?.('change', () => {
+  slowNet = slowConnection();
+  if (!slowNet && !chatOpen && !document.hidden && vids[active] && !vids[active].paused) scheduleNext(active);
 });
 
 const io = new IntersectionObserver(entries => {
   if (target !== null) return;
+  let pick = -1, best = 0;
   for (const e of entries) {
-    if (!e.isIntersecting || e.intersectionRatio < .6) continue;
+    if (!e.isIntersecting || e.intersectionRatio < .6 || e.intersectionRatio <= best) continue;
     const i = cards.indexOf(e.target);
-    if (i < 0) continue;
-    if (i !== active) activate(i, true);
-    else if (vids[i].paused && !chatOpen) vids[i].play().catch(() => {});
+    if (i >= 0) { pick = i; best = e.intersectionRatio; }
   }
+  if (pick < 0) return;
+  if (pick !== active) activate(pick, true);
+  else if (!chatOpen && !document.hidden && !manualPause && vids[pick].paused) playActive(pick);
 }, { threshold: [0, .6, 1] });
 cards.forEach(c => io.observe(c));
 activate(0, true);
 
-/* Rotation / viewport changes: keep the current film aligned and playing. */
-let realignTimer = 0;
-function realign() {
+/* Rotation / real width changes keep the current film aligned and playing.
+   Height-only resizes (mobile browser bars) are ignored so they never snap the feed back. */
+function snapActive() {
   if (!cards[active]) return;
   target = active;
+  clearTimeout(targetTimer);
   feed.scrollTo({ top: cards[active].offsetTop, behavior: 'auto' });
-  clearTimeout(realignTimer);
-  realignTimer = setTimeout(() => {
-    if (target === active) target = null;
-    const v = vids[active];
-    if (v && !chatOpen && !document.hidden) { v.muted = muted; v.play().catch(() => {}); }
-  }, 220);
 }
-const orientation = matchMedia('(orientation: landscape)');
-const onRotate = () => { realign(); setTimeout(realign, 280); };
-if (orientation.addEventListener) orientation.addEventListener('change', onRotate);
-else orientation.addListener?.(onRotate);
-addEventListener('orientationchange', onRotate);
-addEventListener('resize', () => { clearTimeout(realignTimer); realignTimer = setTimeout(realign, 90); });
-visualViewport?.addEventListener('resize', () => { clearTimeout(realignTimer); realignTimer = setTimeout(realign, 90); });
+
+let lastLandscape = orientation.matches, lastWidth = innerWidth;
+function handleViewportChange() {
+  const landscape = orientation.matches, width = innerWidth;
+  if (landscape === lastLandscape && Math.abs(width - lastWidth) <= 1) return;
+  lastLandscape = landscape;
+  lastWidth = width;
+  target = active;
+  clearTimeout(targetTimer);
+  clearTimeout(rotateA);
+  clearTimeout(rotateB);
+  rotateA = setTimeout(() => {
+    snapActive();
+    rotateB = setTimeout(() => {
+      snapActive();
+      targetTimer = setTimeout(() => { if (target === active) target = null; }, 80);
+      const v = vids[active];
+      if (v && !chatOpen && !document.hidden && !manualPause && v.paused) playActive(active);
+    }, 260);
+  }, 60);
+}
+if (orientation.addEventListener) orientation.addEventListener('change', handleViewportChange);
+else orientation.addListener?.(handleViewportChange);
+addEventListener('orientationchange', handleViewportChange);
+addEventListener('resize', handleViewportChange);
 
 /* Landscape also accepts left/right swipe; vertical swipe still works everywhere. */
 let touchX = 0, touchY = 0;
 feed.addEventListener('touchstart', e => {
+  releaseTarget();
   const t = e.changedTouches[0];
   touchX = t.clientX; touchY = t.clientY;
 }, { passive: true });
 feed.addEventListener('touchend', e => {
-  if (!matchMedia('(orientation: landscape)').matches || target !== null) return;
+  if (!orientation.matches || target !== null) return;
   const t = e.changedTouches[0], dx = t.clientX - touchX, dy = t.clientY - touchY;
   if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
     hint?.classList.add('hide');
@@ -125,12 +252,19 @@ soundBtn?.addEventListener('click', () => {
   soundBtn.setAttribute('aria-pressed', String(!muted));
   soundBtn.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
   vids.forEach(v => { v.muted = muted; });
-  if (!chatOpen) vids[active]?.play().catch(() => {});
+  const v = vids[active];
+  if (v && v.paused && !chatOpen && !document.hidden && !manualPause) playActive(active);
 });
 
-/* Lu chat + browser voice. WhatsApp opens wa.me only once WHATSAPP_NUMBER is configured. */
-let lu, cfg;
-const agent = () => (lu ??= start({ films, show: async () => true, play: () => {}, closeTheatre: () => {} }));
+/* Lu chat + browser voice. WhatsApp opens wa.me only once WHATSAPP_NUMBER is configured.
+   Lu's module is loaded on first tap so the films start without waiting for chat code. */
+let lu, cfg, agentModule;
+const agent = async () => {
+  if (lu) return lu;
+  agentModule ??= import('./agent.js').catch(err => { agentModule = null; throw err; });
+  const { start } = await agentModule;
+  return (lu ??= start({ films, show: async () => true, play: () => {}, closeTheatre: () => {} }));
+};
 const getConfig = () => (cfg ??= fetch('/api/config').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 $('[data-ads]')?.addEventListener('click', async () => {
   const c = await getConfig();
@@ -152,11 +286,19 @@ new MutationObserver(() => {
   const open = document.documentElement.classList.contains('with-lu');
   if (open === chatOpen) return;
   chatOpen = open;
-  if (chatOpen) vids[active]?.pause();
-  else if (!document.hidden) vids[active]?.play().catch(() => {});
+  if (chatOpen) {
+    clearTimeout(nextTimer);
+    vids[active]?.pause();
+  } else if (!document.hidden && !manualPause) {
+    playActive(active);
+  }
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) vids[active]?.pause();
-  else if (!chatOpen) vids[active]?.play().catch(() => {});
+  if (document.hidden) {
+    clearTimeout(nextTimer);
+    vids[active]?.pause();
+  } else if (!chatOpen && !manualPause) {
+    playActive(active);
+  }
 });
