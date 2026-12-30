@@ -179,7 +179,7 @@ test('if memory is down Meta is asked to retry, and nothing is lost', async () =
   assert.equal(texts().length, 1);
 });
 test('film links are ours', async () => {
-  replies = [tool('send_film', { film_id: 'pixar' }), { content: 'Watch this one.' }];
+  replies = [tool('send_film', { film_id: 'cartoon' }), { content: 'Watch this one.' }];
   await says('Show me'); assert.equal(texts()[0], 'Watch this one.\n\nhttps://adillu.com/films/potato-chips-ad');
 });
 test('a client cannot speak as the studio or make Lu recite its rules', async () => {

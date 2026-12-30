@@ -40,7 +40,7 @@ tools/add_film.py       cuts a new film into loop, full film and poster
   on phones, icons stay compact).
 - **Hero:** full-bleed video billboard with no dark overlay or vignette. The
   five Adillu films play back to back without stopping — `Adillu Shop` →
-  `Adillu Pixar` → `Adillu Duck` → `Adillu Our World` → `Adillu Hockey Kick` →
+  `Adillu Cartoon` → `Adillu Duck` → `Adillu Our World` → `Adillu Hockey Kick` →
   loop — and when one ends the next swipes in from the right over 900ms while
   already playing. The old hero copy is now a small italic yellow card in the
   bottom-right corner; a matching yellow now-playing chip (label, 01/05
@@ -97,7 +97,7 @@ Theme follows a Netflix-style dark player with the red swapped for Adillu
 yellow: black `#000`, panel `#141414`, grey cards `#2d2d2d`, white text,
 yellow `#f9c126` logo/buttons/user bubbles, black text on yellow, soft shadows
 and no border lines. `public/js/films.js` lists the five films (`shop`,
-`pixar`, `duck`, `world`, `hockey`) used by Trending Now, the film pages,
+`cartoon`, `duck`, `world`, `hockey`) used by Trending Now, the film pages,
 the mobile feed and Lu. `node tools/pages.mjs` regenerates the search/film
 pages, footers and sitemap after a film is added.
 

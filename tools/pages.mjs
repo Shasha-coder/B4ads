@@ -28,7 +28,7 @@ export const filmPages = {
 <li><strong>Use the real reaction.</strong> Pick the feeling your customers describe when the parcel arrives, and build the last second around it.</li>
 <li><strong>Keep one colour.</strong> A background in your brand colour makes every frame look like yours, even as a still.</li>
 </ul>` },
-  pixar: {
+  cartoon: {
     updated: '2026-12-28', seconds: 8, link: 'Potato chips ad', product: 'Snacks and packaged food',
     title: 'Animated Potato Chips Ad Example: One Crunch, One Character', h1: 'An animated potato chips ad built on one crunch',
     description: 'Watch an 8-second animated snack ad with a 3D character, one crunch and a clear look at the pack. See why it works and how to use it for a food brand.',
@@ -192,7 +192,7 @@ ${cards(all)}
 <tr><th scope="row">A mattress</th><td>You sleep deeply</td><td>The bed sinks slowly through a quiet sea, and nobody wakes</td></tr>
 </tbody></table></div>
 <h2>Two product ads, taken apart</h2>
-${cards(all.filter(f => ['pixar', 'world'].includes(f.id)))}
+${cards(all.filter(f => ['cartoon', 'world'].includes(f.id)))}
 <h2>What we need from you</h2>
 <ul>
 <li>A link to the product, or a few clear photos of it from different sides</li>
@@ -271,7 +271,7 @@ ${still('shop', 'still-shop', 'A shopper in a trolley takes a bag from a hand th
 <p>Something tips over, spills or goes wrong, and people wait to see how it ends. A duck knocks over a can of paint in our <a href="${films.find(f => f.id === 'duck').page}">animated logo ad</a>, and the mess becomes the name of the brand.</p>
 ${still('duck', 'still-duck', 'A white duck with paint on its feet beside a tipped-over can of red paint')}
 <h2>4. Open on a face that already feels it</h2>
-<p>We look at faces first. Begin with the reaction and let people wonder what caused it. Our <a href="${films.find(f => f.id === 'pixar').page}">potato chips ad</a> opens on pure excitement, and the reason is in her hand.</p>
+<p>We look at faces first. Begin with the reaction and let people wonder what caused it. Our <a href="${films.find(f => f.id === 'cartoon').page}">potato chips ad</a> opens on pure excitement, and the reason is in her hand.</p>
 <h2>5. Finish the action first</h2>
 <p>Show the result in the first second, then go back to how it happened. This suits cleaning, beauty, repair and food, where the “after” is the reason to buy.</p>
 <h2>Four things that make people scroll past</h2>
