@@ -16,6 +16,7 @@ export const films = [
   },
   {
     "id": "duck",
+    "media": "duck-v2",
     "page": "/films/animated-logo-ad",
     "title": "Adillu Duck",
     "sells": "Brand film",

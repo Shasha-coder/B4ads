@@ -114,7 +114,7 @@ films.forEach(f => {
   card.dataset.film = f.id;
   card.setAttribute('aria-label', `${f.title} — ${f.sells}. Watch the film`);
   const img = new Image(1280, 720);
-  img.src = `/media/${f.id}.webp`;
+  img.src = `/media/${f.media || f.id}.webp`;
   img.alt = '';
   img.loading = 'lazy';
   img.decoding = 'async';
@@ -164,8 +164,8 @@ export function play(id) {
   $('h2', theatre).textContent = f.title;
   $('.what', theatre).textContent = f.sells;
   $('.how', theatre).textContent = f.line;
-  v.poster = `/media/${f.id}.webp`;
-  v.src = `/media/${f.id}.mp4`;
+  v.poster = `/media/${f.media || f.id}.webp`;
+  v.src = `/media/${f.media || f.id}.mp4`;
   heroVids[cur]?.pause();
   if (!theatre.open) theatre.showModal();
   v.play().catch(() => {});

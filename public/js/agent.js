@@ -243,7 +243,7 @@ async function act(name, args = {}, via) {
   if (name === 'show_film') {
     const f = ctx.films.find(x => x.id === args.film_id);
     if (!f) return { ok: false };
-    const img = el('img', { src: `/media/${f.id}.webp`, alt: '', width: 96, height: 171, loading: 'lazy', decoding: 'async' });
+    const img = el('img', { src: `/media/${f.media || f.id}.webp`, alt: '', width: 96, height: 171, loading: 'lazy', decoding: 'async' });
     const thumb = el('span', { className: 'thumb' }, img, el('span', { className: 'play-ic' }, icon('M8 5l11 7-11 7z')));
     const copy = el('span', { className: 'film-copy' },
       el('small', { textContent: 'Concept film' }), el('strong', { textContent: f.title }),
